@@ -326,7 +326,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "let j=null; try{ j=pm.response.json(); }catch(e){}",
-                  "pm.test(\"R-01 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test(\"R-01 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([201]).to.include(pm.response.code); });",
                   "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });"
                 ]
               }

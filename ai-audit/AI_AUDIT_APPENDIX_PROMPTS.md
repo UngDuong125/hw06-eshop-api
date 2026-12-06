@@ -243,3 +243,13 @@ continue with phase 5 CI/CD (+ answers: create public repo; CI uses regression s
 - Output: Workflow starts ttbhanh/eshop-sut backend (node server.js), runs postman/eshop-api.ci.postman_collection.json (62 requests = Setup + the 55 TCs passing today + cleanup). Verified locally on a fresh SUT: 0 failures.
 - My review: Subset is a design choice made with the student; full failing suite remains local/manual.
 
+## #25 - Phase 5.3: deliberate failing commit B
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 19:55-20:00
+- Prompt:
+```
+(same request: phase 5) change one expected status
+```
+- Output: In the CI collection only, R-01 expected status changed 200 -> 201 so exactly one TC fails.
+- My review: Intentional, documented in ci-cd/CICD_REPORT.md.
+
