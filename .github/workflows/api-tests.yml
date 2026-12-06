@@ -1,0 +1,24 @@
+name: API tests (Newman)
+on: [push, workflow_dispatch]
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: ttbhanh/eshop-sut, path: sut }   # TODO: use your fork if bugs need fixing/seeding
+      - uses: actions/checkout@v4
+        with: { path: tests }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Start SUT
+        run: |
+          cd sut/backend && npm ci && (npm start &) && sleep 8   # TODO: verify per setup_guide.md
+      - run: npm i -g newman newman-reporter-htmlextra
+      - name: Run Newman
+        run: |
+          cd tests && mkdir -p newman-reports
+          newman run postman/eshop-api.postman_collection.json -e postman/local.postman_environment.json \
+            -r cli,htmlextra --reporter-htmlextra-export newman-reports/report.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: newman-report, path: tests/newman-reports }

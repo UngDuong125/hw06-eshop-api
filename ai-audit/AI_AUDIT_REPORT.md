@@ -1,0 +1,11 @@
+# AI Audit Report – HW06
+**Declaration:** I use AI tools for the following tasks: Scaffolding, API selection, planning (more below as work proceeds); test-case generation, Postman scripting, Newman execution, bug write-up
+**Tools:** (AI tool(s), Postman + Newman, …)
+
+## Interaction log
+| # | Tool | Date/time | Task | Prompt (verbatim) | Output (summary / link) | My review & corrections |
+|---|---|---|---|---|---|---|
+| 1 | Claude Code (Sonnet 5.5, VS Code extension) | 2026-12-06 (time: TODO) | Read HW06 requirements & scaffold repo | read the hw6 requirements, create a folder with the scaffold for hw6 | Read HW06 PDF + homework policies, created repo scaffold `hw06-eshop-api` (README, REPORT, folders, workflow starter, audit/critique templates). | Checked scaffold against section 14 required contents; APIs left as TODO. |
+| 2 | Claude Code (Sonnet 5.5, VS Code extension) | 2026-12-06 (time: TODO) | Read group-allocation image, fill API selection | read the image, i pick option 2  [attached: group allocation table image] | Read image; option 2 = FR-01 POST /api/register, FR-07 POST /api/cart, FR-15 POST /api/products; updated REPORT.md/README.md. | Verified against the image myself: Pool A FR-01, Pool B FR-07, Pool C FR-15. |
+| 3 | Claude Code (Sonnet 5.5, VS Code extension) | 2026-12-06 (time: TODO) | Create agent TODO list + log prompts | create a step-to-step to-do list for agent to read in the homework 6 folder so i can move there, also, write the previous prompt to the ai report | Created TODO.md, CLAUDE.md, and logged interactions #1-#3 here. | TODO: review plan. |
+| 4 | Claude Code (Sonnet 5.5, VS Code extension) | 2026-12-06 15:00-15:30 | Phase 0 setup: read TODO/spec/SRS, start SUT, install Newman, extract API contract notes | you are a tester, read the todo.md and do the task from phase 1 to phase 4, if there is anything that is not clear, ask again, do not do if you are concerning | Asked 3 clarifying questions (human-review gates, tool install, commits); started SUT on :3000, `npm i -g newman newman-reporter-htmlextra`, wrote `api-spec/notes.md`, probed 3 endpoints with curl (SUT does almost no validation). | Student answers: agent proposes audit verdicts + extra TCs (student confirms); install tools = yes; commit per step = yes. Notes cross-checked with SRS FR-01/07/15 and SEC table. |
