@@ -103,3 +103,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: 8 bugs (BUG-A1-01..08) in bugs/BUGS.md; drafts in bugs/issue_drafts/API1.md; reproduced manually with curl.
 - My review: Student must file GitHub issues with screenshots; severity is a proposal.
 
+## #11 - API2 /api/cart: generate TCs in 4 steps (a partitions, b state, c security, d schema)
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 17:10-17:25
+- Prompt:
+```
+[agent step prompts derived from request #4] (a) partitions for id/name/price/quantity + auth/token classes, (b) cart state: accumulate same product, isolation between users, persistence, (c) security: IDOR, price tampering, SQLi, XSS, mass assignment, (d) response schema.
+```
+- Output: 45 TCs (C-01..C-45): Partition 22, Security 15, State 4, Schema 4 -> testcases/TestCases_API2.xlsx; source testcases/build/api2_data.py
+- My review: PENDING student review.
+
