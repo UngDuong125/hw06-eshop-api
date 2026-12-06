@@ -175,8 +175,26 @@ def collection(apis=(1, 2, 3)):
 def results(n):
     xlsx(n, "results")
 
+def ci():
+    """CI regression collection: only TCs that PASS today (tc ids from results_map) + Setup + cleanup."""
+    col = json.load(open(os.path.join(ROOT, "postman", "eshop-api.postman_collection.json"), encoding="utf-8"))
+    keep = []
+    for f in col["item"]:
+        if f["name"].startswith("API1 data"):
+            continue
+        if f["name"].startswith("API"):
+            n = int(f["name"][3]); rm = results_map(n)
+            f["item"] = [i for i in f["item"] if i["name"].startswith("Z-") or rm.get(i["name"].split(" ")[0], ("",))[0] == "PASS"]
+        keep.append(f)
+    col["item"] = keep
+    col["info"]["name"] = "EShop API - HW06 CI regression (23120034)"
+    p = os.path.join(ROOT, "postman", "eshop-api.ci.postman_collection.json")
+    json.dump(col, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print("ci collection:", sum(len(f["item"]) for f in keep), "requests")
+
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "xlsx": xlsx(int(sys.argv[2]), sys.argv[3])
     elif c == "collection": collection(tuple(int(x) for x in sys.argv[2:]) or (1, 2, 3))
+    elif c == "ci": ci()
     elif c == "results": results(int(sys.argv[2]))

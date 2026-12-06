@@ -5,20 +5,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { repository: ttbhanh/eshop-sut, path: sut }   # TODO: use your fork if bugs need fixing/seeding
+        with: { repository: ttbhanh/eshop-sut, path: sut }
       - uses: actions/checkout@v4
         with: { path: tests }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - name: Start SUT
+      - name: Start SUT (backend on :3000)
         run: |
-          cd sut/backend && npm ci && (npm start &) && sleep 8   # TODO: verify per setup_guide.md
+          cd sut/backend && npm ci
+          node server.js > ../server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/api/products >/dev/null && break; sleep 1; done
+          curl -sf http://localhost:3000/api/products | head -c 100
       - run: npm i -g newman newman-reporter-htmlextra
-      - name: Run Newman
+      - name: Run Newman (CI regression collection)
         run: |
           cd tests && mkdir -p newman-reports
-          newman run postman/eshop-api.postman_collection.json -e postman/local.postman_environment.json \
-            -r cli,htmlextra --reporter-htmlextra-export newman-reports/report.html
+          newman run postman/eshop-api.ci.postman_collection.json -e postman/local.postman_environment.json \
+            -r cli,htmlextra --reporter-htmlextra-export newman-reports/ci-report.html
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: newman-report, path: tests/newman-reports }

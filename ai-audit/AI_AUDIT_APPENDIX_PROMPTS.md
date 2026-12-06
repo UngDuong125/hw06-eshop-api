@@ -233,3 +233,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: full run: 341 assertions, 109 failed (SUT defects). TestSummary.xlsx, REPORT §2-5, README table filled. Workspace/monitor/mock server left as student TODO.
 - My review: Numbers computed from the xlsx/newman output by testcases/build/summary.py; student verifies.
 
+## #24 - Phase 5.1: CI workflow + regression collection
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 19:40-19:55
+- Prompt:
+```
+continue with phase 5 CI/CD (+ answers: create public repo; CI uses regression subset)
+```
+- Output: Workflow starts ttbhanh/eshop-sut backend (node server.js), runs postman/eshop-api.ci.postman_collection.json (62 requests = Setup + the 55 TCs passing today + cleanup). Verified locally on a fresh SUT: 0 failures.
+- My review: Subset is a design choice made with the student; full failing suite remains local/manual.
+
