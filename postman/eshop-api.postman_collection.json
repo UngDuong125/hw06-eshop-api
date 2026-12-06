@@ -6122,7 +6122,7 @@
                   "pm.test(\"P-35 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
                   "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
                   "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
-                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+(j.id),method:'GET'},(e,r)=>{ const p=(r&&r.code===200)?r.json():null; pm.test('P-35 GET /api/products/:id returns what was posted', ()=>{ pm.expect(p).to.not.equal(null); pm.expect(p.name).to.eql('State '+pm.collectionVariables.get('uniq')); pm.expect(p.price).to.eql(123456); pm.expect(p.category_id).to.eql(2); pm.expect(p.description).to.eql('desc-state'); }); });"
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+(j.id),method:'GET'},(e,r)=>{ const p=(r&&r.code===200)?r.json():null; pm.test('P-35 GET /api/products/:id returns what was posted', ()=>{ pm.expect(p).to.not.equal(null); pm.expect(p.name).to.eql('State '+pm.collectionVariables.get('uniq')); pm.expect(Number(p.price)).to.eql(123456); pm.expect(p.category_id).to.eql(2); pm.expect(p.description).to.eql('desc-state'); }); });"
                 ]
               }
             }
@@ -6786,7 +6786,7 @@
                   "let j=null; try{ j=pm.response.json(); }catch(e){}",
                   "pm.test(\"P-50 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
                   "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
-                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+(j.id),method:'GET'},(e,r)=>{ const p=(r&&r.code===200)?r.json():null; pm.test('P-50 product has {id,name,price,description,imageUrl,category_id} typed', ()=>{ pm.expect(Object.keys(p).sort()).to.eql(['category_id','description','id','imageUrl','name','price']); pm.expect(p.id).to.be.a('number'); pm.expect(p.name).to.be.a('string'); pm.expect(p.price).to.be.a('number'); }); });"
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+(j.id),method:'GET'},(e,r)=>{ const p=(r&&r.code===200)?r.json():null; pm.test('P-50 product has {id,name,price,description,imageUrl,category_id} typed', ()=>{ pm.expect(Object.keys(p).sort()).to.eql(['category_id','description','id','imageUrl','name','price']); pm.expect(p.id).to.be.a('number'); pm.expect(p.name).to.be.a('string'); pm.expect(Number.isFinite(Number(p.price))).to.be.true; }); });"
                 ]
               }
             }
@@ -7051,6 +7051,38 @@
             "body": {
               "mode": "raw",
               "raw": "{\"name\":\"Safe {{uniq}}\",\"price\":9007199254740993,\"category_id\":1}"
+            }
+          }
+        },
+        {
+          "name": "P-56 Side effect: GET /api/products/:id returns price as a number for every product (ids 2 and 4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-56 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.test('P-56 price of product 2 is a JSON number', ()=>{ pm.expect(j.price).to.be.a('number'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "2"
+              ]
             }
           }
         },

@@ -203,3 +203,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: Collection now has 'API3 - POST /api/products' (56 requests incl. Z-01 cleanup).
 - My review: Student inspects scripts.
 
+## #21 - API3: execute with Newman
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 18:50-19:05
+- Prompt:
+```
+[agent action] newman run folders 00 Setup + API3; fixed P-35/P-50 (GET price type depends on id parity) and added own TC P-56.
+```
+- Output: 56 TCs executed: 19 PASS / 37 FAIL. Reports: newman-reports/api3.html. Cleanup request deleted all 54 created products.
+- My review: Genuine tool output. Student captures hostname screenshot.
+

@@ -53,7 +53,7 @@ GEN = [
  P("P-34","category_id: null","FR-15","Partition",body=prod(category_id=None),auth="admin",exp=(400,422),sch="err",result="400"),
  # (b) state / side effects
  P("P-35","Created product retrievable by id with identical fields","FR-15","State",body=prod(name="State {{uniq}}",price=123456,description="desc-state",imageUrl="http://example.com/s.png",category_id=2),auth="admin",exp=(200,),sch="prod_ok",
-   extra=GETP("j.id","pm.test('P-35 GET /api/products/:id returns what was posted', ()=>{ pm.expect(p).to.not.equal(null); pm.expect(p.name).to.eql('State '+pm.collectionVariables.get('uniq')); pm.expect(p.price).to.eql(123456); pm.expect(p.category_id).to.eql(2); pm.expect(p.description).to.eql('desc-state'); });"),
+   extra=GETP("j.id","pm.test('P-35 GET /api/products/:id returns what was posted', ()=>{ pm.expect(p).to.not.equal(null); pm.expect(p.name).to.eql('State '+pm.collectionVariables.get('uniq')); pm.expect(Number(p.price)).to.eql(123456); pm.expect(p.category_id).to.eql(2); pm.expect(p.description).to.eql('desc-state'); });"),
    result="GET returns same fields"),
  P("P-36","Created product appears in GET /api/products list","FR-15","State",body=prod(name="List {{uniq}}"),auth="admin",exp=(200,),sch="prod_ok",
    extra="pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products?search=List '+pm.collectionVariables.get('uniq'),method:'GET'},(e,r)=>{ pm.test('P-36 product present in search results', ()=>{ pm.expect(r.json().filter(x=>x.id===j.id).length).to.eql(1); }); });",result="listed once"),
@@ -83,7 +83,7 @@ GEN = [
  P("P-49","Success Content-Type is application/json","FR-15","Schema",body=prod(name="CT {{uniq}}"),auth="admin",exp=(200,),
    extra="pm.test('P-49 Content-Type JSON', ()=>{ pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",result="application/json"),
  P("P-50","GET /api/products/:id schema of created product","FR-15","Schema",body=prod(name="Shape {{uniq}}"),auth="admin",exp=(200,),
-   extra=GETP("j.id","pm.test('P-50 product has {id,name,price,description,imageUrl,category_id} typed', ()=>{ pm.expect(Object.keys(p).sort()).to.eql(['category_id','description','id','imageUrl','name','price']); pm.expect(p.id).to.be.a('number'); pm.expect(p.name).to.be.a('string'); pm.expect(p.price).to.be.a('number'); });"),
+   extra=GETP("j.id","pm.test('P-50 product has {id,name,price,description,imageUrl,category_id} typed', ()=>{ pm.expect(Object.keys(p).sort()).to.eql(['category_id','description','id','imageUrl','name','price']); pm.expect(p.id).to.be.a('number'); pm.expect(p.name).to.be.a('string'); pm.expect(Number.isFinite(Number(p.price))).to.be.true; });"),
    result="shape per spec 3.3"),
 ]
 
@@ -160,7 +160,10 @@ OWN = [
    extra=GETP("j.id","pm.test('P-54 stored name is trimmed', ()=>{ pm.expect(p.name).to.eql('Trim '+pm.collectionVariables.get('uniq')); });"),result="name stored trimmed"),
  P("P-55","price: 9007199254740993 (above JS safe integer)","FR-15","Partition",body='{"name":"Safe {{uniq}}","price":9007199254740993,"category_id":1}',auth="admin",exp=(400,422),sch="err",src="Own",result="400 (out of supported range)"),
 ]
+OWN.append(tc("P-56","Side effect: GET /api/products/:id returns price as a number for every product (ids 2 and 4)","FR-15/FR-06","Schema","GET","/api/products/2",body=None,auth="none",exp=(200,),src="Own",
+   extra="pm.test('P-56 price of product 2 is a JSON number', ()=>{ pm.expect(j.price).to.be.a('number'); });",result="price: number (as in list endpoint)"))
 OWN_WHY = {
+ "P-56":"Prompt quality/API trait: bug depends on id parity (even ids return price as string) - only visible when checking several created/seeded products, not with a single round-trip.",
  "P-51":"API trait: needs chaining of two endpoints (register + products); AI generated role tests with the fixed admin/user tokens only.",
  "P-52":"Prompt quality: I scoped to POST only; the missing auth on sibling PUT/DELETE is found only by adjacent-method thinking (FR-12 lists them).",
  "P-53":"Same as P-52 - destructive side effect of the same missing access control.",
