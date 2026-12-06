@@ -1,3 +1,7 @@
+a6474f1 2026-12-06 17:10:25 +0700 HW06 CI: report
+4d062d8 2026-12-06 17:09:40 +0700 HW06 CI: deliberate failure (R-01 expects 201)
+14555d5 2026-12-06 17:08:42 +0700 HW06 CI: workflow + regression collection
+ea57b88 2026-12-06 15:36:28 +0700 HW06 commit log refresh
 89ea12c 2026-12-06 15:36:23 +0700 HW06 cross-cutting: full run, summary, Postman features
 7541955 2026-12-06 15:34:58 +0700 HW06 API3: bugs
 d859481 2026-12-06 15:34:46 +0700 HW06 API3: execute
