@@ -63,3 +63,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: Proposed: 37 VALID, 8 INCOMPLETE, 1 INVALID (R-28 confirmPassword is a UI-only field). Corrections applied to R-12, R-22, R-28 (title/expected). Table in xlsx sheet TestCases + AuditSummary.
 - My review: PENDING student confirmation (column 'Student confirmed?' left blank on purpose).
 
+## #7 - API1: extend with 6 own TCs + why the AI missed them
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 16:15-16:25
+- Prompt:
+```
+[agent step prompt] Propose >=5 register TCs not covered by the generated set, especially security/state, and explain why the first pass missed each.
+```
+- Output: R-47..R-52 (trailing-space email vs seeded user, 65-char local part, null byte, /users/me password leak, __proto__ key, 1 MB payload). Reasons recorded in xlsx sheet OwnTCs.
+- My review: Marked Source=Own but PROPOSED by agent: student must confirm or replace (TODO 1.3).
+
