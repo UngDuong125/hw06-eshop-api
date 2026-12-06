@@ -253,3 +253,13 @@ continue with phase 5 CI/CD (+ answers: create public repo; CI uses regression s
 - Output: In the CI collection only, R-01 expected status changed 200 -> 201 so exactly one TC fails.
 - My review: Intentional, documented in ci-cd/CICD_REPORT.md.
 
+## #26 - Phase 5: CI/CD report
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 20:00-20:10
+- Prompt:
+```
+(phase 5 continued)
+```
+- Output: Public repo created and pushed; run 1 success (14555d5), run 2 failure (4d062d8); ci-cd/CICD_REPORT.md filled.
+- My review: Run links are real; screenshots left to student.
+

@@ -40,10 +40,10 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 - [x] 4.2 Combined run of all 3 folders → `newman-reports/full.html`.
 
 ## Phase 5 – CI/CD
-- [ ] 5.1 Finish `.github/workflows/api-tests.yml` (checkout SUT, start, Newman, upload report). Push repo to GitHub (public).
-- [ ] 5.2 Commit A: all pass → run link + screenshot `ci-cd/screenshots/run_pass.png`.
-- [ ] 5.3 Commit B: deliberately make one TC fail (e.g. change an expected status) → run link + screenshot `run_fail.png`.
-- [ ] 5.4 Fill `ci-cd/CICD_REPORT.md` (config + both runs + links).
+- [x] 5.1 Finish `.github/workflows/api-tests.yml` (checkout SUT, start, Newman, upload report). Push repo to GitHub (public).
+- [ ] 5.2 (run done; STUDENT screenshot) Commit A: all pass → run link + screenshot `ci-cd/screenshots/run_pass.png`.
+- [ ] 5.3 (run done; STUDENT screenshot) Commit B: deliberately make one TC fail (e.g. change an expected status) → run link + screenshot `run_fail.png`.
+- [x] 5.4 Fill `ci-cd/CICD_REPORT.md` (config + both runs + links).
 
 ## Phase 6 – Agent Skill (test generator, G9.5)
 - [ ] 6.1 **Student** draws diagram by hand/tool → `generator/diagram.png` (not AI-generated). Agent may only review the text.
