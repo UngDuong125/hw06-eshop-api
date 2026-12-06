@@ -1,0 +1,17 @@
+case,name,email,password,expected
+valid-typical,Nguyen Van A,dd1UNIQ@mail.com,Password1!,200
+valid-min8,B,dd2UNIQ@mail.com,Abcdef1!,200
+pw-7chars,C,dd3UNIQ@mail.com,Abcde1!,400|422
+pw-no-upper,C,dd4UNIQ@mail.com,password1!,400|422
+pw-no-lower,C,dd5UNIQ@mail.com,PASSWORD1!,400|422
+pw-no-digit,C,dd6UNIQ@mail.com,Password!!,400|422
+pw-no-special,C,dd7UNIQ@mail.com,Password12,400|422
+pw-empty,C,dd8UNIQ@mail.com,,400|422
+name-empty,,dd9UNIQ@mail.com,Password1!,400|422
+email-empty,C,,Password1!,400|422
+email-no-at,C,ddnoatmail.com,Password1!,400|422
+email-no-domain,C,a@,Password1!,400|422
+email-space,C,us er@mail.com,Password1!,400|422
+email-sqli,C,a' OR '1'='1,Password1!,400|422
+seeded-email-dup,C,admin@eshop.com,Password1!,400|409
+name-xss,<b>x</b>,dd10UNIQ@mail.com,Password1!,200|400|422

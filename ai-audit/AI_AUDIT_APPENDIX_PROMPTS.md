@@ -53,3 +53,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: 46 TCs (R-01..R-46) in testcases/TestCases_API1.xlsx (Partition 22, State 7, Security 14, Schema 3), TC source in testcases/build/api1_data.py.
 - My review: PENDING student review (step 1.2). Note: the sub-step prompts were issued by the agent inside one user request; student should reword if needed.
 
+## #6 - API1: audit of 46 AI TCs (proposed labels)
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 16:00-16:15
+- Prompt:
+```
+[agent step prompt] Review each generated register TC against the spec/SRS and propose VALID / INVALID / INCOMPLETE with reasoning and correction.
+```
+- Output: Proposed: 37 VALID, 8 INCOMPLETE, 1 INVALID (R-28 confirmPassword is a UI-only field). Corrections applied to R-12, R-22, R-28 (title/expected). Table in xlsx sheet TestCases + AuditSummary.
+- My review: PENDING student confirmation (column 'Student confirmed?' left blank on purpose).
+

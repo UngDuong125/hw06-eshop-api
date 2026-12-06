@@ -145,10 +145,10 @@ DD_ROWS = [  # case,name,email,password,expected
  ("name-xss", "<b>x</b>", "dd10UNIQ@mail.com", "Password1!", "200|400|422"),
 ]
 
-def collection():
+def collection(apis=(1, 2, 3)):
     pre = {"listen": "prerequest", "script": {"type": "text/javascript", "exec": PRE}}
     folders = [setup_folder()]
-    for n in (1, 2, 3):
+    for n in apis:
         its = [request_item(t, track_products=(n == 3)) for t in final_tcs(n)]
         if n == 3: its.append(cleanup_item())
         folders.append({"name": FOLDERS[n], "item": its})
@@ -177,5 +177,5 @@ def results(n):
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "xlsx": xlsx(int(sys.argv[2]), sys.argv[3])
-    elif c == "collection": collection()
+    elif c == "collection": collection(tuple(int(x) for x in sys.argv[2:]) or (1, 2, 3))
     elif c == "results": results(int(sys.argv[2]))
