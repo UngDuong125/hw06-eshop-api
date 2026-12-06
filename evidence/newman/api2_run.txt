@@ -1,0 +1,876 @@
+(node:23008) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+EShop API - HW06 (23120034)
+
+□ 00 Setup
+└ S-01 Login admin
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 26ms]
+  √  S-01 admin login 200
+
+└ S-02 Login customer (seeded test user)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 4ms]
+  √  S-02 user login 200
+
+└ S-03 Register cart user A
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  √  S-03 register 200
+
+└ S-04 Login cart user A (+forge tokens)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 650B, 4ms]
+  √  S-04 login 200
+  ┌
+  │ `Using "CryptoJS" is deprecated. Use "require('crypto-
+  │ js')" instead.`
+  └
+
+└ S-05 Register cart user B
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  S-05 register 200
+
+└ S-06 Login cart user B
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 650B, 5ms]
+  √  S-06 login 200
+
+□ API2 - POST /api/cart
+└ C-01 No Authorization header
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [401 Unauthorized, 301B, 5ms]
+  √  C-01 status in 401 -> got HTTP 401
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-02 Authorization 'Bearer ' with empty token
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [401 Unauthorized, 301B, 4ms]
+  √  C-02 status in 401/403 -> got HTTP 401
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-03 Garbage token (abc.def.ghi)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [403 Forbidden, 295B, 4ms]
+  √  C-03 status in 401/403 -> got HTTP 403
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-04 Valid token with tampered signature
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [403 Forbidden, 295B, 6ms]
+  √  C-04 status in 401/403 -> got HTTP 403
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-05 JWT with alg=none and role=admin forged
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [403 Forbidden, 295B, 3ms]
+  √  C-05 status in 401/403 -> got HTTP 403
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-06 Token sent without 'Bearer' scheme
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [401 Unauthorized, 301B, 3ms]
+  √  C-06 status in 401/403 -> got HTTP 401
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-07 Valid item: existing product, correct name/price, qty 2
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 6ms]
+  √  C-07 status in 200 -> got HTTP 200
+  √  schema: {message:string}
+
+└ C-08 id: missing
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  1. C-08 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-09 id: 0
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  2. C-09 status in 400/404/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-10 id: negative (-1)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  3. C-10 status in 400/404/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-11 id: non-existent product (99999)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  4. C-11 status in 400/404 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-12 id: string 'abc'
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  5. C-12 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-13 id: float 1.5
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  6. C-13 status in 400/404/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-14 name: missing
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-14 status in 200/400/422 -> got HTTP 200
+
+└ C-15 name: does not match product id (id 1 sent as 'Samsung Galaxy S24 Ultra')
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 6ms]
+  √  C-15 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 829B, 3ms]
+  7. C-15 no cart line pairs id 1 with the wrong name
+
+└ C-16 price: client-tampered (1 instead of 30000000)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-16 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 888B, 4ms]
+  8. C-16 cart never stores client price 1 for product 1
+
+└ C-17 price: negative
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-17 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 950B, 3ms]
+  9. C-17 cart never stores negative price
+
+└ C-18 price: 0
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-18 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 1.01kB, 4ms]
+ 10. C-18 cart never stores price 0
+
+└ C-19 price: string 'abc'
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-19 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 1.07kB, 3ms]
+ 11. C-19 cart never stores non-numeric price
+
+└ C-20 price: missing
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 6ms]
+  √  C-20 status in 200/400/422 -> got HTTP 200
+
+└ C-21 quantity: missing
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+ 12. C-21 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-22 quantity: 0
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+ 13. C-22 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-23 quantity: -1
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+ 14. C-23 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-24 quantity: 1.5 (non-integer)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+ 15. C-24 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-25 quantity: numeric string '2'
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+ 16. C-25 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-26 quantity: 1 (lower boundary)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  C-26 status in 200 -> got HTTP 200
+  √  schema: {message:string}
+
+└ C-27 quantity: 999999999 (huge)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+ 17. C-27 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-28 quantity: null
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+ 18. C-28 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-29 Adding the same product twice accumulates one line (FR-07)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  C-29 status in 200 -> got HTTP 200
+  √  schema: {message:string}
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  GET http://localhost:3000/api/cart [200 OK, 1.78kB, 4ms]
+ 19. C-29 product 3 appears in ONE line with quantity 2
+
+└ C-30 Two different products create two separate lines
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 7ms]
+  √  C-30 status in 200 -> got HTTP 200
+  √  schema: {message:string}
+  GET http://localhost:3000/api/cart [200 OK, 1.85kB, 4ms]
+  √  C-30 cart has a line for product 2 and a line for product 1
+
+└ C-31 GET /api/cart reflects an added item (id 4) with correct qty
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-31 status in 200/400/404 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 1.92kB, 6ms]
+  √  C-31 line for product 4 carries qty 3 and catalog price
+
+└ C-32 IDOR: user B cannot see user A's cart items
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-32 status in 200/400/404 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 267B, 2ms]
+  √  C-32 user B cart does not contain user A items
+
+└ C-33 Body field userId=<other user> is ignored (no cart injection)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-33 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 267B, 4ms]
+  √  C-33 victim cart untouched
+
+└ C-34 Cart persists across a new login of the same user
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 6ms]
+  √  C-34 status in 200 -> got HTTP 200
+  POST http://localhost:3000/api/login [200 OK, 650B, 7ms]
+  GET http://localhost:3000/api/cart [200 OK, 2.14kB, 7ms]
+  √  C-34 cart still has items after re-login
+
+└ C-35 SEC-05 SQL injection in name does not break DB
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 14ms]
+  √  C-35 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/products [200 OK, 1.61kB, 6ms]
+  √  C-35 products table intact
+
+└ C-36 SEC-04 XSS payload in name is not echoed raw
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 6ms]
+  √  C-36 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 2.29kB, 4ms]
+ 20. C-36 cart must not return raw <img onerror>
+
+└ C-37 Body is a JSON array instead of object
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+ 21. C-37 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-38 Empty object {} is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+ 22. C-38 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-39 Malformed JSON body returns 400, not 500
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [400 Bad Request, 1.4kB, 5ms]
+  √  C-39 status in 400 -> got HTTP 400
+ 23. schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-40 Unexpected field 'discount' is ignored / rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+  √  C-40 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 2.42kB, 4ms]
+ 24. C-40 no cart line stores a client-supplied discount
+
+└ C-41 Content-Type text/plain body is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+ 25. C-41 status in 400/415/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-42 Success response schema: {message:string}
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-42 status in 200 -> got HTTP 200
+  √  schema: {message:string}
+  √  C-42 message is non-empty
+
+└ C-43 Error response is JSON (not HTML)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [401 Unauthorized, 301B, 3ms]
+  √  C-43 status in 401 -> got HTTP 401
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-44 GET /api/cart items have {id:int,name:string,price:number,quantity:int}
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-44 status in 200 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 2.56kB, 2ms]
+ 26. C-44 every cart line has the required typed fields
+
+└ C-45 Success response Content-Type is application/json
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-45 status in 200 -> got HTTP 200
+  √  C-45 Content-Type JSON
+
+└ C-46 Add a product that was deleted by admin (stale id)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/products [200 OK, 304B, 9ms]
+  DELETE http://localhost:3000/api/products/10 [200 OK, 296B, 10ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 2ms]
+ 27. C-46 status in 400/404 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-47 id sent as string '1' then number 1 is accumulated into one line
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-47 status in 200/400/422 -> got HTTP 200
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  GET http://localhost:3000/api/cart [200 OK, 410B, 4ms]
+ 28. C-47 no duplicated lines for product 2 (type-coercion bypass)
+
+└ C-48 Decimal price tamper (0.01) for product 1
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-48 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 2.74kB, 2ms]
+ 29. C-48 cart never stores 0.01
+
+└ C-49 Cart flooding: 150 adds in a burst are limited (429/400)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-49 status in 200 -> got HTTP 200
+  POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart [200 OK, 294B, 154ms]
+[200 OK, 294B, 254ms]
+[200 OK, 294B, 255ms]
+[200 OK, 294B, 256ms]
+[200 OK, 294B, 260ms]
+[200 OK, 294B, 261ms]
+[200 OK, 294B, 263ms]
+[200 OK, 294B, 264ms]
+[200 OK, 294B, 266ms]
+[200 OK, 294B, 267ms]
+[200 OK, 294B, 268ms]
+[200 OK, 294B, 272ms]
+[200 OK, 294B, 273ms]
+[200 OK, 294B, 275ms]
+[200 OK, 294B, 277ms]
+[200 OK, 294B, 280ms]
+[200 OK, 294B, 282ms]
+[200 OK, 294B, 286ms]
+[200 OK, 294B, 288ms]
+[200 OK, 294B, 290ms]
+[200 OK, 294B, 291ms]
+[200 OK, 294B, 294ms]
+[200 OK, 294B, 295ms]
+[200 OK, 294B, 298ms]
+[200 OK, 294B, 301ms]
+[200 OK, 294B, 302ms]
+[200 OK, 294B, 304ms]
+[200 OK, 294B, 306ms]
+[200 OK, 294B, 307ms]
+[200 OK, 294B, 309ms]
+[200 OK, 294B, 311ms]
+[200 OK, 294B, 314ms]
+[200 OK, 294B, 315ms]
+[200 OK, 294B, 317ms]
+[200 OK, 294B, 319ms]
+[200 OK, 294B, 319ms]
+[200 OK, 294B, 321ms]
+[200 OK, 294B, 321ms]
+[200 OK, 294B, 321ms]
+[200 OK, 294B, 322ms]
+[200 OK, 294B, 322ms]
+[200 OK, 294B, 324ms]
+[200 OK, 294B, 327ms]
+[200 OK, 294B, 327ms]
+[200 OK, 294B, 328ms]
+[200 OK, 294B, 329ms]
+[200 OK, 294B, 330ms]
+[200 OK, 294B, 331ms]
+[200 OK, 294B, 332ms]
+[200 OK, 294B, 333ms]
+[200 OK, 294B, 336ms]
+[200 OK, 294B, 338ms]
+[200 OK, 294B, 339ms]
+[200 OK, 294B, 341ms]
+[200 OK, 294B, 341ms]
+[200 OK, 294B, 342ms]
+[200 OK, 294B, 342ms]
+[200 OK, 294B, 344ms]
+[200 OK, 294B, 345ms]
+[200 OK, 294B, 345ms]
+[200 OK, 294B, 346ms]
+[200 OK, 294B, 347ms]
+[200 OK, 294B, 350ms]
+[200 OK, 294B, 352ms]
+[200 OK, 294B, 354ms]
+[200 OK, 294B, 357ms]
+[200 OK, 294B, 359ms]
+[200 OK, 294B, 361ms]
+[200 OK, 294B, 369ms]
+[200 OK, 294B, 371ms]
+[200 OK, 294B, 371ms]
+[200 OK, 294B, 373ms]
+[200 OK, 294B, 373ms]
+[200 OK, 294B, 375ms]
+[200 OK, 294B, 376ms]
+[200 OK, 294B, 379ms]
+[200 OK, 294B, 379ms]
+[200 OK, 294B, 380ms]
+[200 OK, 294B, 381ms]
+[200 OK, 294B, 382ms]
+[200 OK, 294B, 382ms]
+[200 OK, 294B, 383ms]
+[200 OK, 294B, 385ms]
+[200 OK, 294B, 386ms]
+[200 OK, 294B, 388ms]
+[200 OK, 294B, 392ms]
+[200 OK, 294B, 394ms]
+[200 OK, 294B, 396ms]
+[200 OK, 294B, 397ms]
+[200 OK, 294B, 398ms]
+[200 OK, 294B, 400ms]
+[200 OK, 294B, 401ms]
+[200 OK, 294B, 403ms]
+[200 OK, 294B, 406ms]
+[200 OK, 294B, 407ms]
+[200 OK, 294B, 408ms]
+[200 OK, 294B, 410ms]
+[200 OK, 294B, 411ms]
+[200 OK, 294B, 412ms]
+[200 OK, 294B, 412ms]
+[200 OK, 294B, 412ms]
+[200 OK, 294B, 411ms]
+[200 OK, 294B, 412ms]
+[200 OK, 294B, 413ms]
+[200 OK, 294B, 416ms]
+[200 OK, 294B, 418ms]
+[200 OK, 294B, 418ms]
+[200 OK, 294B, 419ms]
+[200 OK, 294B, 421ms]
+[200 OK, 294B, 422ms]
+[200 OK, 294B, 422ms]
+[200 OK, 294B, 423ms]
+[200 OK, 294B, 424ms]
+[200 OK, 294B, 425ms]
+[200 OK, 294B, 426ms]
+[200 OK, 294B, 426ms]
+[200 OK, 294B, 427ms]
+[200 OK, 294B, 430ms]
+[200 OK, 294B, 431ms]
+[200 OK, 294B, 432ms]
+[200 OK, 294B, 433ms]
+[200 OK, 294B, 434ms]
+[200 OK, 294B, 436ms]
+[200 OK, 294B, 437ms]
+[200 OK, 294B, 438ms]
+[200 OK, 294B, 440ms]
+[200 OK, 294B, 445ms]
+[200 OK, 294B, 446ms]
+[200 OK, 294B, 448ms]
+[200 OK, 294B, 450ms]
+[200 OK, 294B, 451ms]
+[200 OK, 294B, 451ms]
+[200 OK, 294B, 452ms]
+[200 OK, 294B, 453ms]
+[200 OK, 294B, 454ms]
+[200 OK, 294B, 454ms]
+[200 OK, 294B, 456ms]
+[200 OK, 294B, 458ms]
+[200 OK, 294B, 460ms]
+[200 OK, 294B, 461ms]
+[200 OK, 294B, 461ms]
+[200 OK, 294B, 462ms]
+[200 OK, 294B, 467ms]
+[200 OK, 294B, 469ms]
+[200 OK, 294B, 470ms]
+[200 OK, 294B, 473ms]
+[200 OK, 294B, 474ms]
+[200 OK, 294B, 475ms]
+[200 OK, 294B, 477ms]
+[200 OK, 294B, 478ms]
+ 30. C-49 burst of 150 adds triggers a limit (some 4xx)
+
+└ C-50 Quantity overflow: two adds of 2147483647 do not overflow/negate
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+ 31. C-50 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-51 Token of a user deleted by admin is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  POST http://localhost:3000/api/login [200 OK, 649B, 3ms]
+  DELETE http://localhost:3000/api/admin/users/279 [200 OK, 293B, 9ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+ 32. C-51 status in 401/403 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                232 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                 57 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                 59 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                109 │                32 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 6.2s                                         │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 29.45kB (approx)                            │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 241ms [min: 2ms, max: 478ms, s.d.: 182ms] │
+└──────────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                                          [39m
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 01.  AssertionError  C-08 status in 400/422 -> got HTTP 200                                                                          
+                      expected [ 400, 422 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-08 id: missing"                                                               
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 02.  AssertionError  C-09 status in 400/404/422 -> got HTTP 200                                                                      
+                      expected [ 400, 404, 422 ] to include 200                                                                       
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-09 id: 0"                                                                     
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 03.  AssertionError  C-10 status in 400/404/422 -> got HTTP 200                                                                      
+                      expected [ 400, 404, 422 ] to include 200                                                                       
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-10 id: negative (-1)"                                                         
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 04.  AssertionError  C-11 status in 400/404 -> got HTTP 200                                                                          
+                      expected [ 400, 404 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-11 id: non-existent product (99999)"                                          
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 05.  AssertionError  C-12 status in 400/422 -> got HTTP 200                                                                          
+                      expected [ 400, 422 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-12 id: string 'abc'"                                                          
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 06.  AssertionError  C-13 status in 400/404/422 -> got HTTP 200                                                                      
+                      expected [ 400, 404, 422 ] to include 200                                                                       
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-13 id: float 1.5"                                                             
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 07.  AssertionError  C-15 no cart line pairs id 1 with the wrong name                                                                
+                      expected 1 to deeply equal +0                                                                                   
+                      at assertion:1 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-15 name: does not match product id (id 1 sent as 'Samsung Galaxy S24 Ultra')" 
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 08.  AssertionError  C-16 cart never stores client price 1 for product 1                                                             
+                      expected 1 to deeply equal +0                                                                                   
+                      at assertion:1 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-16 price: client-tampered (1 instead of 30000000)"                            
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 09.  AssertionError  C-17 cart never stores negative price                                                                           
+                      expected 1 to deeply equal +0                                                                                   
+                      at assertion:1 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-17 price: negative"                                                           
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 10.  AssertionError  C-18 cart never stores price 0                                                                                  
+                      expected 1 to deeply equal +0                                                                                   
+                      at assertion:1 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-18 price: 0"                                                                  
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 11.  AssertionError  C-19 cart never stores non-numeric price                                                                        
+                      expected 1 to deeply equal +0                                                                                   
+                      at assertion:1 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-19 price: string 'abc'"                                                       
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 12.  AssertionError  C-21 status in 400/422 -> got HTTP 200                                                                          
+                      expected [ 400, 422 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-21 quantity: missing"                                                         
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 13.  AssertionError  C-22 status in 400/422 -> got HTTP 200                                                                          
+                      expected [ 400, 422 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-22 quantity: 0"                                                               
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 14.  AssertionError  C-23 status in 400/422 -> got HTTP 200                                                                          
+                      expected [ 400, 422 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-23 quantity: -1"                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 15.  AssertionError  C-24 status in 400/422 -> got HTTP 200                                                                          
+                      expected [ 400, 422 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-24 quantity: 1.5 (non-integer)"                                               
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 16.  AssertionError  C-25 status in 400/422 -> got HTTP 200                                                                          
+                      expected [ 400, 422 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-25 quantity: numeric string '2'"                                              
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 17.  AssertionError  C-27 status in 400/422 -> got HTTP 200                                                                          
+                      expected [ 400, 422 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-27 quantity: 999999999 (huge)"                                                
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 18.  AssertionError  C-28 status in 400/422 -> got HTTP 200                                                                          
+                      expected [ 400, 422 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-28 quantity: null"                                                            
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 19.  AssertionError  C-29 product 3 appears in ONE line with quantity 2                                                              
+                      expected 2 to deeply equal 1                                                                                    
+                      at assertion:2 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-29 Adding the same product twice accumulates one line (FR-07)"                
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 20.  AssertionError  C-36 cart must not return raw <img onerror>                                                                     
+                      expected '[{"id":1,"name":"iPhone 15 Pro Max","…' to not include '<img'                                         
+                      at assertion:1 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-36 SEC-04 XSS payload in name is not echoed raw"                              
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 21.  AssertionError  C-37 status in 400/422 -> got HTTP 200                                                                          
+                      expected [ 400, 422 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-37 Body is a JSON array instead of object"                                    
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 22.  AssertionError  C-38 status in 400/422 -> got HTTP 200                                                                          
+                      expected [ 400, 422 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-38 Empty object {} is rejected"                                               
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 23.  AssertionError  schema: JSON error body {error|message:string}, no stack/SQL leak                                               
+                      expected 'text/html; charset=utf-8' to include 'application/json'                                               
+                      at assertion:1 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-39 Malformed JSON body returns 400, not 500"                                  
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 24.  AssertionError  C-40 no cart line stores a client-supplied discount                                                             
+                      expected 1 to deeply equal +0                                                                                   
+                      at assertion:1 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-40 Unexpected field 'discount' is ignored / rejected"                         
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 25.  AssertionError  C-41 status in 400/415/422 -> got HTTP 200                                                                      
+                      expected [ 400, 415, 422 ] to include 200                                                                       
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-41 Content-Type text/plain body is rejected"                                  
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 26.  AssertionError  C-44 every cart line has the required typed fields                                                              
+                      expected false to be true                                                                                       
+                      at assertion:1 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-44 GET /api/cart items have {id:int,name:string,price:number,quantity:int}"   
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 27.  AssertionError  C-46 status in 400/404 -> got HTTP 200                                                                          
+                      expected [ 400, 404 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-46 Add a product that was deleted by admin (stale id)"                        
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 28.  AssertionError  C-47 no duplicated lines for product 2 (type-coercion bypass)                                                   
+                      expected 2 to be at most 1                                                                                      
+                      at assertion:1 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-47 id sent as string '1' then number 1 is accumulated into one line"          
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 29.  TypeError       C-48 cart never stores 0.01                                                                                     
+                      Cannot read properties of null (reading 'price')                                                                
+                      at assertion:1 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-48 Decimal price tamper (0.01) for product 1"                                 
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 30.  AssertionError  C-49 burst of 150 adds triggers a limit (some 4xx)                                                              
+                      expected +0 to be above +0                                                                                      
+                      at assertion:1 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-49 Cart flooding: 150 adds in a burst are limited (429/400)"                  
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 31.  AssertionError  C-50 status in 400/422 -> got HTTP 200                                                                          
+                      expected [ 400, 422 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-50 Quantity overflow: two adds of 2147483647 do not overflow/negate"          
+[90m     [39m[90m                [39m[90m                                                                                                                 [39m
+ 32.  AssertionError  C-51 status in 401/403 -> got HTTP 200                                                                          
+                      expected [ 401, 403 ] to include 200                                                                            
+                      at assertion:0 in test-script                                                                                   
+                      inside "API2 - POST /api/cart / C-51 Token of a user deleted by admin is rejected"                              

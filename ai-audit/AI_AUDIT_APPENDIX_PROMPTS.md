@@ -143,3 +143,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: Collection now has folder 'API2 - POST /api/cart' (51 requests).
 - My review: Student to inspect scripts in Postman.
 
+## #15 - API2: execute with Newman
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 17:50-18:00
+- Prompt:
+```
+[agent action] newman run folders 00 Setup + API2; export html/json.
+```
+- Output: 51 TCs executed; see testcases/TestCases_API2.xlsx 'Newman result'. Reports: newman-reports/api2.html
+- My review: Genuine tool output (localhost:3000). Student still captures hostname screenshot.
+
