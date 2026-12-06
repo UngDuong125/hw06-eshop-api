@@ -43,3 +43,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Clarifying questions asked by the agent and the student's answers: (1) human-review steps -> "Propose, you confirm"; (2) install Newman/start SUT -> "Yes, set up all"; (3) commits/audit log -> "Yes, commit per step".
 - Output: SUT started, Newman + htmlextra installed, `api-spec/notes.md` created.
 
+## #5 - API1 /api/register: generate TCs in 4 steps (a partitions, b state, c security, d schema)
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 15:30-16:00
+- Prompt:
+```
+[agent step prompts derived from request #4; not typed by the student] (a) From api_specification 1.1 + SRS FR-01 derive domain partitions for name/email/password. (b) Add state/duplicate-email transitions (register->login, duplicate exact/case, seeded email). (c) Add security cases SEC-01/04/05/06, mass assignment, brute-force, malformed input. (d) Add response-schema checks.
+```
+- Output: 46 TCs (R-01..R-46) in testcases/TestCases_API1.xlsx (Partition 22, State 7, Security 14, Schema 3), TC source in testcases/build/api1_data.py.
+- My review: PENDING student review (step 1.2). Note: the sub-step prompts were issued by the agent inside one user request; student should reword if needed.
+
