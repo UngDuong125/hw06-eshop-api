@@ -173,3 +173,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: 50 TCs (P-01..P-50): Partition 27, Security 15, State 4, Schema 4 -> testcases/TestCases_API3.xlsx
 - My review: PENDING student review.
 
+## #18 - API3: audit of 50 AI TCs (proposed labels)
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 18:25-18:35
+- Prompt:
+```
+[agent step prompt] Review product TCs vs FR-15/FR-12; propose labels + corrections.
+```
+- Output: Proposed: 38 VALID, 11 INCOMPLETE, 1 INVALID (P-50 asserts GET shape, not the API under test).
+- My review: PENDING student confirmation.
+
