@@ -213,3 +213,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: 56 TCs executed: 19 PASS / 37 FAIL. Reports: newman-reports/api3.html. Cleanup request deleted all 54 created products.
 - My review: Genuine tool output. Student captures hostname screenshot.
 
+## #22 - API3: bug triage and issue drafts
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 19:05-19:15
+- Prompt:
+```
+[agent step prompt] Group failed product TCs by root cause; write issue drafts.
+```
+- Output: 10 bugs (BUG-C1-01..10); BUG-C1-10 found by exploratory curl, not by a TC (should become a TC).
+- My review: Student files issues + screenshots.
+
