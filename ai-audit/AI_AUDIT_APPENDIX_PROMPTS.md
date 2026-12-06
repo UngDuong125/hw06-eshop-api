@@ -153,3 +153,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: 51 TCs executed; see testcases/TestCases_API2.xlsx 'Newman result'. Reports: newman-reports/api2.html
 - My review: Genuine tool output (localhost:3000). Student still captures hostname screenshot.
 
+## #16 - API2: bug triage and issue drafts
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 18:00-18:10
+- Prompt:
+```
+[agent step prompt] Group failed cart TCs by root cause; write BUGS.md rows and issue drafts.
+```
+- Output: 7 bugs (BUG-B1-01..07) in bugs/BUGS.md; drafts in bugs/issue_drafts/API2.md.
+- My review: Student must file GitHub issues with screenshots; severities are proposals.
+
