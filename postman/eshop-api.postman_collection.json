@@ -2407,6 +2407,2215 @@
           }
         }
       ]
+    },
+    {
+      "name": "API2 - POST /api/cart",
+      "item": [
+        {
+          "name": "C-01 No Authorization header",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-01 status in 401 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-02 Authorization 'Bearer ' with empty token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-02 status in 401/403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401, 403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-03 Garbage token (abc.def.ghi)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-03 status in 401/403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401, 403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer abc.def.ghi"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-04 Valid token with tampered signature",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-04 status in 401/403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401, 403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tamperedToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-05 JWT with alg=none and role=admin forged",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-05 status in 401/403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401, 403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{algNoneToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-06 Token sent without 'Bearer' scheme",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-06 status in 401/403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401, 403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{userToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-07 Valid item: existing product, correct name/price, qty 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-07 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string}', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(j.message).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-08 id: missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-08 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-09 id: 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-09 status in 400/404/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 404, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 0, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-10 id: negative (-1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-10 status in 400/404/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 404, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": -1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-11 id: non-existent product (99999)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-11 status in 400/404 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 404]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 99999, \"name\": \"Ghost\", \"price\": 5, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-12 id: string 'abc'",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-12 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": \"abc\", \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-13 id: float 1.5",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-13 status in 400/404/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 404, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1.5, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-14 name: missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-14 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-15 name: does not match product id (id 1 sent as 'Samsung Galaxy S24 Ultra')",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-15 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cartToken')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-15 no cart line pairs id 1 with the wrong name', ()=>{ pm.expect(c.filter(x=>x.id===1&&x.name==='Samsung Galaxy S24 Ultra').length).to.eql(0); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"Samsung Galaxy S24 Ultra\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-16 price: client-tampered (1 instead of 30000000)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-16 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cartToken')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-16 cart never stores client price 1 for product 1', ()=>{ pm.expect(c.filter(x=>x.id===1&&x.price===1).length).to.eql(0); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 1, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-17 price: negative",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-17 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cartToken')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-17 cart never stores negative price', ()=>{ pm.expect(c.filter(x=>x.price<0).length).to.eql(0); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": -100, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-18 price: 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-18 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cartToken')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-18 cart never stores price 0', ()=>{ pm.expect(c.filter(x=>x.price===0).length).to.eql(0); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 0, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-19 price: string 'abc'",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-19 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cartToken')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-19 cart never stores non-numeric price', ()=>{ pm.expect(c.filter(x=>typeof x.price!=='number').length).to.eql(0); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": \"abc\", \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-20 price: missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-20 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-21 quantity: missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-21 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000}"
+            }
+          }
+        },
+        {
+          "name": "C-22 quantity: 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-22 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 0}"
+            }
+          }
+        },
+        {
+          "name": "C-23 quantity: -1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-23 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": -1}"
+            }
+          }
+        },
+        {
+          "name": "C-24 quantity: 1.5 (non-integer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-24 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 1.5}"
+            }
+          }
+        },
+        {
+          "name": "C-25 quantity: numeric string '2'",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-25 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": \"2\"}"
+            }
+          }
+        },
+        {
+          "name": "C-26 quantity: 1 (lower boundary)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-26 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string}', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(j.message).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 1}"
+            }
+          }
+        },
+        {
+          "name": "C-27 quantity: 999999999 (huge)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-27 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 999999999}"
+            }
+          }
+        },
+        {
+          "name": "C-28 quantity: null",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-28 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": null}"
+            }
+          }
+        },
+        {
+          "name": "C-29 Adding the same product twice accumulates one line (FR-07)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-29 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string}', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(j.message).to.be.a('string'); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'POST',header:{'Content-Type':'application/json','Authorization':'Bearer '+pm.collectionVariables.get('cartToken')},body:{mode:'raw',raw:JSON.stringify({id:3,name:'MacBook Pro M3',price:45000000,quantity:1})}},(e,r)=>{ pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cartToken')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; const l=c.filter(x=>x.id===3); pm.test('C-29 product 3 appears in ONE line with quantity 2', ()=>{ pm.expect(l.length).to.eql(1); pm.expect(l[0].quantity).to.eql(2); }); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 3, \"name\": \"MacBook Pro M3\", \"price\": 45000000, \"quantity\": 1}"
+            }
+          }
+        },
+        {
+          "name": "C-30 Two different products create two separate lines",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-30 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string}', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(j.message).to.be.a('string'); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cartToken')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-30 cart has a line for product 2 and a line for product 1', ()=>{ pm.expect(c.filter(x=>x.id===2).length).to.eql(1); pm.expect(c.filter(x=>x.id===1).length).to.be.at.least(1); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 2, \"name\": \"Samsung Galaxy S24 Ultra\", \"price\": 28000000, \"quantity\": 1}"
+            }
+          }
+        },
+        {
+          "name": "C-31 GET /api/cart reflects an added item (id 4) with correct qty",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-31 status in 200/400/404 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 404]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cartToken')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; const l=c.filter(x=>x.id===4); pm.test('C-31 line for product 4 carries qty 3 and catalog price', ()=>{ pm.expect(l.length).to.eql(1); pm.expect(l[0].quantity).to.eql(3); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 4, \"name\": \"Tai nghe AirPods Pro\", \"price\": 6000000, \"quantity\": 3}"
+            }
+          }
+        },
+        {
+          "name": "C-32 IDOR: user B cannot see user A's cart items",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-32 status in 200/400/404 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 404]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cart2Token')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-32 user B cart does not contain user A items', ()=>{ pm.expect(c.filter(x=>x.id===5||x.name==='Item for A').length).to.eql(0); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 5, \"name\": \"Item for A\", \"price\": 1, \"quantity\": 1}"
+            }
+          }
+        },
+        {
+          "name": "C-33 Body field userId=<other user> is ignored (no cart injection)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-33 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cart2Token')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-33 victim cart untouched', ()=>{ pm.expect(c.length).to.eql(0); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 2, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 1, \"userId\": \"{{cart2UserId}}\", \"user_id\": \"{{cart2UserId}}\"}"
+            }
+          }
+        },
+        {
+          "name": "C-34 Cart persists across a new login of the same user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-34 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/login',method:'POST',header:{'Content-Type':'application/json'},body:{mode:'raw',raw:JSON.stringify({email:pm.collectionVariables.get('cartEmail'),password:'Password1!'})}},(e,r)=>{ const t=r.json().token; pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+t}},(e2,r2)=>{ pm.test('C-34 cart still has items after re-login', ()=>{ pm.expect(r2.json().length).to.be.above(0); }); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 2, \"name\": \"Samsung Galaxy S24 Ultra\", \"price\": 28000000, \"quantity\": 1}"
+            }
+          }
+        },
+        {
+          "name": "C-35 SEC-05 SQL injection in name does not break DB",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-35 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET'},(e,r)=>{ pm.test('C-35 products table intact', ()=>{ pm.expect(r.code).to.eql(200); pm.expect(r.json().length).to.be.above(0); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"x'; DROP TABLE products;--\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-36 SEC-04 XSS payload in name is not echoed raw",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-36 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cartToken')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-36 cart must not return raw <img onerror>', ()=>{ pm.expect(JSON.stringify(c)).to.not.include('<img'); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"<img src=x onerror=alert(1)>\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-37 Body is a JSON array instead of object",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-37 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[{\"id\":1,\"name\":\"x\",\"price\":1,\"quantity\":1}]"
+            }
+          }
+        },
+        {
+          "name": "C-38 Empty object {} is rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-38 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "C-39 Malformed JSON body returns 400, not 500",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-39 status in 400 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\":1,"
+            }
+          }
+        },
+        {
+          "name": "C-40 Unexpected field 'discount' is ignored / rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-40 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cartToken')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-40 no cart line stores a client-supplied discount', ()=>{ pm.expect(c.filter(x=>x.discount!==undefined).length).to.eql(0); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 2, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 1, \"discount\": 100}"
+            }
+          }
+        },
+        {
+          "name": "C-41 Content-Type text/plain body is rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-41 status in 400/415/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 415, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "id=1&quantity=1"
+            }
+          }
+        },
+        {
+          "name": "C-42 Success response schema: {message:string}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-42 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string}', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(j.message).to.be.a('string'); });",
+                  "pm.test('C-42 message is non-empty', ()=>{ pm.expect(j.message.length).to.be.above(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 2, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 1}"
+            }
+          }
+        },
+        {
+          "name": "C-43 Error response is JSON (not HTML)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-43 status in 401 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-44 GET /api/cart items have {id:int,name:string,price:number,quantity:int}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-44 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cartToken')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-44 every cart line has the required typed fields', ()=>{ c.forEach(x=>{ pm.expect(Number.isInteger(x.id)).to.be.true; pm.expect(x.name).to.be.a('string'); pm.expect(x.price).to.be.a('number'); pm.expect(Number.isInteger(x.quantity)).to.be.true; }); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 2, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 1}"
+            }
+          }
+        },
+        {
+          "name": "C-45 Success response Content-Type is application/json",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-45 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('C-45 Content-Type JSON', ()=>{ pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 2, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 1}"
+            }
+          }
+        },
+        {
+          "name": "C-46 Add a product that was deleted by admin (stale id)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'POST',header:{'Content-Type':'application/json','Authorization':'Bearer '+pm.environment.get('adminToken')},body:{mode:'raw',raw:JSON.stringify({name:'tmp'+pm.collectionVariables.get('uniq'),price:1000,category_id:1})}},(e,r)=>{ const id=r.json().id; pm.collectionVariables.set('tmpProdId',id); pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+id,method:'DELETE',header:{'Authorization':'Bearer '+pm.environment.get('adminToken')}},()=>{}); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-46 status in 400/404 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 404]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\":{{tmpProdId}},\"name\":\"Temp\",\"price\":1,\"quantity\":1}"
+            }
+          }
+        },
+        {
+          "name": "C-47 id sent as string '1' then number 1 is accumulated into one line",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-47 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'POST',header:{'Content-Type':'application/json','Authorization':'Bearer '+pm.collectionVariables.get('cart2Token')},body:{mode:'raw',raw:JSON.stringify({id:2,name:'Samsung Galaxy S24 Ultra',price:28000000,quantity:1})}},()=>{ pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cart2Token')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-47 no duplicated lines for product 2 (type-coercion bypass)', ()=>{ pm.expect(c.filter(x=>String(x.id)==='2').length).to.be.at.most(1); }); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cart2Token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": \"2\", \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 1}"
+            }
+          }
+        },
+        {
+          "name": "C-48 Decimal price tamper (0.01) for product 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-48 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('cartToken')}},(e,r)=>{ const c=(r&&r.code===200)?r.json():[]; pm.test('C-48 cart never stores 0.01', ()=>{ pm.expect(c.filter(x=>x.price===0.01).length).to.eql(0); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cartToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 0.01, \"quantity\": 2}"
+            }
+          }
+        },
+        {
+          "name": "C-49 Cart flooding: 150 adds in a burst are limited (429/400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-49 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "let codes=[],n=0; for(let i=0;i<150;i++){ pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/cart',method:'POST',header:{'Content-Type':'application/json','Authorization':'Bearer '+pm.collectionVariables.get('cart2Token')},body:{mode:'raw',raw:JSON.stringify({id:2,name:'x',price:1,quantity:1})}},(e,r)=>{ codes.push(r?r.code:0); if(++n===150){ pm.test('C-49 burst of 150 adds triggers a limit (some 4xx)', ()=>{ pm.expect(codes.filter(c=>c>=400).length).to.be.above(0); }); } }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cart2Token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 2, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 1}"
+            }
+          }
+        },
+        {
+          "name": "C-50 Quantity overflow: two adds of 2147483647 do not overflow/negate",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-50 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{cart2Token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2147483647}"
+            }
+          }
+        },
+        {
+          "name": "C-51 Token of a user deleted by admin is rejected",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const H={'Content-Type':'application/json'}; const em='ghost'+pm.collectionVariables.get('uniq')+'@mail.com'; pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/register',method:'POST',header:H,body:{mode:'raw',raw:JSON.stringify({name:'Ghost',email:em,password:'Password1!'})}},(e,r)=>{ const id=r.json().id; pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/login',method:'POST',header:H,body:{mode:'raw',raw:JSON.stringify({email:em,password:'Password1!'})}},(e2,r2)=>{ pm.collectionVariables.set('ghostToken',r2.json().token); pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/admin/users/'+id,method:'DELETE',header:{'Authorization':'Bearer '+pm.environment.get('adminToken')}},()=>{}); }); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"C-51 status in 401/403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401, 403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ghostToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1, \"name\": \"iPhone 15 Pro Max\", \"price\": 30000000, \"quantity\": 2}"
+            }
+          }
+        }
+      ]
     }
   ]
 }

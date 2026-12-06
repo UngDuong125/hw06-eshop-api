@@ -133,3 +133,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: C-46..C-51: deleted product, id type-coercion bypass, decimal price tamper, flooding, quantity overflow, token of deleted user.
 - My review: PROPOSED by agent; student must confirm/replace.
 
+## #14 - API2: implement in Postman
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 17:40-17:50
+- Prompt:
+```
+[agent step prompt] Generate Postman requests + assertions for cart TCs; Setup creates users A/B, forges tampered / alg=none tokens.
+```
+- Output: Collection now has folder 'API2 - POST /api/cart' (51 requests).
+- My review: Student to inspect scripts in Postman.
+
