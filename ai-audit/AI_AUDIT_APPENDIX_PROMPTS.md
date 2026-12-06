@@ -163,3 +163,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: 7 bugs (BUG-B1-01..07) in bugs/BUGS.md; drafts in bugs/issue_drafts/API2.md.
 - My review: Student must file GitHub issues with screenshots; severities are proposals.
 
+## #17 - API3 /api/products: generate TCs in 4 steps (a partitions, b state/side effects, c security/roles, d schema)
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 18:10-18:25
+- Prompt:
+```
+[agent step prompts derived from request #4] (a) partitions for name/price/description/imageUrl/category_id, (b) create->GET side effects and duplicates, (c) role escalation (none/customer/admin), SQLi, stored XSS, mass assignment, (d) schema.
+```
+- Output: 50 TCs (P-01..P-50): Partition 27, Security 15, State 4, Schema 4 -> testcases/TestCases_API3.xlsx
+- My review: PENDING student review.
+

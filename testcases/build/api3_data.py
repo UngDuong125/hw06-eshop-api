@@ -154,7 +154,7 @@ OWN = [
    result="401/403; product unchanged"),
  tc("P-53","DELETE /api/products/:id without token must not delete a product","FR-12","Security","DELETE","/api/products/{{tmpProdId2}}",body=None,auth="none",exp=(401,403),sch="err",src="Own",
    pre="pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'POST',header:{'Content-Type':'application/json','Authorization':'Bearer '+pm.environment.get('adminToken')},body:{mode:'raw',raw:JSON.stringify({name:'victim2'+pm.collectionVariables.get('uniq'),price:5000,category_id:1})}},(e,r)=>{ const id=r.json().id; pm.collectionVariables.set('tmpProdId2',id); const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(id); pm.collectionVariables.set('createdProducts',JSON.stringify(a)); });",
-   extra="pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+pm.collectionVariables.get('tmpProdId2'),method:'GET'},(e,r)=>{ pm.test('P-53 victim product still exists', ()=>{ pm.expect(r.code).to.eql(200); pm.expect(r.json()).to.not.equal(null); }); });",
+   extra="pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+pm.collectionVariables.get('tmpProdId2'),method:'GET'},(e,r)=>{ pm.test('P-53 victim product still exists', ()=>{ pm.expect(r.json().id).to.eql(pm.collectionVariables.get('tmpProdId2')); }); });",
    result="401/403; product still exists"),
  P("P-54","Leading/trailing whitespace in name is trimmed","FR-15","Partition",body=prod(name="   Trim {{uniq}}   "),auth="admin",exp=(200,),sch="prod_ok",src="Own",
    extra=GETP("j.id","pm.test('P-54 stored name is trimmed', ()=>{ pm.expect(p.name).to.eql('Trim '+pm.collectionVariables.get('uniq')); });"),result="name stored trimmed"),
