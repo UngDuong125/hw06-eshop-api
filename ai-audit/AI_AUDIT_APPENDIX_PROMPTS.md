@@ -223,3 +223,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: 10 bugs (BUG-C1-01..10); BUG-C1-10 found by exploratory curl, not by a TC (should become a TC).
 - My review: Student files issues + screenshots.
 
+## #23 - Phase 4: full combined Newman run + REPORT/README/TestSummary
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 19:15-19:30
+- Prompt:
+```
+[agent step prompt] Run all three folders together -> newman-reports/full.html; copy Excel tables into REPORT.md; build TestSummary.xlsx; list Postman features.
+```
+- Output: full run: 341 assertions, 109 failed (SUT defects). TestSummary.xlsx, REPORT §2-5, README table filled. Workspace/monitor/mock server left as student TODO.
+- My review: Numbers computed from the xlsx/newman output by testcases/build/summary.py; student verifies.
+

@@ -13,31 +13,31 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 - Docs in Markdown; Excel tables must be copied into REPORT.md; produce PDFs at the end.
 
 ## Phase 0 – Setup
-- [ ] 0.1 Start SUT (`eshop-sut/setup_guide.md`), confirm `GET /api/products` works; note admin credentials/seed data.
-- [ ] 0.2 Read spec fully; extract per-API contract (params, status codes, SEC-01..07) into `api-spec/notes.md`.
+- [x] 0.1 Start SUT (`eshop-sut/setup_guide.md`), confirm `GET /api/products` works; note admin credentials/seed data.
+- [x] 0.2 Read spec fully; extract per-API contract (params, status codes, SEC-01..07) into `api-spec/notes.md`.
 - [ ] 0.3 Optional: convert spec to `api-spec/openapi.yaml` (if AI-generated, audit it and log it).
-- [ ] 0.4 Install tools: Node, `npm i -g newman newman-reporter-htmlextra`; create Postman workspace.
-- [ ] 0.5 Create collection `postman/eshop-api.postman_collection.json` + environment `local.postman_environment.json` (`baseUrl`, `studentId=23120034`, `userToken`, `adminToken`). Collection-level pre-request script sets header `X-Student-Id` and `console.log`s it.
+- [x] 0.4 Install tools: Node, `npm i -g newman newman-reporter-htmlextra`; create Postman workspace.
+- [x] 0.5 Create collection `postman/eshop-api.postman_collection.json` + environment `local.postman_environment.json` (`baseUrl`, `studentId=23120034`, `userToken`, `adminToken`). Collection-level pre-request script sets header `X-Student-Id` and `console.log`s it.
 - [ ] 0.6 **Student:** screenshot Postman console showing the header → `evidence/x-student-id/`.
 - [ ] 0.7 Commit: `HW06 setup`.
 
 ## Phase 1 – API 1: POST /api/register (Pool A)
-- [ ] 1.1 Generate (step prompts, log each): (a) domain partitions name/email/password; (b) state/duplicate-email behaviour; (c) security (SQLi, XSS, mass assignment e.g. `role`, brute-force, SEC-01..07); (d) response schema. Target ≥35 TCs → `testcases/TestCases_API1.xlsx` (use `/test-case-writing` skill). Commit `HW06 API1: generate`.
-- [ ] 1.2 Audit each TC VALID/INVALID/INCOMPLETE + reasoning + correction. Commit `HW06 API1: audit`.
-- [ ] 1.3 Extend ≥5 own TCs the AI missed + "why AI missed it". Commit `HW06 API1: extend`.
-- [ ] 1.4 Implement in Postman (tests per request, schema checks, data-driven CSV in `postman/data/register.csv`). Commit `HW06 API1: postman`.
-- [ ] 1.5 Execute with Newman → `newman-reports/api1.html`; record pass/fail. Student captures terminal showing hostname. Commit `HW06 API1: execute`.
-- [ ] 1.6 Bugs: reproduce, add to `bugs/BUGS.md`, draft issue text; **student** files on GitHub with screenshot (`bugs/screenshots/`). Commit `HW06 API1: bugs`.
+- [x] 1.1 Generate (step prompts, log each): (a) domain partitions name/email/password; (b) state/duplicate-email behaviour; (c) security (SQLi, XSS, mass assignment e.g. `role`, brute-force, SEC-01..07); (d) response schema. Target ≥35 TCs → `testcases/TestCases_API1.xlsx` (use `/test-case-writing` skill). Commit `HW06 API1: generate`.
+- [ ] 1.2 (agent PROPOSED, student must confirm) Audit each TC VALID/INVALID/INCOMPLETE + reasoning + correction. Commit `HW06 API1: audit`.
+- [ ] 1.3 (agent PROPOSED, student must confirm) Extend ≥5 own TCs the AI missed + "why AI missed it". Commit `HW06 API1: extend`.
+- [x] 1.4 Implement in Postman (tests per request, schema checks, data-driven CSV in `postman/data/register.csv`). Commit `HW06 API1: postman`.
+- [x] 1.5 (student still captures hostname screenshot) Execute with Newman → `newman-reports/api1.html`; record pass/fail. Student captures terminal showing hostname. Commit `HW06 API1: execute`.
+- [ ] 1.6 (bugs reproduced + drafted; STUDENT must file GitHub issues + screenshots) Bugs: reproduce, add to `bugs/BUGS.md`, draft issue text; **student** files on GitHub with screenshot (`bugs/screenshots/`). Commit `HW06 API1: bugs`.
 
 ## Phase 2 – API 2: POST /api/cart (Pool B)
-Same steps 2.1–2.6 as Phase 1. Focus: auth/token (missing, expired, other user → IDOR), `price` tampering (client-sent price), quantity 0/negative/huge/float, non-existent product id, id/name/price mismatch, duplicate add (accumulate?), schema, SQLi in name.
+**Agent status 2026-12-06: generate/audit(proposed)/extend(proposed)/postman/execute/bugs done for API2 (45 AI + 6 own TCs, 7 bugs); student confirmations/issues pending.** Same steps 2.1–2.6 as Phase 1. Focus: auth/token (missing, expired, other user → IDOR), `price` tampering (client-sent price), quantity 0/negative/huge/float, non-existent product id, id/name/price mismatch, duplicate add (accumulate?), schema, SQLi in name.
 
 ## Phase 3 – API 3: POST /api/products (Pool C)
-Same steps 3.1–3.6. Focus: role escalation (no token / customer token / admin), price ≤0, name empty/long, `category_id` nonexistent, `imageUrl` format, XSS stored, duplicate product, mass assignment, schema; FR-15 CRUD side effects (verify with GET /api/products/:id; clean up created data).
+**Agent status 2026-12-06: done for API3 (50 AI + 6 own TCs, 10 bugs); student confirmations/issues pending.** Same steps 3.1–3.6. Focus: role escalation (no token / customer token / admin), price ≤0, name empty/long, `category_id` nonexistent, `imageUrl` format, XSS stored, duplicate product, mass assignment, schema; FR-15 CRUD side effects (verify with GET /api/products/:id; clean up created data).
 
 ## Phase 4 – Cross-cutting Postman features
-- [ ] 4.1 Use & list: workspace, collection, variables, environment, pre-request, tests, data-driven runner, monitor, mock server (screenshots in `evidence/`). Update REPORT §5.
-- [ ] 4.2 Combined run of all 3 folders → `newman-reports/full.html`.
+- [ ] 4.1 (REPORT §5 updated; STUDENT: workspace/monitor/mock server + screenshots) Use & list: workspace, collection, variables, environment, pre-request, tests, data-driven runner, monitor, mock server (screenshots in `evidence/`). Update REPORT §5.
+- [x] 4.2 Combined run of all 3 folders → `newman-reports/full.html`.
 
 ## Phase 5 – CI/CD
 - [ ] 5.1 Finish `.github/workflows/api-tests.yml` (checkout SUT, start, Newman, upload report). Push repo to GitHub (public).

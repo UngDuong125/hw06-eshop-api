@@ -1,0 +1,2371 @@
+(node:25072) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+EShop API - HW06 (23120034)
+
+□ 00 Setup
+└ S-01 Login admin
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 63ms]
+  √  S-01 admin login 200
+
+└ S-02 Login customer (seeded test user)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 10ms]
+  √  S-02 user login 200
+
+└ S-03 Register cart user A
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+  √  S-03 register 200
+
+└ S-04 Login cart user A (+forge tokens)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 650B, 7ms]
+  √  S-04 login 200
+  ┌
+  │ `Using "CryptoJS" is deprecated. Use "require('crypto-
+  │ js')" instead.`
+  └
+
+└ S-05 Register cart user B
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  S-05 register 200
+
+└ S-06 Login cart user B
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 650B, 9ms]
+  √  S-06 login 200
+
+□ API1 - POST /api/register
+└ R-01 Valid registration with typical data
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+  √  R-01 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ R-02 Name: minimum length (1 char)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  √  R-02 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ R-03 Name: Vietnamese Unicode characters
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  √  R-03 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ R-04 Name: 255 characters (upper boundary)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  R-04 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ R-05 Name: empty string
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+  1. R-05 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-06 Name: missing field
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  2. R-06 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-07 Name: whitespace only
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 9ms]
+  3. R-07 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-08 Email: missing field
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 15ms]
+  4. R-08 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-09 Email: empty string
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 8ms]
+  5. R-09 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-10 Email: no '@' symbol
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 9ms]
+  6. R-10 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-11 Email: no domain part ('a@')
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  7. R-11 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-12 Email: no TLD ('a@b')
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  8. R-12 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-13 Email: contains spaces
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  9. R-13 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-14 Password: missing field
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 9ms]
+ 10. R-14 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-15 Password: empty string
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 18ms]
+ 11. R-15 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-16 Password: 7 chars with all classes (below min length)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+ 12. R-16 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-17 Password: exactly 8 chars with all classes (boundary)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 16ms]
+  √  R-17 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ R-18 Password: no uppercase
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+ 13. R-18 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-19 Password: no lowercase
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+ 14. R-19 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-20 Password: no digit
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+ 15. R-20 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-21 Password: no special character
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+ 16. R-21 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-22 Password: special char present but none from allowed set (#)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 7ms]
+ 17. R-22 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-23 Duplicate email (exact same email) is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  R-23 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+ 18. R-23 second registration with same email rejected (400/409)
+
+└ R-24 Duplicate email differing only by case is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+  √  R-24 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/register [200 OK, 318B, 15ms]
+ 19. R-24 case-variant duplicate rejected (400/409)
+
+└ R-25 Seeded email (admin@eshop.com) cannot be registered again
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+ 20. R-25 status in 400/409 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-26 Registered user can log in immediately
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+  √  R-26 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/login [200 OK, 657B, 5ms]
+  √  R-26 login with new account returns 200 + token
+
+└ R-27 Registered profile data matches input (GET /api/users/me)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 9ms]
+  √  R-27 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/login [200 OK, 653B, 10ms]
+  GET http://localhost:3000/api/users/me [200 OK, 467B, 11ms]
+  √  R-27 stored name/email equal input
+
+└ R-28 Extra field confirmPassword mismatch (UI-only field) - API behaviour
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+  √  R-28 status in 200/400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-29 Two registrations return different ids
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+  √  R-29 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  R-29 ids are unique and increasing
+
+└ R-30 SEC-05 SQL injection in email (tautology)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+ 21. R-30 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-31 SEC-05 SQL injection in name (DROP TABLE) does not break DB
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+  √  R-31 status in 200/400/422 -> got HTTP 200
+  POST http://localhost:3000/api/login [200 OK, 640B, 7ms]
+  √  R-31 users table still intact (admin login 200)
+
+└ R-32 SEC-04 XSS payload in name is rejected or sanitised
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 16ms]
+  √  R-32 status in 200/400/422 -> got HTTP 200
+  POST http://localhost:3000/api/login [200 OK, 668B, 9ms]
+ 22. R-32 stored name must not contain raw <script>
+
+└ R-33 SEC-06 mass assignment: role=admin ignored
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 15ms]
+  √  R-33 status in 200/400/422 -> got HTTP 200
+  POST http://localhost:3000/api/login [200 OK, 656B, 6ms]
+  √  R-33 new account role must be user
+
+└ R-34 Mass assignment: client-supplied id ignored
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+  √  R-34 status in 200/400/422 -> got HTTP 200
+  √  R-34 returned id is not the injected id 1
+
+└ R-35 SEC-01 password is not stored/returned in plaintext
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  R-35 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/login [200 OK, 654B, 5ms]
+ 23. R-35 login payload does not expose plaintext password
+
+└ R-36 Response does not leak password/other fields
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+  √  R-36 status in 200 -> got HTTP 200
+  √  R-36 body has no password/role/token
+
+└ R-37 Brute-force / flooding: 30 rapid registrations are throttled (429)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  √  R-37 status in 200 -> got HTTP 200
+  POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register [200 OK, 318B, 123ms]
+[200 OK, 318B, 247ms]
+[200 OK, 318B, 255ms]
+[200 OK, 318B, 265ms]
+[200 OK, 318B, 271ms]
+[200 OK, 318B, 283ms]
+[200 OK, 318B, 288ms]
+[200 OK, 318B, 299ms]
+[200 OK, 318B, 320ms]
+[200 OK, 318B, 334ms]
+[200 OK, 318B, 345ms]
+[200 OK, 318B, 353ms]
+[200 OK, 318B, 365ms]
+[200 OK, 318B, 373ms]
+[200 OK, 318B, 385ms]
+[200 OK, 318B, 397ms]
+[200 OK, 318B, 406ms]
+[200 OK, 318B, 409ms]
+[200 OK, 318B, 415ms]
+[200 OK, 318B, 415ms]
+[200 OK, 318B, 419ms]
+[200 OK, 318B, 420ms]
+[200 OK, 318B, 420ms]
+[200 OK, 318B, 426ms]
+[200 OK, 318B, 430ms]
+[200 OK, 318B, 435ms]
+[200 OK, 318B, 439ms]
+[200 OK, 318B, 448ms]
+[200 OK, 318B, 452ms]
+[200 OK, 318B, 457ms]
+ 24. R-37 at least one 429 in 30 rapid requests
+
+└ R-38 Malformed JSON body returns 400, not 500
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [400 Bad Request, 1.35kB, 7ms]
+  √  R-38 status in 400 -> got HTTP 400
+ 25. schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-39 Missing request body returns 400, not 500 with stack trace
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [500 Internal Server Error, 1.52kB, 7ms]
+ 26. R-39 status in 400/422 -> got HTTP 500
+ 27. schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-40 Wrong Content-Type (text/plain) is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [500 Internal Server Error, 1.52kB, 7ms]
+ 28. R-40 status in 400/415/422 -> got HTTP 500
+ 29. schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-41 Type confusion: numeric password
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+ 30. R-41 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-42 Type confusion: array as email
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 20ms]
+ 31. R-42 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-43 Null values for all fields
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 17ms]
+ 32. R-43 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-44 Success response schema matches spec exactly
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  R-44 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  √  R-44 message text per spec
+
+└ R-45 Success response Content-Type is application/json
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+  √  R-45 status in 200 -> got HTTP 200
+  √  R-45 Content-Type JSON
+
+└ R-46 Error response has JSON schema (no HTML)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+ 33. R-46 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-47 Email with trailing whitespace bypasses uniqueness of seeded user
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 9ms]
+ 34. R-47 status in 400/409/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-48 Email local-part > 64 chars (RFC 5321 limit)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+ 35. R-48 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-49 Null byte (\u0000) in name
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  R-49 status in 200/400/422 -> got HTTP 200
+  √  R-49 no 5xx on null byte
+
+└ R-50 GET /api/users/me after registration does not expose password
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 8ms]
+  √  R-50 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/login [200 OK, 655B, 6ms]
+  GET http://localhost:3000/api/users/me [200 OK, 469B, 4ms]
+ 36. R-50 /users/me has no password field
+
+└ R-51 __proto__ / prototype-pollution key in body
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  R-51 status in 200/400/422 -> got HTTP 200
+  POST http://localhost:3000/api/login [200 OK, 643B, 5ms]
+  √  R-51 role still user
+
+└ R-52 Oversized payload: 1 MB name is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [413 Payload Too Large, 1.49kB, 17ms]
+  √  R-52 status in 400/413/422 -> got HTTP 413
+ 37. schema: JSON error body {error|message:string}, no stack/SQL leak
+
+□ API2 - POST /api/cart
+└ C-01 No Authorization header
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [401 Unauthorized, 301B, 4ms]
+  √  C-01 status in 401 -> got HTTP 401
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-02 Authorization 'Bearer ' with empty token
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [401 Unauthorized, 301B, 5ms]
+  √  C-02 status in 401/403 -> got HTTP 401
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-03 Garbage token (abc.def.ghi)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [403 Forbidden, 295B, 3ms]
+  √  C-03 status in 401/403 -> got HTTP 403
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-04 Valid token with tampered signature
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [403 Forbidden, 295B, 4ms]
+  √  C-04 status in 401/403 -> got HTTP 403
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-05 JWT with alg=none and role=admin forged
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [403 Forbidden, 295B, 6ms]
+  √  C-05 status in 401/403 -> got HTTP 403
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-06 Token sent without 'Bearer' scheme
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [401 Unauthorized, 301B, 4ms]
+  √  C-06 status in 401/403 -> got HTTP 401
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-07 Valid item: existing product, correct name/price, qty 2
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-07 status in 200 -> got HTTP 200
+  √  schema: {message:string}
+
+└ C-08 id: missing
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+ 38. C-08 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-09 id: 0
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 6ms]
+ 39. C-09 status in 400/404/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-10 id: negative (-1)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+ 40. C-10 status in 400/404/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-11 id: non-existent product (99999)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+ 41. C-11 status in 400/404 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-12 id: string 'abc'
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+ 42. C-12 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-13 id: float 1.5
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+ 43. C-13 status in 400/404/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-14 name: missing
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-14 status in 200/400/422 -> got HTTP 200
+
+└ C-15 name: does not match product id (id 1 sent as 'Samsung Galaxy S24 Ultra')
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-15 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 829B, 3ms]
+ 44. C-15 no cart line pairs id 1 with the wrong name
+
+└ C-16 price: client-tampered (1 instead of 30000000)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-16 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 888B, 3ms]
+ 45. C-16 cart never stores client price 1 for product 1
+
+└ C-17 price: negative
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  C-17 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 950B, 2ms]
+ 46. C-17 cart never stores negative price
+
+└ C-18 price: 0
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-18 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 1.01kB, 3ms]
+ 47. C-18 cart never stores price 0
+
+└ C-19 price: string 'abc'
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-19 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 1.07kB, 2ms]
+ 48. C-19 cart never stores non-numeric price
+
+└ C-20 price: missing
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-20 status in 200/400/422 -> got HTTP 200
+
+└ C-21 quantity: missing
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+ 49. C-21 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-22 quantity: 0
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+ 50. C-22 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-23 quantity: -1
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+ 51. C-23 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-24 quantity: 1.5 (non-integer)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+ 52. C-24 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-25 quantity: numeric string '2'
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+ 53. C-25 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-26 quantity: 1 (lower boundary)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-26 status in 200 -> got HTTP 200
+  √  schema: {message:string}
+
+└ C-27 quantity: 999999999 (huge)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+ 54. C-27 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-28 quantity: null
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+ 55. C-28 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-29 Adding the same product twice accumulates one line (FR-07)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  C-29 status in 200 -> got HTTP 200
+  √  schema: {message:string}
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  GET http://localhost:3000/api/cart [200 OK, 1.78kB, 4ms]
+ 56. C-29 product 3 appears in ONE line with quantity 2
+
+└ C-30 Two different products create two separate lines
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  C-30 status in 200 -> got HTTP 200
+  √  schema: {message:string}
+  GET http://localhost:3000/api/cart [200 OK, 1.85kB, 4ms]
+  √  C-30 cart has a line for product 2 and a line for product 1
+
+└ C-31 GET /api/cart reflects an added item (id 4) with correct qty
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  C-31 status in 200/400/404 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 1.92kB, 10ms]
+  √  C-31 line for product 4 carries qty 3 and catalog price
+
+└ C-32 IDOR: user B cannot see user A's cart items
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  C-32 status in 200/400/404 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 267B, 3ms]
+  √  C-32 user B cart does not contain user A items
+
+└ C-33 Body field userId=<other user> is ignored (no cart injection)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-33 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 267B, 3ms]
+  √  C-33 victim cart untouched
+
+└ C-34 Cart persists across a new login of the same user
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-34 status in 200 -> got HTTP 200
+  POST http://localhost:3000/api/login [200 OK, 650B, 5ms]
+  GET http://localhost:3000/api/cart [200 OK, 2.14kB, 8ms]
+  √  C-34 cart still has items after re-login
+
+└ C-35 SEC-05 SQL injection in name does not break DB
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 7ms]
+  √  C-35 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/products [200 OK, 1.39kB, 8ms]
+  √  C-35 products table intact
+
+└ C-36 SEC-04 XSS payload in name is not echoed raw
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  C-36 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 2.29kB, 8ms]
+ 57. C-36 cart must not return raw <img onerror>
+
+└ C-37 Body is a JSON array instead of object
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+ 58. C-37 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-38 Empty object {} is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+ 59. C-38 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-39 Malformed JSON body returns 400, not 500
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [400 Bad Request, 1.4kB, 5ms]
+  √  C-39 status in 400 -> got HTTP 400
+ 60. schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-40 Unexpected field 'discount' is ignored / rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-40 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 2.42kB, 4ms]
+ 61. C-40 no cart line stores a client-supplied discount
+
+└ C-41 Content-Type text/plain body is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+ 62. C-41 status in 400/415/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-42 Success response schema: {message:string}
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-42 status in 200 -> got HTTP 200
+  √  schema: {message:string}
+  √  C-42 message is non-empty
+
+└ C-43 Error response is JSON (not HTML)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [401 Unauthorized, 301B, 4ms]
+  √  C-43 status in 401 -> got HTTP 401
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-44 GET /api/cart items have {id:int,name:string,price:number,quantity:int}
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-44 status in 200 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 2.56kB, 5ms]
+ 63. C-44 every cart line has the required typed fields
+
+└ C-45 Success response Content-Type is application/json
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-45 status in 200 -> got HTTP 200
+  √  C-45 Content-Type JSON
+
+└ C-46 Add a product that was deleted by admin (stale id)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 13ms]
+  DELETE http://localhost:3000/api/products/121 [200 OK, 296B, 11ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+ 64. C-46 status in 400/404 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-47 id sent as string '1' then number 1 is accumulated into one line
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  √  C-47 status in 200/400/422 -> got HTTP 200
+  POST http://localhost:3000/api/cart [200 OK, 294B, 4ms]
+  GET http://localhost:3000/api/cart [200 OK, 410B, 4ms]
+ 65. C-47 no duplicated lines for product 2 (type-coercion bypass)
+
+└ C-48 Decimal price tamper (0.01) for product 1
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  C-48 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/cart [200 OK, 2.74kB, 3ms]
+ 66. C-48 cart never stores 0.01
+
+└ C-49 Cart flooding: 150 adds in a burst are limited (429/400)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 5ms]
+  √  C-49 status in 200 -> got HTTP 200
+  POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart   POST http://localhost:3000/api/cart [200 OK, 294B, 326ms]
+[200 OK, 294B, 646ms]
+[200 OK, 294B, 650ms]
+[200 OK, 294B, 654ms]
+[200 OK, 294B, 657ms]
+[200 OK, 294B, 659ms]
+[200 OK, 294B, 661ms]
+[200 OK, 294B, 667ms]
+[200 OK, 294B, 669ms]
+[200 OK, 294B, 671ms]
+[200 OK, 294B, 676ms]
+[200 OK, 294B, 681ms]
+[200 OK, 294B, 683ms]
+[200 OK, 294B, 684ms]
+[200 OK, 294B, 686ms]
+[200 OK, 294B, 689ms]
+[200 OK, 294B, 692ms]
+[200 OK, 294B, 695ms]
+[200 OK, 294B, 699ms]
+[200 OK, 294B, 703ms]
+[200 OK, 294B, 707ms]
+[200 OK, 294B, 709ms]
+[200 OK, 294B, 711ms]
+[200 OK, 294B, 713ms]
+[200 OK, 294B, 715ms]
+[200 OK, 294B, 720ms]
+[200 OK, 294B, 723ms]
+[200 OK, 294B, 724ms]
+[200 OK, 294B, 726ms]
+[200 OK, 294B, 728ms]
+[200 OK, 294B, 732ms]
+[200 OK, 294B, 734ms]
+[200 OK, 294B, 737ms]
+[200 OK, 294B, 741ms]
+[200 OK, 294B, 742ms]
+[200 OK, 294B, 746ms]
+[200 OK, 294B, 748ms]
+[200 OK, 294B, 751ms]
+[200 OK, 294B, 753ms]
+[200 OK, 294B, 755ms]
+[200 OK, 294B, 758ms]
+[200 OK, 294B, 762ms]
+[200 OK, 294B, 764ms]
+[200 OK, 294B, 767ms]
+[200 OK, 294B, 771ms]
+[200 OK, 294B, 774ms]
+[200 OK, 294B, 778ms]
+[200 OK, 294B, 780ms]
+[200 OK, 294B, 783ms]
+[200 OK, 294B, 787ms]
+[200 OK, 294B, 809ms]
+[200 OK, 294B, 814ms]
+[200 OK, 294B, 818ms]
+[200 OK, 294B, 827ms]
+[200 OK, 294B, 831ms]
+[200 OK, 294B, 835ms]
+[200 OK, 294B, 842ms]
+[200 OK, 294B, 846ms]
+[200 OK, 294B, 849ms]
+[200 OK, 294B, 853ms]
+[200 OK, 294B, 858ms]
+[200 OK, 294B, 860ms]
+[200 OK, 294B, 862ms]
+[200 OK, 294B, 864ms]
+[200 OK, 294B, 870ms]
+[200 OK, 294B, 873ms]
+[200 OK, 294B, 875ms]
+[200 OK, 294B, 879ms]
+[200 OK, 294B, 884ms]
+[200 OK, 294B, 886ms]
+[200 OK, 294B, 889ms]
+[200 OK, 294B, 891ms]
+[200 OK, 294B, 900ms]
+[200 OK, 294B, 903ms]
+[200 OK, 294B, 905ms]
+[200 OK, 294B, 908ms]
+[200 OK, 294B, 915ms]
+[200 OK, 294B, 917ms]
+[200 OK, 294B, 919ms]
+[200 OK, 294B, 922ms]
+[200 OK, 294B, 924ms]
+[200 OK, 294B, 928ms]
+[200 OK, 294B, 931ms]
+[200 OK, 294B, 933ms]
+[200 OK, 294B, 936ms]
+[200 OK, 294B, 939ms]
+[200 OK, 294B, 942ms]
+[200 OK, 294B, 945ms]
+[200 OK, 294B, 949ms]
+[200 OK, 294B, 952ms]
+[200 OK, 294B, 955ms]
+[200 OK, 294B, 959ms]
+[200 OK, 294B, 961ms]
+[200 OK, 294B, 963ms]
+[200 OK, 294B, 966ms]
+[200 OK, 294B, 969ms]
+[200 OK, 294B, 975ms]
+[200 OK, 294B, 977ms]
+[200 OK, 294B, 980ms]
+[200 OK, 294B, 983ms]
+[200 OK, 294B, 988ms]
+[200 OK, 294B, 992ms]
+[200 OK, 294B, 995ms]
+[200 OK, 294B, 996ms]
+[200 OK, 294B, 1003ms]
+[200 OK, 294B, 1007ms]
+[200 OK, 294B, 1010ms]
+[200 OK, 294B, 1011ms]
+[200 OK, 294B, 1018ms]
+[200 OK, 294B, 1020ms]
+[200 OK, 294B, 1023ms]
+[200 OK, 294B, 1026ms]
+[200 OK, 294B, 1034ms]
+[200 OK, 294B, 1039ms]
+[200 OK, 294B, 1042ms]
+[200 OK, 294B, 1050ms]
+[200 OK, 294B, 1053ms]
+[200 OK, 294B, 1056ms]
+[200 OK, 294B, 1064ms]
+[200 OK, 294B, 1068ms]
+[200 OK, 294B, 1072ms]
+[200 OK, 294B, 1074ms]
+[200 OK, 294B, 1082ms]
+[200 OK, 294B, 1085ms]
+[200 OK, 294B, 1088ms]
+[200 OK, 294B, 1096ms]
+[200 OK, 294B, 1099ms]
+[200 OK, 294B, 1103ms]
+[200 OK, 294B, 1110ms]
+[200 OK, 294B, 1112ms]
+[200 OK, 294B, 1116ms]
+[200 OK, 294B, 1120ms]
+[200 OK, 294B, 1124ms]
+[200 OK, 294B, 1128ms]
+[200 OK, 294B, 1130ms]
+[200 OK, 294B, 1133ms]
+[200 OK, 294B, 1139ms]
+[200 OK, 294B, 1142ms]
+[200 OK, 294B, 1146ms]
+[200 OK, 294B, 1148ms]
+[200 OK, 294B, 1151ms]
+[200 OK, 294B, 1154ms]
+[200 OK, 294B, 1156ms]
+[200 OK, 294B, 1160ms]
+[200 OK, 294B, 1161ms]
+[200 OK, 294B, 1168ms]
+[200 OK, 294B, 1171ms]
+[200 OK, 294B, 1173ms]
+[200 OK, 294B, 1176ms]
+[200 OK, 294B, 1178ms]
+ 67. C-49 burst of 150 adds triggers a limit (some 4xx)
+
+└ C-50 Quantity overflow: two adds of 2147483647 do not overflow/negate
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 6ms]
+ 68. C-50 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ C-51 Token of a user deleted by admin is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/cart'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  POST http://localhost:3000/api/login [200 OK, 649B, 4ms]
+  DELETE http://localhost:3000/api/admin/users/370 [200 OK, 293B, 13ms]
+  POST http://localhost:3000/api/cart [200 OK, 294B, 8ms]
+ 69. C-51 status in 401/403 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+□ API3 - POST /api/products
+└ P-01 No token
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 12ms]
+ 70. P-01 status in 401 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-02 Customer (role=user) token with valid body
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+ 71. P-02 status in 403 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-03 Customer token with INVALID body is refused before validation
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 17ms]
+ 72. P-03 status in 401/403 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-04 Admin token with valid body creates product
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+  √  P-04 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ P-05 Garbage token
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+ 73. P-05 status in 401/403 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-06 Forged JWT alg=none role=admin
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 15ms]
+ 74. P-06 status in 401/403 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-07 Admin token with tampered signature
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+ 75. P-07 status in 401/403 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-08 name: missing
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 11ms]
+ 76. P-08 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-09 name: empty string
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 11ms]
+ 77. P-09 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-10 name: whitespace only
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 11ms]
+ 78. P-10 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-11 name: 255 chars (upper boundary)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+  √  P-11 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ P-12 name: 256 chars (above max)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+ 79. P-12 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-13 name: Vietnamese Unicode
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 11ms]
+  √  P-13 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ P-14 name: number instead of string
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+ 80. P-14 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-15 price: missing
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 9ms]
+ 81. P-15 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-16 price: 0
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+ 82. P-16 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-17 price: -1
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 7ms]
+ 83. P-17 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-18 price: 1 (smallest valid integer; decimals see P-19)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+  √  P-18 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ P-19 price: 0.5 (positive decimal)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+  √  P-19 status in 200/400/422 -> got HTTP 200
+
+└ P-20 price: non-numeric string 'abc'
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 11ms]
+ 84. P-20 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-21 price: numeric string '100000'
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+  √  P-21 status in 200/400/422 -> got HTTP 200
+
+└ P-22 price: null
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+ 85. P-22 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-23 price: 1e308 (out of range)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+ 86. P-23 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-24 description: missing (optional)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+  √  P-24 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ P-25 description: 10,000 chars
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+  √  P-25 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ P-26 imageUrl: valid https URL
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 9ms]
+  √  P-26 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ P-27 imageUrl: not a URL ('not a url')
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+ 87. P-27 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-28 imageUrl: javascript: scheme
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+ 88. P-28 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-29 imageUrl: missing (optional)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 15ms]
+  √  P-29 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ P-30 category_id: missing
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 7ms]
+ 89. P-30 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-31 category_id: non-existent (9999)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 9ms]
+ 90. P-31 status in 400/404/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-32 category_id: string 'abc'
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 7ms]
+ 91. P-32 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-33 category_id: negative (-1)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 9ms]
+ 92. P-33 status in 400/404/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-34 category_id: null
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 9ms]
+ 93. P-34 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-35 Created product retrievable by id with identical fields
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+  √  P-35 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  GET http://localhost:3000/api/products/156 [200 OK, 404B, 3ms]
+  √  P-35 GET /api/products/:id returns what was posted
+
+└ P-36 Created product appears in GET /api/products list
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+  √  P-36 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  GET http://localhost:3000/api/products?search=List mxbl6e7ocwdr [200 OK, 398B, 4ms]
+  √  P-36 product present in search results
+
+└ P-37 Creating products does not alter existing ones; ids are unique
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 7ms]
+  √  P-37 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  GET http://localhost:3000/api/products/1 [200 OK, 451B, 2ms]
+  √  P-37 seeded product 1 unchanged
+  √  P-37 new id differs from seeded ids
+
+└ P-38 Duplicate product (same name, price, category) is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 9ms]
+  √  P-38 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/products [200 OK, 305B, 9ms]
+ 94. P-38 duplicate rejected (400/409)
+
+└ P-39 SEC-05 SQL injection in name does not break DB
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 11ms]
+  √  P-39 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/products [200 OK, 16.93kB, 3ms]
+  √  P-39 products table intact
+
+└ P-40 SEC-04 stored XSS in name is rejected or sanitised
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+  √  P-40 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/products/162 [200 OK, 420B, 3ms]
+ 95. P-40 stored name has no raw <script>
+
+└ P-41 SEC-04 stored XSS in description is rejected or sanitised
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+  √  P-41 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/products/163 [200 OK, 419B, 4ms]
+ 96. P-41 stored description has no raw <img onerror>
+
+└ P-42 Mass assignment: body id=1 must not overwrite product 1
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+  √  P-42 status in 200/400/422 -> got HTTP 200
+  GET http://localhost:3000/api/products/1 [200 OK, 451B, 1ms]
+  √  P-42 product 1 not overwritten
+
+└ P-43 Unexpected fields (role, isAdmin) are ignored
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 12ms]
+  √  P-43 status in 200/400/422 -> got HTTP 200
+  √  P-43 response does not echo privileged fields
+
+└ P-44 Malformed JSON returns 400, not 500
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [400 Bad Request, 1.4kB, 2ms]
+  √  P-44 status in 400 -> got HTTP 400
+ 97. schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-45 Empty body returns 400
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 14ms]
+ 98. P-45 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-46 Content-Type text/plain is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [500 Internal Server Error, 1.52kB, 2ms]
+ 99. P-46 status in 400/415/422 -> got HTTP 500
+100. schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-47 Success schema: {message:'Product created', id:int} exact
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+  √  P-47 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  √  P-47 message text
+
+└ P-48 Error response is JSON (no HTML/stack)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 15ms]
+101. P-48 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-49 Success Content-Type is application/json
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 14ms]
+  √  P-49 status in 200 -> got HTTP 200
+  √  P-49 Content-Type JSON
+
+└ P-50 Side-effect check: created product shape via GET /api/products/:id
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 16ms]
+  √  P-50 status in 200 -> got HTTP 200
+  GET http://localhost:3000/api/products/170 [200 OK, 399B, 9ms]
+  √  P-50 product has {id,name,price,description,imageUrl,category_id} typed
+
+└ P-51 Privilege-escalation chain: self-registered role=admin account creates a product
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 6ms]
+  POST http://localhost:3000/api/login [200 OK, 649B, 5ms]
+  POST http://localhost:3000/api/products [200 OK, 305B, 10ms]
+102. P-51 status in 403 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-52 PUT /api/products/:id without token must not modify a product
+  ┌
+  │ 'X-Student-Id: 23120034 -> PUT http://localhost:3000/a
+  │ pi/products/121'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+  PUT http://localhost:3000/api/products/172 [200 OK, 296B, 9ms]
+103. P-52 status in 401/403 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+  GET http://localhost:3000/api/products/172 [200 OK, 356B, 3ms]
+104. P-52 victim product name unchanged
+
+└ P-53 DELETE /api/products/:id without token must not delete a product
+  ┌
+  │ 'X-Student-Id: 23120034 -> DELETE http://localhost:300
+  │ 0/api/products/'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 8ms]
+  DELETE http://localhost:3000/api/products/173 [200 OK, 296B, 7ms]
+105. P-53 status in 401/403 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+  GET http://localhost:3000/api/products/173 [200 OK, 267B, 2ms]
+106. P-53 victim product still exists
+
+└ P-54 Leading/trailing whitespace in name is trimmed
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 11ms]
+  √  P-54 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  GET http://localhost:3000/api/products/174 [200 OK, 404B, 3ms]
+107. P-54 stored name is trimmed
+
+└ P-55 price: 9007199254740993 (above JS safe integer)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/products'
+  └
+  POST http://localhost:3000/api/products [200 OK, 305B, 9ms]
+108. P-55 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ P-56 Side effect: GET /api/products/:id returns price as a number for every product (ids 2 and 4)
+  ┌
+  │ 'X-Student-Id: 23120034 -> GET http://localhost:3000/a
+  │ pi/products/2'
+  └
+  GET http://localhost:3000/api/products/2 [200 OK, 267B, 3ms]
+  √  P-56 status in 200 -> got HTTP 200
+109. P-56 price of product 2 is a JSON number
+
+└ Z-01 Cleanup created products (admin)
+  ┌
+  │ 'X-Student-Id: 23120034 -> GET http://localhost:3000/a
+  │ pi/products'
+  └
+  GET http://localhost:3000/api/products [200 OK, 18.55kB, 4ms]
+  DELETE http://localhost:3000/api/products/122   DELETE http://localhost:3000/api/products/123   DELETE http://localhost:3000/api/products/124   DELETE http://localhost:3000/api/products/125   DELETE http://localhost:3000/api/products/126   DELETE http://localhost:3000/api/products/127   DELETE http://localhost:3000/api/products/128   DELETE http://localhost:3000/api/products/129   DELETE http://localhost:3000/api/products/130   DELETE http://localhost:3000/api/products/131   DELETE http://localhost:3000/api/products/132   DELETE http://localhost:3000/api/products/133   DELETE http://localhost:3000/api/products/134   DELETE http://localhost:3000/api/products/135   DELETE http://localhost:3000/api/products/136   DELETE http://localhost:3000/api/products/137   DELETE http://localhost:3000/api/products/138   DELETE http://localhost:3000/api/products/139   DELETE http://localhost:3000/api/products/140   DELETE http://localhost:3000/api/products/141   DELETE http://localhost:3000/api/products/142   DELETE http://localhost:3000/api/products/143   DELETE http://localhost:3000/api/products/144   DELETE http://localhost:3000/api/products/145   DELETE http://localhost:3000/api/products/146   DELETE http://localhost:3000/api/products/147   DELETE http://localhost:3000/api/products/148   DELETE http://localhost:3000/api/products/149   DELETE http://localhost:3000/api/products/150   DELETE http://localhost:3000/api/products/151   DELETE http://localhost:3000/api/products/152   DELETE http://localhost:3000/api/products/153   DELETE http://localhost:3000/api/products/154   DELETE http://localhost:3000/api/products/155   DELETE http://localhost:3000/api/products/156   DELETE http://localhost:3000/api/products/157   DELETE http://localhost:3000/api/products/158   DELETE http://localhost:3000/api/products/159   DELETE http://localhost:3000/api/products/160   DELETE http://localhost:3000/api/products/161   DELETE http://localhost:3000/api/products/162   DELETE http://localhost:3000/api/products/163   DELETE http://localhost:3000/api/products/164   DELETE http://localhost:3000/api/products/165   DELETE http://localhost:3000/api/products/166   DELETE http://localhost:3000/api/products/167   DELETE http://localhost:3000/api/products/168   DELETE http://localhost:3000/api/products/169   DELETE http://localhost:3000/api/products/170   DELETE http://localhost:3000/api/products/171   DELETE http://localhost:3000/api/products/172   DELETE http://localhost:3000/api/products/173   DELETE http://localhost:3000/api/products/174   DELETE http://localhost:3000/api/products/175 [200 OK, 296B, 132ms]
+[200 OK, 296B, 214ms]
+[200 OK, 296B, 220ms]
+[200 OK, 296B, 228ms]
+[200 OK, 296B, 262ms]
+[200 OK, 296B, 303ms]
+[200 OK, 296B, 346ms]
+[200 OK, 296B, 362ms]
+[200 OK, 296B, 384ms]
+[200 OK, 296B, 404ms]
+[200 OK, 296B, 424ms]
+[200 OK, 296B, 438ms]
+[200 OK, 296B, 453ms]
+[200 OK, 296B, 462ms]
+[200 OK, 296B, 469ms]
+[200 OK, 296B, 472ms]
+[200 OK, 296B, 475ms]
+[200 OK, 296B, 488ms]
+[200 OK, 296B, 483ms]
+[200 OK, 296B, 486ms]
+[200 OK, 296B, 487ms]
+[200 OK, 296B, 495ms]
+[200 OK, 296B, 498ms]
+[200 OK, 296B, 498ms]
+[200 OK, 296B, 502ms]
+[200 OK, 296B, 503ms]
+[200 OK, 296B, 505ms]
+[200 OK, 296B, 507ms]
+[200 OK, 296B, 515ms]
+[200 OK, 296B, 518ms]
+[200 OK, 296B, 519ms]
+[200 OK, 296B, 521ms]
+[200 OK, 296B, 529ms]
+[200 OK, 296B, 531ms]
+[200 OK, 296B, 535ms]
+[200 OK, 296B, 536ms]
+[200 OK, 296B, 542ms]
+[200 OK, 296B, 545ms]
+[200 OK, 296B, 550ms]
+[200 OK, 296B, 550ms]
+[200 OK, 296B, 554ms]
+[200 OK, 296B, 559ms]
+[200 OK, 296B, 563ms]
+[200 OK, 296B, 561ms]
+[200 OK, 296B, 566ms]
+[200 OK, 296B, 568ms]
+[200 OK, 296B, 573ms]
+[200 OK, 296B, 576ms]
+[200 OK, 296B, 582ms]
+[200 OK, 296B, 584ms]
+[200 OK, 296B, 584ms]
+[200 OK, 296B, 586ms]
+[200 OK, 296B, 590ms]
+[200 OK, 296B, 596ms]
+  √  Z-01 cleaned 54/54 created products
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                454 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                166 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                172 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                341 │                109 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 20.4s                                         │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 84.11kB (approx)                             │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 382ms [min: 1ms, max: 1178ms, s.d.: 410ms] │
+└───────────────────────────────────────────────────────────────────┘
+
+[31m    # [39m[31m failure        [39m[31m detail                                                                                                                                 [39m
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 001.  AssertionError  R-05 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-05 Name: empty string"                                                                           
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 002.  AssertionError  R-06 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-06 Name: missing field"                                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 003.  AssertionError  R-07 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-07 Name: whitespace only"                                                                        
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 004.  AssertionError  R-08 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-08 Email: missing field"                                                                         
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 005.  AssertionError  R-09 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-09 Email: empty string"                                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 006.  AssertionError  R-10 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-10 Email: no '@' symbol"                                                                         
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 007.  AssertionError  R-11 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-11 Email: no domain part ('a@')"                                                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 008.  AssertionError  R-12 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-12 Email: no TLD ('a@b')"                                                                        
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 009.  AssertionError  R-13 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-13 Email: contains spaces"                                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 010.  AssertionError  R-14 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-14 Password: missing field"                                                                      
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 011.  AssertionError  R-15 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-15 Password: empty string"                                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 012.  AssertionError  R-16 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-16 Password: 7 chars with all classes (below min length)"                                        
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 013.  AssertionError  R-18 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-18 Password: no uppercase"                                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 014.  AssertionError  R-19 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-19 Password: no lowercase"                                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 015.  AssertionError  R-20 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-20 Password: no digit"                                                                           
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 016.  AssertionError  R-21 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-21 Password: no special character"                                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 017.  AssertionError  R-22 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-22 Password: special char present but none from allowed set (#)"                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 018.  AssertionError  R-23 second registration with same email rejected (400/409)                                                                            
+                       expected [ 400, 409 ] to include 200                                                                                                   
+                       at assertion:2 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-23 Duplicate email (exact same email) is rejected"                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 019.  AssertionError  R-24 case-variant duplicate rejected (400/409)                                                                                         
+                       expected [ 400, 409 ] to include 200                                                                                                   
+                       at assertion:2 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-24 Duplicate email differing only by case is rejected"                                           
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 020.  AssertionError  R-25 status in 400/409 -> got HTTP 200                                                                                                 
+                       expected [ 400, 409 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-25 Seeded email (admin@eshop.com) cannot be registered again"                                    
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 021.  AssertionError  R-30 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-30 SEC-05 SQL injection in email (tautology)"                                                    
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 022.  AssertionError  R-32 stored name must not contain raw <script>                                                                                         
+                       expected '<script>alert(1)</script>' to not include '<script>'                                                                         
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-32 SEC-04 XSS payload in name is rejected or sanitised"                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 023.  AssertionError  R-35 login payload does not expose plaintext password                                                                                  
+                       expected 'Password1!' to not deeply equal 'Password1!'                                                                                 
+                       at assertion:2 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-35 SEC-01 password is not stored/returned in plaintext"                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 024.  AssertionError  R-37 at least one 429 in 30 rapid requests                                                                                             
+                       expected [ 200, 200, 200, 200, 200, 200, …(24) ] to include 429                                                                        
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-37 Brute-force / flooding: 30 rapid registrations are throttled (429)"                           
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 025.  AssertionError  schema: JSON error body {error|message:string}, no stack/SQL leak                                                                      
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                      
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-38 Malformed JSON body returns 400, not 500"                                                     
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 026.  AssertionError  R-39 status in 400/422 -> got HTTP 500                                                                                                 
+                       expected [ 400, 422 ] to include 500                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-39 Missing request body returns 400, not 500 with stack trace"                                   
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 027.  AssertionError  schema: JSON error body {error|message:string}, no stack/SQL leak                                                                      
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                      
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-39 Missing request body returns 400, not 500 with stack trace"                                   
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 028.  AssertionError  R-40 status in 400/415/422 -> got HTTP 500                                                                                             
+                       expected [ 400, 415, 422 ] to include 500                                                                                              
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-40 Wrong Content-Type (text/plain) is rejected"                                                  
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 029.  AssertionError  schema: JSON error body {error|message:string}, no stack/SQL leak                                                                      
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                      
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-40 Wrong Content-Type (text/plain) is rejected"                                                  
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 030.  AssertionError  R-41 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-41 Type confusion: numeric password"                                                             
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 031.  AssertionError  R-42 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-42 Type confusion: array as email"                                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 032.  AssertionError  R-43 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-43 Null values for all fields"                                                                   
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 033.  AssertionError  R-46 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-46 Error response has JSON schema (no HTML)"                                                     
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 034.  AssertionError  R-47 status in 400/409/422 -> got HTTP 200                                                                                             
+                       expected [ 400, 409, 422 ] to include 200                                                                                              
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-47 Email with trailing whitespace bypasses uniqueness of seeded user"                            
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 035.  AssertionError  R-48 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-48 Email local-part > 64 chars (RFC 5321 limit)"                                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 036.  AssertionError  R-50 /users/me has no password field                                                                                                   
+                       expected { id: 368, name: 'Nguyen Van A', …(8) } to not have property 'password'                                                       
+                       at assertion:2 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-50 GET /api/users/me after registration does not expose password"                                
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 037.  AssertionError  schema: JSON error body {error|message:string}, no stack/SQL leak                                                                      
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                      
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API1 - POST /api/register / R-52 Oversized payload: 1 MB name is rejected"                                                     
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 038.  AssertionError  C-08 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-08 id: missing"                                                                                      
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 039.  AssertionError  C-09 status in 400/404/422 -> got HTTP 200                                                                                             
+                       expected [ 400, 404, 422 ] to include 200                                                                                              
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-09 id: 0"                                                                                            
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 040.  AssertionError  C-10 status in 400/404/422 -> got HTTP 200                                                                                             
+                       expected [ 400, 404, 422 ] to include 200                                                                                              
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-10 id: negative (-1)"                                                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 041.  AssertionError  C-11 status in 400/404 -> got HTTP 200                                                                                                 
+                       expected [ 400, 404 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-11 id: non-existent product (99999)"                                                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 042.  AssertionError  C-12 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-12 id: string 'abc'"                                                                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 043.  AssertionError  C-13 status in 400/404/422 -> got HTTP 200                                                                                             
+                       expected [ 400, 404, 422 ] to include 200                                                                                              
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-13 id: float 1.5"                                                                                    
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 044.  AssertionError  C-15 no cart line pairs id 1 with the wrong name                                                                                       
+                       expected 1 to deeply equal +0                                                                                                          
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-15 name: does not match product id (id 1 sent as 'Samsung Galaxy S24 Ultra')"                        
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 045.  AssertionError  C-16 cart never stores client price 1 for product 1                                                                                    
+                       expected 1 to deeply equal +0                                                                                                          
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-16 price: client-tampered (1 instead of 30000000)"                                                   
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 046.  AssertionError  C-17 cart never stores negative price                                                                                                  
+                       expected 1 to deeply equal +0                                                                                                          
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-17 price: negative"                                                                                  
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 047.  AssertionError  C-18 cart never stores price 0                                                                                                         
+                       expected 1 to deeply equal +0                                                                                                          
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-18 price: 0"                                                                                         
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 048.  AssertionError  C-19 cart never stores non-numeric price                                                                                               
+                       expected 1 to deeply equal +0                                                                                                          
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-19 price: string 'abc'"                                                                              
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 049.  AssertionError  C-21 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-21 quantity: missing"                                                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 050.  AssertionError  C-22 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-22 quantity: 0"                                                                                      
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 051.  AssertionError  C-23 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-23 quantity: -1"                                                                                     
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 052.  AssertionError  C-24 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-24 quantity: 1.5 (non-integer)"                                                                      
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 053.  AssertionError  C-25 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-25 quantity: numeric string '2'"                                                                     
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 054.  AssertionError  C-27 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-27 quantity: 999999999 (huge)"                                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 055.  AssertionError  C-28 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-28 quantity: null"                                                                                   
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 056.  AssertionError  C-29 product 3 appears in ONE line with quantity 2                                                                                     
+                       expected 2 to deeply equal 1                                                                                                           
+                       at assertion:2 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-29 Adding the same product twice accumulates one line (FR-07)"                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 057.  AssertionError  C-36 cart must not return raw <img onerror>                                                                                            
+                       expected '[{"id":1,"name":"iPhone 15 Pro Max","…' to not include '<img'                                                                
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-36 SEC-04 XSS payload in name is not echoed raw"                                                     
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 058.  AssertionError  C-37 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-37 Body is a JSON array instead of object"                                                           
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 059.  AssertionError  C-38 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-38 Empty object {} is rejected"                                                                      
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 060.  AssertionError  schema: JSON error body {error|message:string}, no stack/SQL leak                                                                      
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                      
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-39 Malformed JSON body returns 400, not 500"                                                         
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 061.  AssertionError  C-40 no cart line stores a client-supplied discount                                                                                    
+                       expected 1 to deeply equal +0                                                                                                          
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-40 Unexpected field 'discount' is ignored / rejected"                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 062.  AssertionError  C-41 status in 400/415/422 -> got HTTP 200                                                                                             
+                       expected [ 400, 415, 422 ] to include 200                                                                                              
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-41 Content-Type text/plain body is rejected"                                                         
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 063.  AssertionError  C-44 every cart line has the required typed fields                                                                                     
+                       expected false to be true                                                                                                              
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-44 GET /api/cart items have {id:int,name:string,price:number,quantity:int}"                          
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 064.  AssertionError  C-46 status in 400/404 -> got HTTP 200                                                                                                 
+                       expected [ 400, 404 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-46 Add a product that was deleted by admin (stale id)"                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 065.  AssertionError  C-47 no duplicated lines for product 2 (type-coercion bypass)                                                                          
+                       expected 2 to be at most 1                                                                                                             
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-47 id sent as string '1' then number 1 is accumulated into one line"                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 066.  TypeError       C-48 cart never stores 0.01                                                                                                            
+                       Cannot read properties of null (reading 'price')                                                                                       
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-48 Decimal price tamper (0.01) for product 1"                                                        
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 067.  AssertionError  C-49 burst of 150 adds triggers a limit (some 4xx)                                                                                     
+                       expected +0 to be above +0                                                                                                             
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-49 Cart flooding: 150 adds in a burst are limited (429/400)"                                         
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 068.  AssertionError  C-50 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-50 Quantity overflow: two adds of 2147483647 do not overflow/negate"                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 069.  AssertionError  C-51 status in 401/403 -> got HTTP 200                                                                                                 
+                       expected [ 401, 403 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API2 - POST /api/cart / C-51 Token of a user deleted by admin is rejected"                                                     
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 070.  AssertionError  P-01 status in 401 -> got HTTP 200                                                                                                     
+                       expected [ 401 ] to include 200                                                                                                        
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-01 No token"                                                                                     
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 071.  AssertionError  P-02 status in 403 -> got HTTP 200                                                                                                     
+                       expected [ 403 ] to include 200                                                                                                        
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-02 Customer (role=user) token with valid body"                                                   
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 072.  AssertionError  P-03 status in 401/403 -> got HTTP 200                                                                                                 
+                       expected [ 401, 403 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-03 Customer token with INVALID body is refused before validation"                                
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 073.  AssertionError  P-05 status in 401/403 -> got HTTP 200                                                                                                 
+                       expected [ 401, 403 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-05 Garbage token"                                                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 074.  AssertionError  P-06 status in 401/403 -> got HTTP 200                                                                                                 
+                       expected [ 401, 403 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-06 Forged JWT alg=none role=admin"                                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 075.  AssertionError  P-07 status in 401/403 -> got HTTP 200                                                                                                 
+                       expected [ 401, 403 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-07 Admin token with tampered signature"                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 076.  AssertionError  P-08 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-08 name: missing"                                                                                
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 077.  AssertionError  P-09 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-09 name: empty string"                                                                           
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 078.  AssertionError  P-10 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-10 name: whitespace only"                                                                        
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 079.  AssertionError  P-12 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-12 name: 256 chars (above max)"                                                                  
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 080.  AssertionError  P-14 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-14 name: number instead of string"                                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 081.  AssertionError  P-15 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-15 price: missing"                                                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 082.  AssertionError  P-16 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-16 price: 0"                                                                                     
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 083.  AssertionError  P-17 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-17 price: -1"                                                                                    
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 084.  AssertionError  P-20 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-20 price: non-numeric string 'abc'"                                                              
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 085.  AssertionError  P-22 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-22 price: null"                                                                                  
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 086.  AssertionError  P-23 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-23 price: 1e308 (out of range)"                                                                  
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 087.  AssertionError  P-27 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-27 imageUrl: not a URL ('not a url')"                                                            
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 088.  AssertionError  P-28 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-28 imageUrl: javascript: scheme"                                                                 
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 089.  AssertionError  P-30 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-30 category_id: missing"                                                                         
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 090.  AssertionError  P-31 status in 400/404/422 -> got HTTP 200                                                                                             
+                       expected [ 400, 404, 422 ] to include 200                                                                                              
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-31 category_id: non-existent (9999)"                                                             
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 091.  AssertionError  P-32 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-32 category_id: string 'abc'"                                                                    
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 092.  AssertionError  P-33 status in 400/404/422 -> got HTTP 200                                                                                             
+                       expected [ 400, 404, 422 ] to include 200                                                                                              
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-33 category_id: negative (-1)"                                                                   
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 093.  AssertionError  P-34 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-34 category_id: null"                                                                            
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 094.  AssertionError  P-38 duplicate rejected (400/409)                                                                                                      
+                       expected [ 400, 409 ] to include 200                                                                                                   
+                       at assertion:2 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-38 Duplicate product (same name, price, category) is rejected"                                   
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 095.  AssertionError  P-40 stored name has no raw <script>                                                                                                   
+                       expected '<script>alert(\'x\')</script>mxbl6ejt…' to not include '<script>'                                                            
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-40 SEC-04 stored XSS in name is rejected or sanitised"                                           
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 096.  AssertionError  P-41 stored description has no raw <img onerror>                                                                                       
+                       expected '<img src=x onerror=alert(1)>' to not include 'onerror'                                                                       
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-41 SEC-04 stored XSS in description is rejected or sanitised"                                    
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 097.  AssertionError  schema: JSON error body {error|message:string}, no stack/SQL leak                                                                      
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                      
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-44 Malformed JSON returns 400, not 500"                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 098.  AssertionError  P-45 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-45 Empty body returns 400"                                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 099.  AssertionError  P-46 status in 400/415/422 -> got HTTP 500                                                                                             
+                       expected [ 400, 415, 422 ] to include 500                                                                                              
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-46 Content-Type text/plain is rejected"                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 100.  AssertionError  schema: JSON error body {error|message:string}, no stack/SQL leak                                                                      
+                       expected 'text/html; charset=utf-8' to include 'application/json'                                                                      
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-46 Content-Type text/plain is rejected"                                                          
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 101.  AssertionError  P-48 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-48 Error response is JSON (no HTML/stack)"                                                       
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 102.  AssertionError  P-51 status in 403 -> got HTTP 200                                                                                                     
+                       expected [ 403 ] to include 200                                                                                                        
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-51 Privilege-escalation chain: self-registered role=admin account creates a product"             
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 103.  AssertionError  P-52 status in 401/403 -> got HTTP 200                                                                                                 
+                       expected [ 401, 403 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-52 PUT /api/products/:id without token must not modify a product"                                
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 104.  AssertionError  P-52 victim product name unchanged                                                                                                     
+                       expected 'Hacked' to not deeply equal 'Hacked'                                                                                         
+                       at assertion:2 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-52 PUT /api/products/:id without token must not modify a product"                                
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 105.  AssertionError  P-53 status in 401/403 -> got HTTP 200                                                                                                 
+                       expected [ 401, 403 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-53 DELETE /api/products/:id without token must not delete a product"                             
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 106.  AssertionError  P-53 victim product still exists                                                                                                       
+                       expected undefined to deeply equal 173                                                                                                 
+                       at assertion:2 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-53 DELETE /api/products/:id without token must not delete a product"                             
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 107.  AssertionError  P-54 stored name is trimmed                                                                                                            
+                       expected '   Trim mxbl6flk7b4k   ' to deeply equal 'Trim mxbl6flk7b4k'                                                                 
+                       at assertion:2 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-54 Leading/trailing whitespace in name is trimmed"                                               
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 108.  AssertionError  P-55 status in 400/422 -> got HTTP 200                                                                                                 
+                       expected [ 400, 422 ] to include 200                                                                                                   
+                       at assertion:0 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-55 price: 9007199254740993 (above JS safe integer)"                                              
+[90m      [39m[90m                [39m[90m                                                                                                                                        [39m
+ 109.  AssertionError  P-56 price of product 2 is a JSON number                                                                                               
+                       expected undefined to be a number                                                                                                      
+                       at assertion:1 in test-script                                                                                                          
+                       inside "API3 - POST /api/products / P-56 Side effect: GET /api/products/:id returns price as a number for every product (ids 2 and 4)" 
