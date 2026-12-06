@@ -93,3 +93,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: 52 TCs executed: 17 PASS / 35 FAIL; data-driven 16 iterations (13 assertion failures). Reports: newman-reports/api1.html, api1_datadriven.html; raw CLI text in evidence/newman/.
 - My review: Results are genuine tool output (host localhost:3000). Student still must capture own terminal screenshot showing hostname into evidence/newman/.
 
+## #10 - API1: bug triage and issue drafts
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 17:00-17:10
+- Prompt:
+```
+[agent step prompt] Group failed TCs by root cause, reproduce with curl, write BUGS.md rows and GitHub issue drafts.
+```
+- Output: 8 bugs (BUG-A1-01..08) in bugs/BUGS.md; drafts in bugs/issue_drafts/API1.md; reproduced manually with curl.
+- My review: Student must file GitHub issues with screenshots; severity is a proposal.
+
