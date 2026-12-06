@@ -113,3 +113,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: 45 TCs (C-01..C-45): Partition 22, Security 15, State 4, Schema 4 -> testcases/TestCases_API2.xlsx; source testcases/build/api2_data.py
 - My review: PENDING student review.
 
+## #12 - API2: audit of 45 AI TCs (proposed labels)
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 17:25-17:35
+- Prompt:
+```
+[agent step prompt] Review each cart TC vs spec/SRS; propose VALID/INVALID/INCOMPLETE + correction.
+```
+- Output: Proposed: 36 VALID, 9 INCOMPLETE, 0 INVALID. Main ambiguity: spec has no error codes, no stock limit, and cart GET shape undocumented.
+- My review: PENDING student confirmation.
+
