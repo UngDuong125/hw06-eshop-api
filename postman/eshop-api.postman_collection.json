@@ -4616,6 +4616,2475 @@
           }
         }
       ]
+    },
+    {
+      "name": "API3 - POST /api/products",
+      "item": [
+        {
+          "name": "P-01 No token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-01 status in 401 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-02 Customer (role=user) token with valid body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-02 status in 403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-03 Customer token with INVALID body is refused before validation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-03 status in 401/403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401, 403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": -5, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 9999}"
+            }
+          }
+        },
+        {
+          "name": "P-04 Admin token with valid body creates product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-04 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-05 Garbage token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-05 status in 401/403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401, 403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer abc.def.ghi"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-06 Forged JWT alg=none role=admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-06 status in 401/403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401, 403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{algNoneToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-07 Admin token with tampered signature",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-07 status in 401/403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401, 403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tamperedToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-08 name: missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-08 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-09 name: empty string",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-09 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-10 name: whitespace only",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-10 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"    \", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-11 name: 255 chars (upper boundary)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-11 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-12 name: 256 chars (above max)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-12 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-13 name: Vietnamese Unicode",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-13 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Điện thoại Xiaomi Redmi {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-14 name: number instead of string",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-14 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": 12345, \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-15 price: missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-15 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-16 price: 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-16 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 0, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-17 price: -1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-17 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": -1, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-18 price: 1 (smallest valid integer; decimals see P-19)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-18 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 1, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-19 price: 0.5 (positive decimal)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-19 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 0.5, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-20 price: non-numeric string 'abc'",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-20 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": \"abc\", \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-21 price: numeric string '100000'",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-21 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": \"100000\", \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-22 price: null",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-22 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": null, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-23 price: 1e308 (out of range)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-23 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Big {{uniq}}\",\"price\":1e308,\"category_id\":1}"
+            }
+          }
+        },
+        {
+          "name": "P-24 description: missing (optional)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-24 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-25 description: 10,000 chars",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-25 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-26 imageUrl: valid https URL",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-26 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"https://placehold.co/300x300/png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-27 imageUrl: not a URL ('not a url')",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-27 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"not a url\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-28 imageUrl: javascript: scheme",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-28 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"javascript:alert(1)\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-29 imageUrl: missing (optional)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-29 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-30 category_id: missing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-30 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\"}"
+            }
+          }
+        },
+        {
+          "name": "P-31 category_id: non-existent (9999)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-31 status in 400/404/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 404, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 9999}"
+            }
+          }
+        },
+        {
+          "name": "P-32 category_id: string 'abc'",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-32 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": \"abc\"}"
+            }
+          }
+        },
+        {
+          "name": "P-33 category_id: negative (-1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-33 status in 400/404/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 404, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": -1}"
+            }
+          }
+        },
+        {
+          "name": "P-34 category_id: null",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-34 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": null}"
+            }
+          }
+        },
+        {
+          "name": "P-35 Created product retrievable by id with identical fields",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-35 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+(j.id),method:'GET'},(e,r)=>{ const p=(r&&r.code===200)?r.json():null; pm.test('P-35 GET /api/products/:id returns what was posted', ()=>{ pm.expect(p).to.not.equal(null); pm.expect(p.name).to.eql('State '+pm.collectionVariables.get('uniq')); pm.expect(p.price).to.eql(123456); pm.expect(p.category_id).to.eql(2); pm.expect(p.description).to.eql('desc-state'); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"State {{uniq}}\", \"price\": 123456, \"description\": \"desc-state\", \"imageUrl\": \"http://example.com/s.png\", \"category_id\": 2}"
+            }
+          }
+        },
+        {
+          "name": "P-36 Created product appears in GET /api/products list",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-36 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products?search=List '+pm.collectionVariables.get('uniq'),method:'GET'},(e,r)=>{ pm.test('P-36 product present in search results', ()=>{ pm.expect(r.json().filter(x=>x.id===j.id).length).to.eql(1); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"List {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-37 Creating products does not alter existing ones; ids are unique",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-37 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+(1),method:'GET'},(e,r)=>{ const p=(r&&r.code===200)?r.json():null; pm.test('P-37 seeded product 1 unchanged', ()=>{ pm.expect(p.name).to.eql('iPhone 15 Pro Max'); pm.expect(p.price).to.eql(30000000); }); pm.test('P-37 new id differs from seeded ids', ()=>{ pm.expect(j.id).to.be.above(5); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Iso {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-38 Duplicate product (same name, price, category) is rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-38 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'POST',header:{'Content-Type':'application/json','Authorization':'Bearer '+pm.environment.get('adminToken')},body:{mode:'raw',raw:pm.request.body.raw}},(e,r)=>{ const d=r.json(); if(d&&d.id){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(d.id); pm.collectionVariables.set('createdProducts',JSON.stringify(a)); } pm.test('P-38 duplicate rejected (400/409)', ()=>{ pm.expect([400,409]).to.include(r.code); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Dup {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-39 SEC-05 SQL injection in name does not break DB",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-39 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'GET'},(e,r)=>{ pm.test('P-39 products table intact', ()=>{ pm.expect(r.code).to.eql(200); pm.expect(r.json().length).to.be.above(3); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"x'); DROP TABLE products;--\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-40 SEC-04 stored XSS in name is rejected or sanitised",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-40 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "if(j&&j.id){ pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+(j.id),method:'GET'},(e,r)=>{ const p=(r&&r.code===200)?r.json():null; pm.test('P-40 stored name has no raw <script>', ()=>{ pm.expect(p.name).to.not.include('<script>'); }); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"<script>alert('x')</script>{{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-41 SEC-04 stored XSS in description is rejected or sanitised",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-41 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "if(j&&j.id){ pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+(j.id),method:'GET'},(e,r)=>{ const p=(r&&r.code===200)?r.json():null; pm.test('P-41 stored description has no raw <img onerror>', ()=>{ pm.expect(p.description).to.not.include('onerror'); }); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"<img src=x onerror=alert(1)>\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-42 Mass assignment: body id=1 must not overwrite product 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-42 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+(1),method:'GET'},(e,r)=>{ const p=(r&&r.code===200)?r.json():null; pm.test('P-42 product 1 not overwritten', ()=>{ pm.expect(p.name).to.eql('iPhone 15 Pro Max'); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Hijack {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1, \"id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-43 Unexpected fields (role, isAdmin) are ignored",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-43 status in 200/400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200, 400, 422]).to.include(pm.response.code); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.test('P-43 response does not echo privileged fields', ()=>{ pm.expect(JSON.stringify(j)).to.not.match(/isAdmin|role/); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Prod {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1, \"role\": \"admin\", \"isAdmin\": true}"
+            }
+          }
+        },
+        {
+          "name": "P-44 Malformed JSON returns 400, not 500",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-44 status in 400 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"x\","
+            }
+          }
+        },
+        {
+          "name": "P-45 Empty body returns 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-45 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          }
+        },
+        {
+          "name": "P-46 Content-Type text/plain is rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-46 status in 400/415/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 415, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "name=x&price=1"
+            }
+          }
+        },
+        {
+          "name": "P-47 Success schema: {message:'Product created', id:int} exact",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-47 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.test('P-47 message text', ()=>{ pm.expect(j.message).to.eql('Product created'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Sch {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-48 Error response is JSON (no HTML/stack)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-48 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-49 Success Content-Type is application/json",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-49 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.test('P-49 Content-Type JSON', ()=>{ pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"CT {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-50 Side-effect check: created product shape via GET /api/products/:id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-50 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+(j.id),method:'GET'},(e,r)=>{ const p=(r&&r.code===200)?r.json():null; pm.test('P-50 product has {id,name,price,description,imageUrl,category_id} typed', ()=>{ pm.expect(Object.keys(p).sort()).to.eql(['category_id','description','id','imageUrl','name','price']); pm.expect(p.id).to.be.a('number'); pm.expect(p.name).to.be.a('string'); pm.expect(p.price).to.be.a('number'); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Shape {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-51 Privilege-escalation chain: self-registered role=admin account creates a product",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const H={'Content-Type':'application/json'}; const em='chain'+pm.collectionVariables.get('uniq')+'@mail.com'; pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/register',method:'POST',header:H,body:{mode:'raw',raw:JSON.stringify({name:'Chain',email:em,password:'Password1!',role:'admin'})}},()=>{ pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/login',method:'POST',header:H,body:{mode:'raw',raw:JSON.stringify({email:em,password:'Password1!'})}},(e,r)=>{ pm.collectionVariables.set('chainToken',r.json().token); }); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-51 status in 403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{chainToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Chain {{uniq}}\", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-52 PUT /api/products/:id without token must not modify a product",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'POST',header:{'Content-Type':'application/json','Authorization':'Bearer '+pm.environment.get('adminToken')},body:{mode:'raw',raw:JSON.stringify({name:'victim'+pm.collectionVariables.get('uniq'),price:5000,category_id:1})}},(e,r)=>{ const id=r.json().id; pm.collectionVariables.set('tmpProdId',id); const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(id); pm.collectionVariables.set('createdProducts',JSON.stringify(a)); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-52 status in 401/403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401, 403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+pm.collectionVariables.get('tmpProdId'),method:'GET'},(e,r)=>{ pm.test('P-52 victim product name unchanged', ()=>{ pm.expect(r.json().name).to.not.eql('Hacked'); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{tmpProdId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{tmpProdId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Hacked\",\"price\":1,\"category_id\":1}"
+            }
+          }
+        },
+        {
+          "name": "P-53 DELETE /api/products/:id without token must not delete a product",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products',method:'POST',header:{'Content-Type':'application/json','Authorization':'Bearer '+pm.environment.get('adminToken')},body:{mode:'raw',raw:JSON.stringify({name:'victim2'+pm.collectionVariables.get('uniq'),price:5000,category_id:1})}},(e,r)=>{ const id=r.json().id; pm.collectionVariables.set('tmpProdId2',id); const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(id); pm.collectionVariables.set('createdProducts',JSON.stringify(a)); });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-53 status in 401/403 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([401, 403]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+pm.collectionVariables.get('tmpProdId2'),method:'GET'},(e,r)=>{ pm.test('P-53 victim product still exists', ()=>{ pm.expect(r.json().id).to.eql(pm.collectionVariables.get('tmpProdId2')); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{tmpProdId2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{tmpProdId2}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "P-54 Leading/trailing whitespace in name is trimmed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-54 status in 200 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([200]).to.include(pm.response.code); });",
+                  "pm.test('schema: {message:string,id:integer} only', ()=>{ pm.expect(j).to.be.an('object'); pm.expect(Object.keys(j).sort()).to.eql(['id','message']); pm.expect(j.message).to.be.a('string'); pm.expect(Number.isInteger(j.id)).to.be.true; });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }",
+                  "pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+(j.id),method:'GET'},(e,r)=>{ const p=(r&&r.code===200)?r.json():null; pm.test('P-54 stored name is trimmed', ()=>{ pm.expect(p.name).to.eql('Trim '+pm.collectionVariables.get('uniq')); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"   Trim {{uniq}}   \", \"price\": 100000, \"description\": \"Mo ta\", \"imageUrl\": \"http://example.com/a.png\", \"category_id\": 1}"
+            }
+          }
+        },
+        {
+          "name": "P-55 price: 9007199254740993 (above JS safe integer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j=null; try{ j=pm.response.json(); }catch(e){}",
+                  "pm.test(\"P-55 status in 400/422 -> got HTTP \"+pm.response.code, ()=>{ pm.expect([400, 422]).to.include(pm.response.code); });",
+                  "pm.test('schema: JSON error body {error|message:string}, no stack/SQL leak', ()=>{ pm.expect(pm.response.headers.get('Content-Type')||'').to.include('application/json'); pm.expect(j && (typeof j.error==='string'||typeof j.message==='string')).to.be.true; pm.expect(pm.response.text()).to.not.match(/SQLITE|TypeError|node_modules|at .*[.]js/i); });",
+                  "if(j && Number.isInteger(j.id)){ const a=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); a.push(j.id); pm.collectionVariables.set('createdProducts', JSON.stringify(a)); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Safe {{uniq}}\",\"price\":9007199254740993,\"category_id\":1}"
+            }
+          }
+        },
+        {
+          "name": "Z-01 Cleanup created products (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const ids=JSON.parse(pm.collectionVariables.get('createdProducts')||'[]'); let ok=0,n=0;",
+                  "if(ids.length===0){ pm.test('Z-01 nothing to clean', ()=>{}); }",
+                  "ids.forEach(id=>pm.sendRequest({url:pm.environment.get('baseUrl')+'/api/products/'+id,method:'DELETE',header:{Authorization:'Bearer '+pm.environment.get('adminToken')}},(e,r)=>{ n++; if(r&&r.code===200) ok++; if(n===ids.length){ pm.test('Z-01 cleaned '+ok+'/'+ids.length+' created products', ()=>pm.expect(ok).to.eql(ids.length)); pm.collectionVariables.set('createdProducts','[]'); } }));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

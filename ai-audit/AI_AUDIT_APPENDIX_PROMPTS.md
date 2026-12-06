@@ -193,3 +193,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: P-51..P-55: role escalation chain via register role=admin, unauthenticated PUT/DELETE side effects, name trimming, 2^53 price.
 - My review: PROPOSED by agent; student confirms/replaces.
 
+## #20 - API3: implement in Postman (+cleanup of created products)
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 18:40-18:50
+- Prompt:
+```
+[agent step prompt] Product requests with assertions + final cleanup request deleting created products.
+```
+- Output: Collection now has 'API3 - POST /api/products' (56 requests incl. Z-01 cleanup).
+- My review: Student inspects scripts.
+
