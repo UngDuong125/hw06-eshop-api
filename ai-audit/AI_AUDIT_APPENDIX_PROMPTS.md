@@ -183,3 +183,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: Proposed: 38 VALID, 11 INCOMPLETE, 1 INVALID (P-50 asserts GET shape, not the API under test).
 - My review: PENDING student confirmation.
 
+## #19 - API3: extend with 5 own TCs
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 18:35-18:40
+- Prompt:
+```
+[agent step prompt] Propose >=5 product TCs missed by first pass + why.
+```
+- Output: P-51..P-55: role escalation chain via register role=admin, unauthenticated PUT/DELETE side effects, name trimming, 2^53 price.
+- My review: PROPOSED by agent; student confirms/replaces.
+
