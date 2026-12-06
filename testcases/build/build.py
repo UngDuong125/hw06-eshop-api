@@ -31,15 +31,16 @@ def results_map(n):
     out = {}
     for ex in run["executions"]:
         nm = ex["item"]["name"]; tid = nm.split(" ")[0]
+        if tid in out: continue  # pm.sendRequest adds duplicate executions of the same item
         asserts = ex.get("assertions", [])
         failed = [a for a in asserts if a.get("error")]
-        code = ex.get("response", {}).get("code", "-")
-        body = ""
-        st = ex.get("response", {}).get("stream")
-        if st and st.get("data"):
-            body = bytes(st["data"]).decode("utf-8", "replace").replace("\n", " ")[:110]
+        import re
+        code = "-"
+        for a in asserts:
+            m = re.search(r"got HTTP (\d+)", a["assertion"])
+            if m: code = m.group(1); break
         status = "PASS" if (asserts and not failed) else "FAIL"
-        actual = "HTTP %s %s" % (code, body)
+        actual = "HTTP %s" % code
         if failed:
             actual += " | FAILED: " + "; ".join("%s" % f["assertion"][:90] for f in failed)
         out[tid] = (status, actual)
@@ -76,7 +77,7 @@ def xlsx(n, stage):
 PRE = """// X-Student-Id on EVERY request (HW06 requirement)
 const sid = pm.environment.get('studentId') || '23120034';
 pm.request.headers.upsert({ key: 'X-Student-Id', value: sid });
-console.log('X-Student-Id: ' + sid + ' -> ' + pm.request.method + ' ' + pm.request.url.toString());
+console.log('X-Student-Id: ' + sid + ' -> ' + pm.request.method + ' ' + pm.variables.replaceIn(pm.request.url.toString()));
 pm.collectionVariables.set('uniq', Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36));""".split("\n")
 
 def script_item(name, method, url, body, tests, pre=None, auth=None):

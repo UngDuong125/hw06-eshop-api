@@ -1,0 +1,269 @@
+(node:7548) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+EShop API - HW06 (23120034)
+
+Iteration 1/16
+
+□ API1 data-driven (run with -d postman/data/register.csv)
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 56ms]
+  √  DD valid-typical status in 200
+  √  DD valid-typical returns JSON (not HTML)
+
+Iteration 2/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  DD valid-min8 status in 200
+  √  DD valid-min8 returns JSON (not HTML)
+
+Iteration 3/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 15ms]
+  1. DD pw-7chars status in 400/422
+  √  DD pw-7chars returns JSON (not HTML)
+
+Iteration 4/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+  2. DD pw-no-upper status in 400/422
+  √  DD pw-no-upper returns JSON (not HTML)
+
+Iteration 5/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 9ms]
+  3. DD pw-no-lower status in 400/422
+  √  DD pw-no-lower returns JSON (not HTML)
+
+Iteration 6/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 9ms]
+  4. DD pw-no-digit status in 400/422
+  √  DD pw-no-digit returns JSON (not HTML)
+
+Iteration 7/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  5. DD pw-no-special status in 400/422
+  √  DD pw-no-special returns JSON (not HTML)
+
+Iteration 8/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+  6. DD pw-empty status in 400/422
+  √  DD pw-empty returns JSON (not HTML)
+
+Iteration 9/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 18ms]
+  7. DD name-empty status in 400/422
+  √  DD name-empty returns JSON (not HTML)
+
+Iteration 10/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 17ms]
+  8. DD email-empty status in 400/422
+  √  DD email-empty returns JSON (not HTML)
+
+Iteration 11/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+  9. DD email-no-at status in 400/422
+  √  DD email-no-at returns JSON (not HTML)
+
+Iteration 12/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+ 10. DD email-no-domain status in 400/422
+  √  DD email-no-domain returns JSON (not HTML)
+
+Iteration 13/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+ 11. DD email-space status in 400/422
+  √  DD email-space returns JSON (not HTML)
+
+Iteration 14/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 15ms]
+ 12. DD email-sqli status in 400/422
+  √  DD email-sqli returns JSON (not HTML)
+
+Iteration 15/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+ 13. DD seeded-email-dup status in 400/409
+  √  DD seeded-email-dup returns JSON (not HTML)
+
+Iteration 16/16
+
+└ DD-01 Register (data-driven: register.csv)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  √  DD name-xss status in 200/400/422
+  √  DD name-xss returns JSON (not HTML)
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │               16 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               16 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               16 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │               32 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               32 │               13 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 1798ms                                    │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 816B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 15ms [min: 9ms, max: 56ms, s.d.: 10ms] │
+└───────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                                         [39m
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 01.  AssertionError  DD pw-7chars status in 400/422                                                                                 
+      iteration: 3    expected [ 400, 422 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 02.  AssertionError  DD pw-no-upper status in 400/422                                                                               
+      iteration: 4    expected [ 400, 422 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 03.  AssertionError  DD pw-no-lower status in 400/422                                                                               
+      iteration: 5    expected [ 400, 422 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 04.  AssertionError  DD pw-no-digit status in 400/422                                                                               
+      iteration: 6    expected [ 400, 422 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 05.  AssertionError  DD pw-no-special status in 400/422                                                                             
+      iteration: 7    expected [ 400, 422 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 06.  AssertionError  DD pw-empty status in 400/422                                                                                  
+      iteration: 8    expected [ 400, 422 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 07.  AssertionError  DD name-empty status in 400/422                                                                                
+      iteration: 9    expected [ 400, 422 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 08.  AssertionError  DD email-empty status in 400/422                                                                               
+      iteration: 10   expected [ 400, 422 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 09.  AssertionError  DD email-no-at status in 400/422                                                                               
+      iteration: 11   expected [ 400, 422 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 10.  AssertionError  DD email-no-domain status in 400/422                                                                           
+      iteration: 12   expected [ 400, 422 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 11.  AssertionError  DD email-space status in 400/422                                                                               
+      iteration: 13   expected [ 400, 422 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 12.  AssertionError  DD email-sqli status in 400/422                                                                                
+      iteration: 14   expected [ 400, 422 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 
+[90m     [39m[90m                [39m[90m                                                                                                                [39m
+ 13.  AssertionError  DD seeded-email-dup status in 400/409                                                                          
+      iteration: 15   expected [ 400, 409 ] to include 200                                                                           
+                      at assertion:0 in test-script                                                                                  
+                      inside "API1 data-driven (run with -d postman/data/register.csv) / DD-01 Register (data-driven: register.csv)" 

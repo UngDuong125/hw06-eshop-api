@@ -1,0 +1,785 @@
+(node:24608) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+EShop API - HW06 (23120034)
+
+□ 00 Setup
+└ S-01 Login admin
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 27ms]
+  √  S-01 admin login 200
+
+└ S-02 Login customer (seeded test user)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 5ms]
+  √  S-02 user login 200
+
+└ S-03 Register cart user A
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  S-03 register 200
+
+└ S-04 Login cart user A (+forge tokens)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 650B, 5ms]
+  √  S-04 login 200
+  ┌
+  │ `Using "CryptoJS" is deprecated. Use "require('crypto-
+  │ js')" instead.`
+  └
+
+└ S-05 Register cart user B
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  √  S-05 register 200
+
+└ S-06 Login cart user B
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 650B, 5ms]
+  √  S-06 login 200
+
+□ API1 - POST /api/register
+└ R-01 Valid registration with typical data
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  √  R-01 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ R-02 Name: minimum length (1 char)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+  √  R-02 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ R-03 Name: Vietnamese Unicode characters
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 19ms]
+  √  R-03 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ R-04 Name: 255 characters (upper boundary)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+  √  R-04 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ R-05 Name: empty string
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+  1. R-05 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-06 Name: missing field
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 9ms]
+  2. R-06 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-07 Name: whitespace only
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  3. R-07 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-08 Email: missing field
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  4. R-08 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-09 Email: empty string
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 9ms]
+  5. R-09 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-10 Email: no '@' symbol
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+  6. R-10 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-11 Email: no domain part ('a@')
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+  7. R-11 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-12 Email: no TLD ('a@b')
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+  8. R-12 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-13 Email: contains spaces
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+  9. R-13 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-14 Password: missing field
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+ 10. R-14 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-15 Password: empty string
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+ 11. R-15 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-16 Password: 7 chars with all classes (below min length)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+ 12. R-16 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-17 Password: exactly 8 chars with all classes (boundary)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+  √  R-17 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+
+└ R-18 Password: no uppercase
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+ 13. R-18 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-19 Password: no lowercase
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+ 14. R-19 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-20 Password: no digit
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+ 15. R-20 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-21 Password: no special character
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+ 16. R-21 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-22 Password: special char present but none from allowed set (#)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+ 17. R-22 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-23 Duplicate email (exact same email) is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  √  R-23 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+ 18. R-23 second registration with same email rejected (400/409)
+
+└ R-24 Duplicate email differing only by case is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  √  R-24 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+ 19. R-24 case-variant duplicate rejected (400/409)
+
+└ R-25 Seeded email (admin@eshop.com) cannot be registered again
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+ 20. R-25 status in 400/409 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-26 Registered user can log in immediately
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+  √  R-26 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/login [200 OK, 657B, 6ms]
+  √  R-26 login with new account returns 200 + token
+
+└ R-27 Registered profile data matches input (GET /api/users/me)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  √  R-27 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/login [200 OK, 653B, 5ms]
+  GET http://localhost:3000/api/users/me [200 OK, 467B, 4ms]
+  √  R-27 stored name/email equal input
+
+└ R-28 Extra field confirmPassword mismatch (UI-only field) - API behaviour
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  √  R-28 status in 200/400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-29 Two registrations return different ids
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+  √  R-29 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+  √  R-29 ids are unique and increasing
+
+└ R-30 SEC-05 SQL injection in email (tautology)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+ 21. R-30 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-31 SEC-05 SQL injection in name (DROP TABLE) does not break DB
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+  √  R-31 status in 200/400/422 -> got HTTP 200
+  POST http://localhost:3000/api/login [200 OK, 640B, 5ms]
+  √  R-31 users table still intact (admin login 200)
+
+└ R-32 SEC-04 XSS payload in name is rejected or sanitised
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 9ms]
+  √  R-32 status in 200/400/422 -> got HTTP 200
+  POST http://localhost:3000/api/login [200 OK, 668B, 3ms]
+ 22. R-32 stored name must not contain raw <script>
+
+└ R-33 SEC-06 mass assignment: role=admin ignored
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+  √  R-33 status in 200/400/422 -> got HTTP 200
+  POST http://localhost:3000/api/login [200 OK, 656B, 6ms]
+  √  R-33 new account role must be user
+
+└ R-34 Mass assignment: client-supplied id ignored
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 16ms]
+  √  R-34 status in 200/400/422 -> got HTTP 200
+  √  R-34 returned id is not the injected id 1
+
+└ R-35 SEC-01 password is not stored/returned in plaintext
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 15ms]
+  √  R-35 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/login [200 OK, 654B, 6ms]
+ 23. R-35 login payload does not expose plaintext password
+
+└ R-36 Response does not leak password/other fields
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 18ms]
+  √  R-36 status in 200 -> got HTTP 200
+  √  R-36 body has no password/role/token
+
+└ R-37 Brute-force / flooding: 30 rapid registrations are throttled (429)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  R-37 status in 200 -> got HTTP 200
+  POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register   POST http://localhost:3000/api/register [200 OK, 318B, 52ms]
+[200 OK, 318B, 76ms]
+[200 OK, 318B, 77ms]
+[200 OK, 318B, 79ms]
+[200 OK, 318B, 81ms]
+[200 OK, 318B, 119ms]
+[200 OK, 318B, 158ms]
+[200 OK, 318B, 201ms]
+[200 OK, 318B, 201ms]
+[200 OK, 318B, 203ms]
+[200 OK, 318B, 205ms]
+[200 OK, 318B, 214ms]
+[200 OK, 318B, 216ms]
+[200 OK, 318B, 211ms]
+[200 OK, 318B, 213ms]
+[200 OK, 318B, 221ms]
+[200 OK, 318B, 217ms]
+[200 OK, 318B, 217ms]
+[200 OK, 318B, 221ms]
+[200 OK, 318B, 223ms]
+[200 OK, 318B, 233ms]
+[200 OK, 318B, 227ms]
+[200 OK, 318B, 228ms]
+[200 OK, 318B, 237ms]
+[200 OK, 318B, 245ms]
+[200 OK, 318B, 237ms]
+[200 OK, 318B, 245ms]
+[200 OK, 318B, 241ms]
+[200 OK, 318B, 252ms]
+[200 OK, 318B, 244ms]
+ 24. R-37 at least one 429 in 30 rapid requests
+
+└ R-38 Malformed JSON body returns 400, not 500
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [400 Bad Request, 1.35kB, 4ms]
+  √  R-38 status in 400 -> got HTTP 400
+ 25. schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-39 Missing request body returns 400, not 500 with stack trace
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [500 Internal Server Error, 1.52kB, 3ms]
+ 26. R-39 status in 400/422 -> got HTTP 500
+ 27. schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-40 Wrong Content-Type (text/plain) is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [500 Internal Server Error, 1.52kB, 5ms]
+ 28. R-40 status in 400/415/422 -> got HTTP 500
+ 29. schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-41 Type confusion: numeric password
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+ 30. R-41 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-42 Type confusion: array as email
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+ 31. R-42 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-43 Null values for all fields
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+ 32. R-43 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-44 Success response schema matches spec exactly
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 11ms]
+  √  R-44 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  √  R-44 message text per spec
+
+└ R-45 Success response Content-Type is application/json
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+  √  R-45 status in 200 -> got HTTP 200
+  √  R-45 Content-Type JSON
+
+└ R-46 Error response has JSON schema (no HTML)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 12ms]
+ 33. R-46 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-47 Email with trailing whitespace bypasses uniqueness of seeded user
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+ 34. R-47 status in 400/409/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-48 Email local-part > 64 chars (RFC 5321 limit)
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 14ms]
+ 35. R-48 status in 400/422 -> got HTTP 200
+  √  schema: JSON error body {error|message:string}, no stack/SQL leak
+
+└ R-49 Null byte (\u0000) in name
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 13ms]
+  √  R-49 status in 200/400/422 -> got HTTP 200
+  √  R-49 no 5xx on null byte
+
+└ R-50 GET /api/users/me after registration does not expose password
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 10ms]
+  √  R-50 status in 200 -> got HTTP 200
+  √  schema: {message:string,id:integer} only
+  POST http://localhost:3000/api/login [200 OK, 655B, 4ms]
+  GET http://localhost:3000/api/users/me [200 OK, 469B, 6ms]
+ 36. R-50 /users/me has no password field
+
+└ R-51 __proto__ / prototype-pollution key in body
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 318B, 8ms]
+  √  R-51 status in 200/400/422 -> got HTTP 200
+  POST http://localhost:3000/api/login [200 OK, 643B, 3ms]
+  √  R-51 role still user
+
+└ R-52 Oversized payload: 1 MB name is rejected
+  ┌
+  │ 'X-Student-Id: 23120034 -> POST http://localhost:3000/
+  │ api/register'
+  └
+  POST http://localhost:3000/api/register [413 Payload Too Large, 1.49kB, 5ms]
+  √  R-52 status in 400/413/422 -> got HTTP 413
+ 37. schema: JSON error body {error|message:string}, no stack/SQL leak
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │               101 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                58 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                59 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               118 │               37 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 5.8s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 13.83kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 64ms [min: 3ms, max: 252ms, s.d.: 89ms] │
+└────────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                                       [39m
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 01.  AssertionError  R-05 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-05 Name: empty string"                                                 
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 02.  AssertionError  R-06 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-06 Name: missing field"                                                
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 03.  AssertionError  R-07 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-07 Name: whitespace only"                                              
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 04.  AssertionError  R-08 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-08 Email: missing field"                                               
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 05.  AssertionError  R-09 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-09 Email: empty string"                                                
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 06.  AssertionError  R-10 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-10 Email: no '@' symbol"                                               
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 07.  AssertionError  R-11 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-11 Email: no domain part ('a@')"                                       
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 08.  AssertionError  R-12 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-12 Email: no TLD ('a@b')"                                              
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 09.  AssertionError  R-13 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-13 Email: contains spaces"                                             
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 10.  AssertionError  R-14 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-14 Password: missing field"                                            
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 11.  AssertionError  R-15 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-15 Password: empty string"                                             
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 12.  AssertionError  R-16 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-16 Password: 7 chars with all classes (below min length)"              
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 13.  AssertionError  R-18 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-18 Password: no uppercase"                                             
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 14.  AssertionError  R-19 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-19 Password: no lowercase"                                             
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 15.  AssertionError  R-20 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-20 Password: no digit"                                                 
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 16.  AssertionError  R-21 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-21 Password: no special character"                                     
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 17.  AssertionError  R-22 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-22 Password: special char present but none from allowed set (#)"       
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 18.  AssertionError  R-23 second registration with same email rejected (400/409)                                                  
+                      expected [ 400, 409 ] to include 200                                                                         
+                      at assertion:2 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-23 Duplicate email (exact same email) is rejected"                     
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 19.  AssertionError  R-24 case-variant duplicate rejected (400/409)                                                               
+                      expected [ 400, 409 ] to include 200                                                                         
+                      at assertion:2 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-24 Duplicate email differing only by case is rejected"                 
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 20.  AssertionError  R-25 status in 400/409 -> got HTTP 200                                                                       
+                      expected [ 400, 409 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-25 Seeded email (admin@eshop.com) cannot be registered again"          
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 21.  AssertionError  R-30 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-30 SEC-05 SQL injection in email (tautology)"                          
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 22.  AssertionError  R-32 stored name must not contain raw <script>                                                               
+                      expected '<script>alert(1)</script>' to not include '<script>'                                               
+                      at assertion:1 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-32 SEC-04 XSS payload in name is rejected or sanitised"                
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 23.  AssertionError  R-35 login payload does not expose plaintext password                                                        
+                      expected 'Password1!' to not deeply equal 'Password1!'                                                       
+                      at assertion:2 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-35 SEC-01 password is not stored/returned in plaintext"                
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 24.  AssertionError  R-37 at least one 429 in 30 rapid requests                                                                   
+                      expected [ 200, 200, 200, 200, 200, 200, …(24) ] to include 429                                              
+                      at assertion:1 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-37 Brute-force / flooding: 30 rapid registrations are throttled (429)" 
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 25.  AssertionError  schema: JSON error body {error|message:string}, no stack/SQL leak                                            
+                      expected 'text/html; charset=utf-8' to include 'application/json'                                            
+                      at assertion:1 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-38 Malformed JSON body returns 400, not 500"                           
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 26.  AssertionError  R-39 status in 400/422 -> got HTTP 500                                                                       
+                      expected [ 400, 422 ] to include 500                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-39 Missing request body returns 400, not 500 with stack trace"         
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 27.  AssertionError  schema: JSON error body {error|message:string}, no stack/SQL leak                                            
+                      expected 'text/html; charset=utf-8' to include 'application/json'                                            
+                      at assertion:1 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-39 Missing request body returns 400, not 500 with stack trace"         
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 28.  AssertionError  R-40 status in 400/415/422 -> got HTTP 500                                                                   
+                      expected [ 400, 415, 422 ] to include 500                                                                    
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-40 Wrong Content-Type (text/plain) is rejected"                        
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 29.  AssertionError  schema: JSON error body {error|message:string}, no stack/SQL leak                                            
+                      expected 'text/html; charset=utf-8' to include 'application/json'                                            
+                      at assertion:1 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-40 Wrong Content-Type (text/plain) is rejected"                        
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 30.  AssertionError  R-41 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-41 Type confusion: numeric password"                                   
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 31.  AssertionError  R-42 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-42 Type confusion: array as email"                                     
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 32.  AssertionError  R-43 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-43 Null values for all fields"                                         
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 33.  AssertionError  R-46 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-46 Error response has JSON schema (no HTML)"                           
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 34.  AssertionError  R-47 status in 400/409/422 -> got HTTP 200                                                                   
+                      expected [ 400, 409, 422 ] to include 200                                                                    
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-47 Email with trailing whitespace bypasses uniqueness of seeded user"  
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 35.  AssertionError  R-48 status in 400/422 -> got HTTP 200                                                                       
+                      expected [ 400, 422 ] to include 200                                                                         
+                      at assertion:0 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-48 Email local-part > 64 chars (RFC 5321 limit)"                       
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 36.  AssertionError  R-50 /users/me has no password field                                                                         
+                      expected { id: 258, name: 'Nguyen Van A', …(8) } to not have property 'password'                             
+                      at assertion:2 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-50 GET /api/users/me after registration does not expose password"      
+[90m     [39m[90m                [39m[90m                                                                                                              [39m
+ 37.  AssertionError  schema: JSON error body {error|message:string}, no stack/SQL leak                                            
+                      expected 'text/html; charset=utf-8' to include 'application/json'                                            
+                      at assertion:1 in test-script                                                                                
+                      inside "API1 - POST /api/register / R-52 Oversized payload: 1 MB name is rejected"                           

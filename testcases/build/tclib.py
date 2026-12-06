@@ -31,8 +31,8 @@ SCH = {
 
 def test_script(t, track_products=False):
     L = ["let j=null; try{ j=pm.response.json(); }catch(e){}"]
-    L.append("pm.test(%s, ()=>{ pm.expect(%s).to.include(pm.response.code); });" % (
-        json.dumps("%s status in %s" % (t["id"], "/".join(map(str, t["exp"])))), json.dumps(t["exp"])))
+    L.append("pm.test(%s+pm.response.code, ()=>{ pm.expect(%s).to.include(pm.response.code); });" % (
+        json.dumps("%s status in %s -> got HTTP " % (t["id"], "/".join(map(str, t["exp"])))), json.dumps(t["exp"])))
     if t["sch"]:
         L.append(SCH[t["sch"]])
     if track_products:
