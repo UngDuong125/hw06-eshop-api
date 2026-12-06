@@ -123,3 +123,13 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 - Output: Proposed: 36 VALID, 9 INCOMPLETE, 0 INVALID. Main ambiguity: spec has no error codes, no stock limit, and cart GET shape undocumented.
 - My review: PENDING student confirmation.
 
+## #13 - API2: extend with 6 own TCs
+- Tool: Claude Code (Sonnet 5.5, VS Code extension)
+- Date/time: 2026-12-06 17:35-17:40
+- Prompt:
+```
+[agent step prompt] Propose >=5 cart TCs the first pass missed and why.
+```
+- Output: C-46..C-51: deleted product, id type-coercion bypass, decimal price tamper, flooding, quantity overflow, token of deleted user.
+- My review: PROPOSED by agent; student must confirm/replace.
+
