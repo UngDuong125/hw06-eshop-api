@@ -1,3 +1,5 @@
+48fcd26 2026-12-08 23:25:20 +0700 HW06 evidence: screenshots (X-Student-Id, Newman+hostname, CI runs, bug repros)
+e58ac8c 2026-12-06 17:10:26 +0700 HW06 commit log refresh
 a6474f1 2026-12-06 17:10:25 +0700 HW06 CI: report
 4d062d8 2026-12-06 17:09:40 +0700 HW06 CI: deliberate failure (R-01 expects 201)
 14555d5 2026-12-06 17:08:42 +0700 HW06 CI: workflow + regression collection
