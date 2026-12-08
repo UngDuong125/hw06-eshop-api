@@ -1,4 +1,4 @@
-# API 1 bug details / GitHub issue drafts (student must file these and attach a screenshot)
+# API 1 bug details / GitHub issue drafts (student must file these and attach the screenshot listed per bug)
 
 ## BUG-A1-01 - Register accepts missing/empty name, email, password (no required-field validation)
 **Severity:** High  
@@ -11,7 +11,7 @@
 
 **Actual:** 200 {message:'User registered successfully'} - empty accounts created  
 **Expected:** 400 validation error  
-**Evidence:** `newman-reports/api1.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api1.html`; screenshot `bugs/screenshots/BUG-A1-01.png` (real console capture of the repro `bugs/repro/BUG-A1-01.ps1`; attach it to the GitHub issue).
 
 ## BUG-A1-02 - No email format validation (accepts 'userdomain.com', 'a@', spaces, SQL tautology, array)
 **Severity:** High  
@@ -24,7 +24,7 @@
 
 **Actual:** 200 OK, account created  
 **Expected:** 400 invalid email  
-**Evidence:** `newman-reports/api1.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api1.html`; screenshot `bugs/screenshots/BUG-A1-02.png` (real console capture of the repro `bugs/repro/BUG-A1-02.ps1`; attach it to the GitHub issue).
 
 ## BUG-A1-03 - Password policy not enforced (7 chars, no upper/lower/digit/special accepted)
 **Severity:** High  
@@ -37,7 +37,7 @@
 
 **Actual:** 200 OK  
 **Expected:** 400 weak password  
-**Evidence:** `newman-reports/api1.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api1.html`; screenshot `bugs/screenshots/BUG-A1-03.png` (real console capture of the repro `bugs/repro/BUG-A1-03.ps1`; attach it to the GitHub issue).
 
 ## BUG-A1-04 - Duplicate emails allowed (exact, case-variant, trailing-space, seeded admin email)
 **Severity:** Critical  
@@ -50,7 +50,7 @@
 
 **Actual:** 200 OK each time (new ids)  
 **Expected:** 400/409 email exists  
-**Evidence:** `newman-reports/api1.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api1.html`; screenshot `bugs/screenshots/BUG-A1-04.png` (real console capture of the repro `bugs/repro/BUG-A1-04.ps1`; attach it to the GitHub issue).
 
 ## BUG-A1-05 - Plaintext passwords stored and returned (login and GET /api/users/me expose `password`)
 **Severity:** Critical  
@@ -63,7 +63,7 @@
 
 **Actual:** user.password == 'Password1!' in both responses  
 **Expected:** hash stored; never returned  
-**Evidence:** `newman-reports/api1.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api1.html`; screenshot `bugs/screenshots/BUG-A1-05.png` (real console capture of the repro `bugs/repro/BUG-A1-05.ps1`; attach it to the GitHub issue).
 
 ## BUG-A1-06 - Stored XSS: name with <script> stored unmodified
 **Severity:** Medium  
@@ -76,7 +76,7 @@
 
 **Actual:** login response user.name contains raw <script>  
 **Expected:** reject or sanitise  
-**Evidence:** `newman-reports/api1.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api1.html`; screenshot `bugs/screenshots/BUG-A1-06.png` (real console capture of the repro `bugs/repro/BUG-A1-06.ps1`; attach it to the GitHub issue).
 
 ## BUG-A1-07 - Missing/wrong-type body causes 500 with stack trace in HTML (info disclosure)
 **Severity:** Medium  
@@ -89,7 +89,7 @@
 
 **Actual:** HTTP 500 HTML page with 'TypeError: Cannot destructure ... at D:\...\server.js:21'  
 **Expected:** 400 JSON error  
-**Evidence:** `newman-reports/api1.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api1.html`; screenshot `bugs/screenshots/BUG-A1-07.png` (real console capture of the repro `bugs/repro/BUG-A1-07.ps1`; attach it to the GitHub issue).
 
 ## BUG-A1-08 - No rate limiting on registration (30 rapid requests all accepted)
 **Severity:** Low  
@@ -102,5 +102,5 @@
 
 **Actual:** 30 x 200  
 **Expected:** 429 after threshold  
-**Evidence:** `newman-reports/api1.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api1.html`; screenshot `bugs/screenshots/BUG-A1-08.png` (real console capture of the repro `bugs/repro/BUG-A1-08.ps1`; attach it to the GitHub issue).
 

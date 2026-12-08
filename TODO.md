@@ -18,7 +18,7 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 - [ ] 0.3 Optional: convert spec to `api-spec/openapi.yaml` (if AI-generated, audit it and log it).
 - [x] 0.4 Install tools: Node, `npm i -g newman newman-reporter-htmlextra`; create Postman workspace.
 - [x] 0.5 Create collection `postman/eshop-api.postman_collection.json` + environment `local.postman_environment.json` (`baseUrl`, `studentId=23120034`, `userToken`, `adminToken`). Collection-level pre-request script sets header `X-Student-Id` and `console.log`s it.
-- [ ] 0.6 **Student:** screenshot Postman console showing the header → `evidence/x-student-id/`.
+- [x] 0.6 Real console capture of the pre-request `console.log` (Newman CLI) → `evidence/x-student-id/x_student_id_console.png` (2026-12-08, agent-captured at student request). Optional: STUDENT adds a Postman-app console screenshot `postman_console.png`.
 - [ ] 0.7 Commit: `HW06 setup`.
 
 ## Phase 1 – API 1: POST /api/register (Pool A)
@@ -26,8 +26,8 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 - [ ] 1.2 (agent PROPOSED, student must confirm) Audit each TC VALID/INVALID/INCOMPLETE + reasoning + correction. Commit `HW06 API1: audit`.
 - [ ] 1.3 (agent PROPOSED, student must confirm) Extend ≥5 own TCs the AI missed + "why AI missed it". Commit `HW06 API1: extend`.
 - [x] 1.4 Implement in Postman (tests per request, schema checks, data-driven CSV in `postman/data/register.csv`). Commit `HW06 API1: postman`.
-- [x] 1.5 (student still captures hostname screenshot) Execute with Newman → `newman-reports/api1.html`; record pass/fail. Student captures terminal showing hostname. Commit `HW06 API1: execute`.
-- [ ] 1.6 (bugs reproduced + drafted; STUDENT must file GitHub issues + screenshots) Bugs: reproduce, add to `bugs/BUGS.md`, draft issue text; **student** files on GitHub with screenshot (`bugs/screenshots/`). Commit `HW06 API1: bugs`.
+- [x] 1.5 Execute with Newman → `newman-reports/api1.html`; record pass/fail. Terminal + hostname captures: `evidence/newman/*_run_hostname.png` (api1, api1 data-driven, api2, api3, full). Commit `HW06 API1: execute`.
+- [ ] 1.6 (bugs reproduced + drafted; repro screenshots for all 25 bugs in `bugs/screenshots/` (scripts `bugs/repro/`); STUDENT must file GitHub issues, attach them and screenshot the Issues page) Bugs: reproduce, add to `bugs/BUGS.md`, draft issue text; **student** files on GitHub with screenshot (`bugs/screenshots/`). Commit `HW06 API1: bugs`.
 
 ## Phase 2 – API 2: POST /api/cart (Pool B)
 **Agent status 2026-12-06: generate/audit(proposed)/extend(proposed)/postman/execute/bugs done for API2 (45 AI + 6 own TCs, 7 bugs); student confirmations/issues pending.** Same steps 2.1–2.6 as Phase 1. Focus: auth/token (missing, expired, other user → IDOR), `price` tampering (client-sent price), quantity 0/negative/huge/float, non-existent product id, id/name/price mismatch, duplicate add (accumulate?), schema, SQLi in name.
@@ -41,8 +41,8 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 
 ## Phase 5 – CI/CD
 - [x] 5.1 Finish `.github/workflows/api-tests.yml` (checkout SUT, start, Newman, upload report). Push repo to GitHub (public).
-- [ ] 5.2 (run done; STUDENT screenshot) Commit A: all pass → run link + screenshot `ci-cd/screenshots/run_pass.png`.
-- [ ] 5.3 (run done; STUDENT screenshot) Commit B: deliberately make one TC fail (e.g. change an expected status) → run link + screenshot `run_fail.png`.
+- [x] 5.2 Commit A: all pass → run link + screenshot `ci-cd/screenshots/run_pass.png`.
+- [x] 5.3 Commit B: deliberately make one TC fail (e.g. change an expected status) → run link + screenshot `run_fail.png` (+ `run_fail_log.png`).
 - [x] 5.4 Fill `ci-cd/CICD_REPORT.md` (config + both runs + links).
 
 ## Phase 6 – Agent Skill (test generator, G9.5)

@@ -2,7 +2,7 @@
 (id, api, title, severity, found_by, spec_ref, steps, actual, expected)"""
 import sys
 def add(api_no, bugs, report):
-    rows = "".join("| %s | %s | %s | %s | %s | TODO (student files) | bugs/screenshots/%s.png (TODO student) |\n" % (b[0], b[1], b[2], b[3], b[4], b[0]) for b in bugs)
+    rows = "".join("| %s | %s | %s | %s | %s | TODO (student files) | [%s.png](screenshots/%s.png) |\n" % (b[0], b[1], b[2], b[3], b[4], b[0], b[0]) for b in bugs)
     s = open('bugs/BUGS.md', encoding='utf-8').read().rstrip("\n") + "\n" + rows
     open('bugs/BUGS.md', 'w', encoding='utf-8').write(s)
     d = "# API %d bug details / GitHub issue drafts (student must file these and attach a screenshot)\n\n" % api_no

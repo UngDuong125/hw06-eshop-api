@@ -15,11 +15,12 @@ Repository: https://github.com/UngDuong125/hw06-eshop-api
 ## Run 1 – all passing
 - Commit: `14555d5` "HW06 CI: workflow + regression collection"
 - Run: https://github.com/UngDuong125/hw06-eshop-api/actions/runs/47636871056 – **success** (27 s)
-- Screenshot: `screenshots/run_pass.png` – **TODO student** (open the run link, screenshot, save here)
+- Screenshot: [screenshots/run_pass.png](screenshots/run_pass.png) – run summary page (status Success, 27 s, artifact `newman-report`).
 
 ## Run 2 – one failing test
 - Commit: `4d062d8` "HW06 CI: deliberate failure (R-01 expects 201)" – only change: in the CI collection, the expected status of TC R-01 (valid registration) changed from 200 to 201.
 - Run: https://github.com/UngDuong125/hw06-eshop-api/actions/runs/47636936388 – **failure**: `R-01 status in 200 -> got HTTP 200` (AssertionError on R-01 only).
-- Screenshot: `screenshots/run_fail.png` – **TODO student**
+- Screenshot: [screenshots/run_fail.png](screenshots/run_fail.png) – run summary page (status Failure, `Process completed with exit code 1`).
+- Screenshot: [screenshots/run_fail_log.png](screenshots/run_fail_log.png) – `gh run view --log-failed` in a terminal: 124 assertions, 1 failed, `R-01 status in 200 -> got HTTP 200 / expected [ 201 ] to include 200` (job logs are only visible to signed-in users on the web page).
 
 Note: the failing assertion's label still reads "status in 200" because only the expected array was edited; the assertion fails because the server returns 200 while 201 is expected.

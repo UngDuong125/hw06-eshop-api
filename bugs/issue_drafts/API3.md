@@ -1,4 +1,4 @@
-# API 3 bug details / GitHub issue drafts (student must file these and attach a screenshot)
+# API 3 bug details / GitHub issue drafts (student must file these and attach the screenshot listed per bug)
 
 ## BUG-C1-01 - POST /api/products requires no authentication (anonymous and invalid/forged tokens create products)
 **Severity:** Critical  
@@ -11,7 +11,7 @@
 
 **Actual:** 200 {message:'Product created', id}  
 **Expected:** 401 Unauthorized  
-**Evidence:** `newman-reports/api3.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api3.html`; screenshot `bugs/screenshots/BUG-C1-01.png` (real console capture of the repro `bugs/repro/BUG-C1-01.ps1`; attach it to the GitHub issue).
 
 ## BUG-C1-02 - No role check: a customer token can create products (also a user registered with role=admin)
 **Severity:** Critical  
@@ -24,7 +24,7 @@
 
 **Actual:** 200 Product created  
 **Expected:** 403 Forbidden  
-**Evidence:** `newman-reports/api3.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api3.html`; screenshot `bugs/screenshots/BUG-C1-02.png` (real console capture of the repro `bugs/repro/BUG-C1-02.ps1`; attach it to the GitHub issue).
 
 ## BUG-C1-03 - No input validation on name/price/category_id (empty, 256+ chars, non-string, price 0/negative/non-numeric/null/huge, missing or non-existent category)
 **Severity:** High  
@@ -37,7 +37,7 @@
 
 **Actual:** 200 Product created (rows with null/negative values)  
 **Expected:** 400 validation error  
-**Evidence:** `newman-reports/api3.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api3.html`; screenshot `bugs/screenshots/BUG-C1-03.png` (real console capture of the repro `bugs/repro/BUG-C1-03.ps1`; attach it to the GitHub issue).
 
 ## BUG-C1-04 - imageUrl not validated (accepts 'not a url' and javascript: URLs)
 **Severity:** Medium  
@@ -50,7 +50,7 @@
 
 **Actual:** 200 stored  
 **Expected:** 400 invalid URL  
-**Evidence:** `newman-reports/api3.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api3.html`; screenshot `bugs/screenshots/BUG-C1-04.png` (real console capture of the repro `bugs/repro/BUG-C1-04.ps1`; attach it to the GitHub issue).
 
 ## BUG-C1-05 - Stored XSS: <script> in name and <img onerror> in description stored raw and returned by GET
 **Severity:** Medium  
@@ -63,7 +63,7 @@
 
 **Actual:** raw script returned  
 **Expected:** reject or sanitise  
-**Evidence:** `newman-reports/api3.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api3.html`; screenshot `bugs/screenshots/BUG-C1-05.png` (real console capture of the repro `bugs/repro/BUG-C1-05.ps1`; attach it to the GitHub issue).
 
 ## BUG-C1-06 - PUT and DELETE /api/products/:id also work without any token (any visitor can modify/delete products)
 **Severity:** Critical  
@@ -76,7 +76,7 @@
 
 **Actual:** 200 'Product deleted', product gone  
 **Expected:** 401/403  
-**Evidence:** `newman-reports/api3.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api3.html`; screenshot `bugs/screenshots/BUG-C1-06.png` (real console capture of the repro `bugs/repro/BUG-C1-06.ps1`; attach it to the GitHub issue).
 
 ## BUG-C1-07 - Duplicate products allowed and names not trimmed
 **Severity:** Low  
@@ -89,7 +89,7 @@
 
 **Actual:** two products; name stored with spaces  
 **Expected:** 409 or normalised  
-**Evidence:** `newman-reports/api3.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api3.html`; screenshot `bugs/screenshots/BUG-C1-07.png` (real console capture of the repro `bugs/repro/BUG-C1-07.ps1`; attach it to the GitHub issue).
 
 ## BUG-C1-08 - GET /api/products/:id returns price as string for even ids and 200 '{}' for non-existent id
 **Severity:** Medium  
@@ -102,7 +102,7 @@
 
 **Actual:** price:"28000000" (string); 200 {}  
 **Expected:** price number; 404 for missing  
-**Evidence:** `newman-reports/api3.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api3.html`; screenshot `bugs/screenshots/BUG-C1-08.png` (real console capture of the repro `bugs/repro/BUG-C1-08.ps1`; attach it to the GitHub issue).
 
 ## BUG-C1-09 - Malformed JSON / text/plain body give HTML error pages (500 with stack for text/plain)
 **Severity:** Low  
@@ -115,7 +115,7 @@
 
 **Actual:** HTTP 500 HTML  
 **Expected:** 400/415 JSON  
-**Evidence:** `newman-reports/api3.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api3.html`; screenshot `bugs/screenshots/BUG-C1-09.png` (real console capture of the repro `bugs/repro/BUG-C1-09.ps1`; attach it to the GitHub issue).
 
 ## BUG-C1-10 - SQL injection in GET /api/products?search= (string concatenation; DB error echoed as HTML)
 **Severity:** High  
@@ -128,5 +128,5 @@
 
 **Actual:** 500 '<h1>Database Error</h1> SQLITE_ERROR: unrecognized token'  
 **Expected:** parameterized query, no DB error  
-**Evidence:** `newman-reports/api3.html`; screenshot TODO (student).
+**Evidence:** `newman-reports/api3.html`; screenshot `bugs/screenshots/BUG-C1-10.png` (real console capture of the repro `bugs/repro/BUG-C1-10.ps1`; attach it to the GitHub issue).
 

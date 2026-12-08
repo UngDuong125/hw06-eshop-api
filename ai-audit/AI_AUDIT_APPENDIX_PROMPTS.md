@@ -263,3 +263,13 @@ continue with phase 5 CI/CD (+ answers: create public repo; CI uses regression s
 - Output: Public repo created and pushed; run 1 success (14555d5), run 2 failure (4d062d8); ci-cd/CICD_REPORT.md filled.
 - My review: Run links are real; screenshots left to student.
 
+## #27 - Evidence screenshots
+- Tool: Claude Code (Opus 5.5, VS Code extension)
+- Date/time: 2026-12-08 23:09-23:35
+- Prompt:
+```
+take the screenshot for the envidences in hw6
+```
+- Output: Real captures. Newman console windows (X-Student-Id console.log, per-API and full runs with `hostname`) -> evidence/; CI run pages + failed-log terminal -> ci-cd/screenshots/; 25 bug reproduction consoles -> bugs/screenshots/ (scripts in bugs/repro/, capture tools in evidence/tools/). BUGS.md, issue drafts, CICD_REPORT.md, TODO.md updated; index in evidence/README.md.
+- My review: Captures are of genuine runs on my machine (hostname Binh); numbers match the original runs. Still mine to do: Postman-app console screenshot (optional), filing GitHub issues + Issues-page screenshot, workspace/monitor/mock screenshots.
+
