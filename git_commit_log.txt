@@ -1,3 +1,5 @@
+1249503 2026-12-09 12:31:16 +0700 HW06 audit: confirmation how-to logged
+9082609 2026-12-09 12:24:31 +0700 HW06 commit log refresh
 509fe5b 2026-12-09 12:24:30 +0700 HW06 audit: missing-items check logged
 bfdb532 2026-12-09 12:24:00 +0700 HW06 commit log refresh
 de66a61 2026-12-09 12:23:59 +0700 HW06 generator: self-drawn diagram (DIAGRAM.drawio.png)
