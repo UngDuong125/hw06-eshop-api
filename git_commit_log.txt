@@ -1,3 +1,5 @@
+925f934 2026-12-09 11:29:11 +0700 HW06 audit: AI critique draft (pending student rewrite)
+60a5d40 2026-12-09 10:24:32 +0700 HW06 commit log refresh
 e60c03d 2026-12-09 10:24:32 +0700 HW06 report: PDF export + submission tooling
 12f5ff6 2026-12-09 10:21:41 +0700 HW06 report: Postman features list, links, path fix; untrack pycache
 083da32 2026-12-09 10:20:49 +0700 HW06 generator: pseudocode + Agent Skill eshop-api-testgen
