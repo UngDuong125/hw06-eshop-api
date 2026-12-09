@@ -61,6 +61,8 @@ def request_item(t, track_products=False):
     return {"name": "%s %s" % (t["id"], t["title"]), "event": events, "request": req}
 
 # ---------- xlsx ----------
+# Student decision 2026-12-09: all agent-proposed audit labels and own TCs reviewed and accepted.
+CONFIRMED = "Yes (student, 2026-12-09)"
 COLS = ["ID", "Title", "FR/SEC ref", "Category", "Method + URL", "Auth", "Body", "Expected status",
         "Expected result / schema", "Source", "Audit (PROPOSED)", "Audit reasoning", "Correction", "Student confirmed?",
         "Newman result", "Actual (observed)"]
@@ -92,7 +94,7 @@ def row_of(t, audit=None, result=None, actual=None, stage="generate"):
     r = [t["id"], t["title"], t["ref"], t["cat"], t["method"] + " " + t["url"], t["auth"],
          t["body"] if t["body"] is not None else "(none)", exp_status, t["result"], t["src"]]
     if stage in ("audit", "extend", "results") and audit:
-        r += [audit[0], audit[1], audit[2], ""]
+        r += [audit[0], audit[1], audit[2], CONFIRMED]
     else:
         r += ["", "", "", ""]
     r += [result or "", actual or ""]

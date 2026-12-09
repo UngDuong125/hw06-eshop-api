@@ -51,7 +51,7 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 [agent step prompts derived from request #4; not typed by the student] (a) From api_specification 1.1 + SRS FR-01 derive domain partitions for name/email/password. (b) Add state/duplicate-email transitions (register->login, duplicate exact/case, seeded email). (c) Add security cases SEC-01/04/05/06, mass assignment, brute-force, malformed input. (d) Add response-schema checks.
 ```
 - Output: 46 TCs (R-01..R-46) in testcases/TestCases_API1.xlsx (Partition 22, State 7, Security 14, Schema 3), TC source in testcases/build/api1_data.py.
-- My review: PENDING student review (step 1.2). Note: the sub-step prompts were issued by the agent inside one user request; student should reword if needed.
+- My review: PENDING student review (step 1.2). Note: the sub-step prompts were issued by the agent inside one user request; student should reword if needed. -> 2026-12-09: student reviewed and confirmed all (see #37).
 
 ## #6 - API1: audit of 46 AI TCs (proposed labels)
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
@@ -61,7 +61,7 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 [agent step prompt] Review each generated register TC against the spec/SRS and propose VALID / INVALID / INCOMPLETE with reasoning and correction.
 ```
 - Output: Proposed: 37 VALID, 8 INCOMPLETE, 1 INVALID (R-28 confirmPassword is a UI-only field). Corrections applied to R-12, R-22, R-28 (title/expected). Table in xlsx sheet TestCases + AuditSummary.
-- My review: PENDING student confirmation (column 'Student confirmed?' left blank on purpose).
+- My review: PENDING student confirmation (column 'Student confirmed?' left blank on purpose). -> 2026-12-09: student reviewed and confirmed all (see #37).
 
 ## #7 - API1: extend with 6 own TCs + why the AI missed them
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
@@ -71,7 +71,7 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 [agent step prompt] Propose >=5 register TCs not covered by the generated set, especially security/state, and explain why the first pass missed each.
 ```
 - Output: R-47..R-52 (trailing-space email vs seeded user, 65-char local part, null byte, /users/me password leak, __proto__ key, 1 MB payload). Reasons recorded in xlsx sheet OwnTCs.
-- My review: Marked Source=Own but PROPOSED by agent: student must confirm or replace (TODO 1.3).
+- My review: Marked Source=Own but PROPOSED by agent: student must confirm or replace (TODO 1.3). -> 2026-12-09: student reviewed and confirmed all (see #37).
 
 ## #8 - API1: implement in Postman (tests, schema checks, data-driven CSV)
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
@@ -111,7 +111,7 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 [agent step prompts derived from request #4] (a) partitions for id/name/price/quantity + auth/token classes, (b) cart state: accumulate same product, isolation between users, persistence, (c) security: IDOR, price tampering, SQLi, XSS, mass assignment, (d) response schema.
 ```
 - Output: 45 TCs (C-01..C-45): Partition 22, Security 15, State 4, Schema 4 -> testcases/TestCases_API2.xlsx; source testcases/build/api2_data.py
-- My review: PENDING student review.
+- My review: PENDING student review -> 2026-12-09: student reviewed and confirmed all (see #37).
 
 ## #12 - API2: audit of 45 AI TCs (proposed labels)
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
@@ -121,7 +121,7 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 [agent step prompt] Review each cart TC vs spec/SRS; propose VALID/INVALID/INCOMPLETE + correction.
 ```
 - Output: Proposed: 36 VALID, 9 INCOMPLETE, 0 INVALID. Main ambiguity: spec has no error codes, no stock limit, and cart GET shape undocumented.
-- My review: PENDING student confirmation.
+- My review: PENDING student confirmation -> 2026-12-09: student reviewed and confirmed all (see #37).
 
 ## #13 - API2: extend with 6 own TCs
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
@@ -131,7 +131,7 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 [agent step prompt] Propose >=5 cart TCs the first pass missed and why.
 ```
 - Output: C-46..C-51: deleted product, id type-coercion bypass, decimal price tamper, flooding, quantity overflow, token of deleted user.
-- My review: PROPOSED by agent; student must confirm/replace.
+- My review: PROPOSED by agent; student must confirm/replace. -> 2026-12-09: student reviewed and confirmed all (see #37).
 
 ## #14 - API2: implement in Postman
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
@@ -171,7 +171,7 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 [agent step prompts derived from request #4] (a) partitions for name/price/description/imageUrl/category_id, (b) create->GET side effects and duplicates, (c) role escalation (none/customer/admin), SQLi, stored XSS, mass assignment, (d) schema.
 ```
 - Output: 50 TCs (P-01..P-50): Partition 27, Security 15, State 4, Schema 4 -> testcases/TestCases_API3.xlsx
-- My review: PENDING student review.
+- My review: PENDING student review -> 2026-12-09: student reviewed and confirmed all (see #37).
 
 ## #18 - API3: audit of 50 AI TCs (proposed labels)
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
@@ -181,7 +181,7 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 [agent step prompt] Review product TCs vs FR-15/FR-12; propose labels + corrections.
 ```
 - Output: Proposed: 38 VALID, 11 INCOMPLETE, 1 INVALID (P-50 asserts GET shape, not the API under test).
-- My review: PENDING student confirmation.
+- My review: PENDING student confirmation -> 2026-12-09: student reviewed and confirmed all (see #37).
 
 ## #19 - API3: extend with 5 own TCs
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
@@ -191,7 +191,7 @@ you are a tester, read the todo.md and do the task from phase 1 to phase 4, if t
 [agent step prompt] Propose >=5 product TCs missed by first pass + why.
 ```
 - Output: P-51..P-55: role escalation chain via register role=admin, unauthenticated PUT/DELETE side effects, name trimming, 2^53 price.
-- My review: PROPOSED by agent; student confirms/replaces.
+- My review: PROPOSED by agent; student confirms/replaces. -> 2026-12-09: student reviewed and confirmed all (see #37).
 
 ## #20 - API3: implement in Postman (+cleanup of created products)
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
@@ -362,4 +362,14 @@ hãy kiểm tra giúp tui xem các báo cáo còn thiếu ở những phần nà
 ```
 - Output: Explained where the confirmation goes: column 'Student confirmed?' in TestCases_API1/2/3.xlsx (Yes / Changed: old->new + reason), section headings in REPORT.md and audit row in README.md (remove 'pending'). Warned that the xlsx and REPORT fragments are generated by testcases/build (build.py, summary.py), so hand edits are overwritten on rebuild; offered to put the student's decisions into the build data instead. No file changed except this log.
 - My review: (student) choose manual edit or tell the agent the decisions (all agreed / list of exceptions).
+
+## #37 - Record the student's audit confirmation in the files
+- Tool: Claude Code (Opus 5.5, VS Code extension)
+- Date/time: 2026-12-09 12:35-12:45
+- Prompt:
+```
+đồng ý hết, ghi vào file giúp tui
+```
+- Output: Student decision: all agent-proposed audit labels (API1 37/1/8, API2 36/0/9, API3 38/1/11) and all 18 own TCs accepted unchanged. Agent recorded it: tclib.py CONFIRMED constant -> 'Student confirmed?' column = 'Yes (student, 2026-12-09)' in TestCases_API1/2/3.xlsx (rebuilt; cell diff vs previous files = only that column + own-TC correction text); summary.py/TestSummary.xlsx labels '(confirmed)'; REPORT.md status note, 3 audit headings, 3 extend headings and summary row; README summary row; TODO 1.2/1.3 ticked; 'My review' of audit entries #5-#7, #11-#13, #17-#19 annotated; PDFs re-exported.
+- My review: Decision is mine (agreed with every proposed label and own TC). Corrections that still say 'student decides' (e.g. R-12 TLD, C-27 limit, P-19) are accepted as written.
 

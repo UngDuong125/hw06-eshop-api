@@ -23,17 +23,17 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 
 ## Phase 1 – API 1: POST /api/register (Pool A)
 - [x] 1.1 Generate (step prompts, log each): (a) domain partitions name/email/password; (b) state/duplicate-email behaviour; (c) security (SQLi, XSS, mass assignment e.g. `role`, brute-force, SEC-01..07); (d) response schema. Target ≥35 TCs → `testcases/TestCases_API1.xlsx` (use `/test-case-writing` skill). Commit `HW06 API1: generate`.
-- [ ] 1.2 (agent PROPOSED, student must confirm) Audit each TC VALID/INVALID/INCOMPLETE + reasoning + correction. Commit `HW06 API1: audit`.
-- [ ] 1.3 (agent PROPOSED, student must confirm) Extend ≥5 own TCs the AI missed + "why AI missed it". Commit `HW06 API1: extend`.
+- [x] 1.2 (agent PROPOSED; student confirmed all labels 2026-12-09) Audit each TC VALID/INVALID/INCOMPLETE + reasoning + correction. Commit `HW06 API1: audit`.
+- [x] 1.3 (agent PROPOSED; student kept all own TCs 2026-12-09) Extend ≥5 own TCs the AI missed + "why AI missed it". Commit `HW06 API1: extend`.
 - [x] 1.4 Implement in Postman (tests per request, schema checks, data-driven CSV in `postman/data/register.csv`). Commit `HW06 API1: postman`.
 - [x] 1.5 Execute with Newman → `newman-reports/api1.html`; record pass/fail. Terminal + hostname captures: `evidence/newman/*_run_hostname.png` (api1, api1 data-driven, api2, api3, full). Commit `HW06 API1: execute`.
 - [x] 1.6 (all 3 APIs) Bugs reproduced, drafted and filed as GitHub issues #1-#25 with embedded repro screenshots (`bugs/screenshots/`, scripts `bugs/repro/`); Issues page + per-issue screenshots in `bugs/screenshots/github/`. Bugs: reproduce, add to `bugs/BUGS.md`, draft issue text; **student** files on GitHub with screenshot (`bugs/screenshots/`). Commit `HW06 API1: bugs`.
 
 ## Phase 2 – API 2: POST /api/cart (Pool B)
-**Agent status 2026-12-06: generate/audit(proposed)/extend(proposed)/postman/execute/bugs done for API2 (45 AI + 6 own TCs, 7 bugs); student confirmations/issues pending.** Same steps 2.1–2.6 as Phase 1. Focus: auth/token (missing, expired, other user → IDOR), `price` tampering (client-sent price), quantity 0/negative/huge/float, non-existent product id, id/name/price mismatch, duplicate add (accumulate?), schema, SQLi in name.
+**Agent status 2026-12-06: generate/audit(proposed)/extend(proposed)/postman/execute/bugs done for API2 (45 AI + 6 own TCs, 7 bugs); student confirmed audit + own TCs 2026-12-09; issues filed #1-#25.** Same steps 2.1–2.6 as Phase 1. Focus: auth/token (missing, expired, other user → IDOR), `price` tampering (client-sent price), quantity 0/negative/huge/float, non-existent product id, id/name/price mismatch, duplicate add (accumulate?), schema, SQLi in name.
 
 ## Phase 3 – API 3: POST /api/products (Pool C)
-**Agent status 2026-12-06: done for API3 (50 AI + 6 own TCs, 10 bugs); student confirmations/issues pending.** Same steps 3.1–3.6. Focus: role escalation (no token / customer token / admin), price ≤0, name empty/long, `category_id` nonexistent, `imageUrl` format, XSS stored, duplicate product, mass assignment, schema; FR-15 CRUD side effects (verify with GET /api/products/:id; clean up created data).
+**Agent status 2026-12-06: done for API3 (50 AI + 6 own TCs, 10 bugs); student confirmed audit + own TCs 2026-12-09; issues filed #1-#25.** Same steps 3.1–3.6. Focus: role escalation (no token / customer token / admin), price ≤0, name empty/long, `category_id` nonexistent, `imageUrl` format, XSS stored, duplicate product, mass assignment, schema; FR-15 CRUD side effects (verify with GET /api/products/:id; clean up created data).
 
 ## Phase 4 – Cross-cutting Postman features
 - [x] 4.1 (2026-12-09: workspace/monitor/mock marked 'No' with reasons – optional per brief; SUT is localhost-only) Use & list: workspace, collection, variables, environment, pre-request, tests, data-driven runner, monitor, mock server (screenshots in `evidence/`). Update REPORT §5.

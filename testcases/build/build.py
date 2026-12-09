@@ -59,7 +59,7 @@ def xlsx(n, stage):
     if stage in ("extend", "results"):
         for t in m.OWN:
             r = res.get(t["id"], ("", ""))
-            row = row_of(t, ("n/a (own)", "Why the AI missed it: " + m.OWN_WHY[t["id"]], "Proposed by agent as extension; student to confirm/replace."), r[0], r[1], "extend")
+            row = row_of(t, ("n/a (own)", "Why the AI missed it: " + m.OWN_WHY[t["id"]], "Proposed by agent as extension; kept after student review (2026-12-09)."), r[0], r[1], "extend")
             rows.append(row)
     sheets = {}
     if stage != "generate":

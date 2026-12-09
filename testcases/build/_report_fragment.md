@@ -3,7 +3,7 @@
 
 **1. Generate** – 46 TCs in 4 steps (partitions → state → security → schema); file `testcases/TestCases_API1.xlsx`, source `testcases/build/api1_data.py`; prompt log: `ai-audit/AI_AUDIT_APPENDIX_PROMPTS.md`.
 
-**2. Audit (PROPOSED by the agent – pending student confirmation)** – VALID 37 / INVALID 1 / INCOMPLETE 8
+**2. Audit (proposed by the agent, reviewed and confirmed by the student on 2026-12-09)** – VALID 37 / INVALID 1 / INCOMPLETE 8
 
 | TC | Label | Reasoning | Correction |
 |---|---|---|---|
@@ -54,7 +54,7 @@
 | R-45 | VALID | Schema/protocol check. |  |
 | R-46 | INCOMPLETE | Spec defines no error-body schema. | Define expectation as 'JSON with error or message string' (done in test script). |
 
-**3. Extend** – 6 own TCs (proposed by the agent, student to confirm):
+**3. Extend** – 6 own TCs (proposed by the agent, reviewed and kept by the student on 2026-12-09):
 
 | TC | Title | Why the AI missed it |
 |---|---|---|
@@ -128,7 +128,7 @@
 
 **1. Generate** – 45 TCs in 4 steps (partitions → state → security → schema); file `testcases/TestCases_API2.xlsx`, source `testcases/build/api2_data.py`; prompt log: `ai-audit/AI_AUDIT_APPENDIX_PROMPTS.md`.
 
-**2. Audit (PROPOSED by the agent – pending student confirmation)** – VALID 36 / INVALID 0 / INCOMPLETE 9
+**2. Audit (proposed by the agent, reviewed and confirmed by the student on 2026-12-09)** – VALID 36 / INVALID 0 / INCOMPLETE 9
 
 | TC | Label | Reasoning | Correction |
 |---|---|---|---|
@@ -178,7 +178,7 @@
 | C-44 | INCOMPLETE | Cart GET shape is not documented in the spec, only inferred from the POST body. | Treat as observed schema; student to confirm. |
 | C-45 | VALID | Protocol check. |  |
 
-**3. Extend** – 6 own TCs (proposed by the agent, student to confirm):
+**3. Extend** – 6 own TCs (proposed by the agent, reviewed and kept by the student on 2026-12-09):
 
 | TC | Title | Why the AI missed it |
 |---|---|---|
@@ -251,7 +251,7 @@
 
 **1. Generate** – 50 TCs in 4 steps (partitions → state → security → schema); file `testcases/TestCases_API3.xlsx`, source `testcases/build/api3_data.py`; prompt log: `ai-audit/AI_AUDIT_APPENDIX_PROMPTS.md`.
 
-**2. Audit (PROPOSED by the agent – pending student confirmation)** – VALID 38 / INVALID 1 / INCOMPLETE 11
+**2. Audit (proposed by the agent, reviewed and confirmed by the student on 2026-12-09)** – VALID 38 / INVALID 1 / INCOMPLETE 11
 
 | TC | Label | Reasoning | Correction |
 |---|---|---|---|
@@ -306,7 +306,7 @@
 | P-49 | VALID | Protocol check. |  |
 | P-50 | INVALID | This asserts the shape of GET /api/products/:id, a different endpoint than the one under test. | Keep only as side-effect verification; do not count as an API-3 schema TC. |
 
-**3. Extend** – 6 own TCs (proposed by the agent, student to confirm):
+**3. Extend** – 6 own TCs (proposed by the agent, reviewed and kept by the student on 2026-12-09):
 
 | TC | Title | Why the AI missed it |
 |---|---|---|
