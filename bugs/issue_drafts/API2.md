@@ -1,4 +1,4 @@
-# API 2 bug details / GitHub issue drafts (student must file these and attach the screenshot listed per bug)
+# API 2 bug details / GitHub issue drafts (filed on GitHub 2026-12-09 as issues #1-#25, see bugs/BUGS.md)
 
 ## BUG-B1-01 - Cart accepts any body: missing/zero/negative/float/string id and quantity, {} and arrays (no validation)
 **Severity:** High  

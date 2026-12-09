@@ -12,13 +12,13 @@ All images are real captures of real runs on the student's machine (hostname `Bi
 | Newman run + hostname, full | [newman/full_run_hostname.png](newman/full_run_hostname.png) | Setup + API1 + API2 + API3 folders: 454 requests, 341 assertions, 109 failed (same as `full_run.txt` / `newman-reports/full.html`) |
 | CI run 1 (pass) | [../ci-cd/screenshots/run_pass.png](../ci-cd/screenshots/run_pass.png) | GitHub Actions run 47636871056: Success |
 | CI run 2 (fail) | [../ci-cd/screenshots/run_fail.png](../ci-cd/screenshots/run_fail.png), [run_fail_log.png](../ci-cd/screenshots/run_fail_log.png) | run 47636936388: Failure; log shows the single R-01 assertion failing |
+| GitHub Issues page | [../bugs/screenshots/github/issues_list.png](../bugs/screenshots/github/issues_list.png), `BUG-xx_issue.png` | issues #1-#25 filed 2026-12-09, each with its repro screenshot embedded |
 | Bug reproductions (25) | [../bugs/screenshots/](../bugs/screenshots/) | one console capture per bug: request(s) sent with `X-Student-Id`, the SUT's actual status and body, and the expected result; scripts in `../bugs/repro/` |
 
 The `*_run.txt` files are the original Newman CLI logs from 2026-12-06.
 
 ## Still to be done by the student
 - **Postman app console** (optional extra): the assignment says "console screenshot from your pre-request script". The Newman capture above shows that console output. A screenshot of the Postman desktop console (View → Show Postman Console) after sending one request would be stronger evidence. Save it as `x-student-id/postman_console.png`.
-- **GitHub issues**: file the 25 drafts in `bugs/issue_drafts/`, attach `bugs/screenshots/BUG-xx.png`, then screenshot the Issues page.
 - Postman workspace / monitor / mock server screenshots (REPORT §5).
 
 ## Re-capturing

@@ -1,4 +1,4 @@
-# API 1 bug details / GitHub issue drafts (student must file these and attach the screenshot listed per bug)
+# API 1 bug details / GitHub issue drafts (filed on GitHub 2026-12-09 as issues #1-#25, see bugs/BUGS.md)
 
 ## BUG-A1-01 - Register accepts missing/empty name, email, password (no required-field validation)
 **Severity:** High  

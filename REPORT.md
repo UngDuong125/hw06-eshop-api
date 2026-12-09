@@ -147,7 +147,7 @@
 | R-51 | PASS | HTTP 200 |
 | R-52 | FAIL | HTTP 413 / FAILED: schema: JSON error body {error/message:string}, no stack/SQL leak |
 
-**5. Bugs** – 8 bugs, see [bugs/BUGS.md](bugs/BUGS.md) (GitHub issue links: TODO student).
+**5. Bugs** – 8 bugs, see [bugs/BUGS.md](bugs/BUGS.md); filed as GitHub issues #1-#8 (https://github.com/UngDuong125/hw06-eshop-api/issues), screenshot of each embedded in its issue; Issues page: `bugs/screenshots/github/issues_list.png`.
 
 ### API 2: POST /api/cart (FR-07, Pool B)
 
@@ -270,7 +270,7 @@
 | C-50 | FAIL | HTTP 200 / FAILED: C-50 status in 400/422 -> got HTTP 200 |
 | C-51 | FAIL | HTTP 200 / FAILED: C-51 status in 401/403 -> got HTTP 200 |
 
-**5. Bugs** – 7 bugs, see [bugs/BUGS.md](bugs/BUGS.md) (GitHub issue links: TODO student).
+**5. Bugs** – 7 bugs, see [bugs/BUGS.md](bugs/BUGS.md); filed as GitHub issues #9-#15 (https://github.com/UngDuong125/hw06-eshop-api/issues), screenshot of each embedded in its issue; Issues page: `bugs/screenshots/github/issues_list.png`.
 
 ### API 3: POST /api/products (FR-15, Pool C)
 
@@ -403,7 +403,7 @@
 | P-55 | FAIL | HTTP 200 / FAILED: P-55 status in 400/422 -> got HTTP 200 |
 | P-56 | FAIL | HTTP 200 / FAILED: P-56 price of product 2 is a JSON number |
 
-**5. Bugs** – 10 bugs, see [bugs/BUGS.md](bugs/BUGS.md) (GitHub issue links: TODO student).
+**5. Bugs** – 10 bugs, see [bugs/BUGS.md](bugs/BUGS.md); filed as GitHub issues #16-#25 (https://github.com/UngDuong125/hw06-eshop-api/issues), screenshot of each embedded in its issue; Issues page: `bugs/screenshots/github/issues_list.png`.
 
 ## 5. Postman features used
 | Feature | Used? | Where / evidence |

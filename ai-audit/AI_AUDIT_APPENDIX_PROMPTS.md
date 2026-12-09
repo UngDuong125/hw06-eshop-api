@@ -273,3 +273,13 @@ take the screenshot for the envidences in hw6
 - Output: Real captures. Newman console windows (X-Student-Id console.log, per-API and full runs with `hostname`) -> evidence/; CI run pages + failed-log terminal -> ci-cd/screenshots/; 25 bug reproduction consoles -> bugs/screenshots/ (scripts in bugs/repro/, capture tools in evidence/tools/). BUGS.md, issue drafts, CICD_REPORT.md, TODO.md updated; index in evidence/README.md.
 - My review: Captures are of genuine runs on my machine (hostname Binh); numbers match the original runs. Still mine to do: Postman-app console screenshot (optional), filing GitHub issues + Issues-page screenshot, workspace/monitor/mock screenshots.
 
+## #28 - File bugs as GitHub issues with screenshots
+- Tool: Claude Code (Opus 5.5, VS Code extension)
+- Date/time: 2026-12-09
+- Prompt:
+```
+create and push the issue with screenshot to github
+```
+- Output: Evidence commits pushed. 25 issues created (#1-#25, label bug) from bugs/issue_drafts/, each embedding bugs/screenshots/BUG-xx.png. Screenshots of the Issues list and every issue page in bugs/screenshots/github/. BUGS.md, REPORT.md, TODO.md updated.
+- My review: Severities and wording are the agent's proposals; I review each issue on GitHub and adjust if needed.
+
