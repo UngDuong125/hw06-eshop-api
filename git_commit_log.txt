@@ -1,3 +1,5 @@
+bdcee14 2026-12-09 12:03:24 +0700 HW06 audit: AI critique draft in Vietnamese
+8c74cf8 2026-12-09 11:29:11 +0700 HW06 commit log refresh
 925f934 2026-12-09 11:29:11 +0700 HW06 audit: AI critique draft (pending student rewrite)
 60a5d40 2026-12-09 10:24:32 +0700 HW06 commit log refresh
 e60c03d 2026-12-09 10:24:32 +0700 HW06 report: PDF export + submission tooling
