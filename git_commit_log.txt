@@ -1,3 +1,7 @@
+e60c03d 2026-12-09 10:24:32 +0700 HW06 report: PDF export + submission tooling
+12f5ff6 2026-12-09 10:21:41 +0700 HW06 report: Postman features list, links, path fix; untrack pycache
+083da32 2026-12-09 10:20:49 +0700 HW06 generator: pseudocode + Agent Skill eshop-api-testgen
+69cf66c 2026-12-09 08:27:52 +0700 HW06 commit log refresh
 29e563d 2026-12-09 08:27:52 +0700 HW06 bugs: GitHub issues #1-#25 filed with screenshots
 325c3a0 2026-12-08 23:25:20 +0700 HW06 commit log refresh
 48fcd26 2026-12-08 23:25:20 +0700 HW06 evidence: screenshots (X-Student-Id, Newman+hostname, CI runs, bug repros)
