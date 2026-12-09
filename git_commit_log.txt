@@ -1,3 +1,5 @@
+25484fa 2026-12-09 12:43:18 +0700 HW06 audit: push + submission zip logged
+ffbefb7 2026-12-09 12:41:10 +0700 HW06 commit log refresh
 24a993b 2026-12-09 12:41:10 +0700 HW06 report: finish README self-assessment, REPORT §7-8, audit times, critique, PDFs
 6f192de 2026-12-09 12:34:43 +0700 HW06 commit log refresh
 92ab95c 2026-12-09 12:34:43 +0700 HW06 audit: student confirmation of audit labels and own TCs
