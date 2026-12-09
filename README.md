@@ -28,3 +28,7 @@ Zip name: `23120034_HW06_AI_API_<NNN>.zip`
 - AI Audit: [ai-audit/AI_AUDIT_REPORT.md](ai-audit/AI_AUDIT_REPORT.md) · [Critique](ai-audit/AI_CRITIQUE.md) · [Commit log](git_commit_log.txt)
 - Generator design: [generator/DESIGN.md](generator/DESIGN.md) · Agent Skill: [skill/eshop-api-testgen/SKILL.md](skill/eshop-api-testgen/SKILL.md) · Demo video: TODO (YouTube)
 - Evidence index: [evidence/README.md](evidence/README.md) · Bugs: [bugs/BUGS.md](bugs/BUGS.md) (GitHub issues #1-#25)
+
+## Building the submission
+1. `python tools/export_pdfs.py` – Markdown → `pdf/` (screenshots embedded in BUGS/CICD/EVIDENCE PDFs).
+2. `python tools/make_submission.py <grade> --check` – lists what is still missing; without `--check` it writes `dist/23120034_HW06_AI_API_<grade>.zip` (20 files).

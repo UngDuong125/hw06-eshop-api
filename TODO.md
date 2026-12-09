@@ -54,8 +54,8 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 ## Phase 7 – Reports & submission
 - [ ] 7.1 Fill REPORT.md (all sections), test summary table in README (APIs, generated/added/executed/passed/failed, bugs), self-assessment.
 - [ ] 7.2 `ai-audit/AI_CRITIQUE.md` 200–300 words (student's own voice/observations).
-- [ ] 7.3 Finalise AI audit (fill times, all interactions); copy `ai-audit/AI_AUDIT_REPORT.md` appendix.
-- [ ] 7.4 Export PDFs to `pdf/` (REPORT, AI_AUDIT_REPORT, AI_CRITIQUE).
-- [ ] 7.5 `git_commit_log.txt` generated.
-- [ ] 7.6 Zip as `23120034_HW06_AI_API_<NNN>.zip` (≤20 files, ≤20 MB each; include report MD+PDF, repo link, collection JSON, Newman HTML, Postman features list, CI/CD report, Excel TCs + summary, generator diagram+pseudocode, bug report + screenshots, critique, audit, commit log, README).
+- [ ] 7.3 Finalise AI audit (fill times, all interactions); copy `ai-audit/AI_AUDIT_REPORT.md` appendix. (agent entries up to #30 done; REPORT.pdf includes the audit as appendix; STUDENT fills 'My review' for proposals)
+- [ ] 7.4 Export PDFs to `pdf/` (REPORT, AI_AUDIT_REPORT, AI_CRITIQUE). → `python tools/export_pdfs.py` done for REPORT, AI_AUDIT_REPORT, CICD_REPORT, BUGS, EVIDENCE; re-run after the critique is written (AI_CRITIQUE.pdf) and before zipping.
+- [x] 7.5 `git_commit_log.txt` generated (refresh again right before zipping).
+- [ ] 7.6 (tool ready: `python tools/make_submission.py <grade> --check`, then without --check → dist/) Zip as `23120034_HW06_AI_API_<NNN>.zip` (≤20 files, ≤20 MB each; include report MD+PDF, repo link, collection JSON, Newman HTML, Postman features list, CI/CD report, Excel TCs + summary, generator diagram+pseudocode, bug report + screenshots, critique, audit, commit log, README).
 - [ ] 7.7 Prepare for oral defense (5–7 min): be able to explain every TC and bug.

@@ -293,3 +293,13 @@ yes, start with the pseudocode and skill, do the rest that you could do
 - Output: Agent Skill skill/eshop-api-testgen (SKILL.md, scripts/parse_spec.py, scripts/generate.py, rules/eshop_rules.json) and generator/DESIGN.md (design decisions + pseudocode). Sample run for POST /api/register in generator/sample-output (45 TCs; Newman 109 assertions / 38 failed, all mapping to filed bugs).
 - My review: (student) check the design decisions and pseudocode, draw diagram.png myself, record the demo video.
 
+## #30 - Phase 4.1 + 7: REPORT §5, fixes, PDF export + submission tooling
+- Tool: Claude Code (Opus 5.5, VS Code extension)
+- Date/time: 2026-12-09 10:25-10:45
+- Prompt:
+```
+(same request as #29) do the rest that you could do
+```
+- Output: REPORT §5 Postman features finalised (workspace/monitor/mock not used, with reasons); README links; tools/export_pdfs.py -> pdf/REPORT.pdf, AI_AUDIT_REPORT.pdf, CICD_REPORT.pdf, BUGS.pdf, EVIDENCE.pdf; tools/make_submission.py (20-file zip + pre-flight check).
+- My review: (student) re-run export after writing the critique; build the zip with my self-assessed grade.
+
