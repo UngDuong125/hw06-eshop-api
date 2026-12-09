@@ -342,3 +342,14 @@ mình vẽ xong diagram rồi, kiểm tra giúp mình, tên nó là DIAGRAM.draw
 ```
 - Output: review of the diagram against the pseudocode (all 5 steps, both approval points, feedback loop, audit log and legend present; suggestion: SRS notes arrow should go to Derive rules / AI review, not Parse spec). References updated to DIAGRAM.drawio.png.
 - My review: (student) decide whether to move the SRS arrow and re-export.
+
+## #35 - Check which report parts are still missing
+- Tool: Claude Code (Opus 5.5, VS Code extension)
+- Date/time: 2026-12-09 12:20-12:25
+- Prompt:
+```
+hãy kiểm tra giúp tui xem các báo cáo còn thiếu ở những phần nào và ghi log AI
+```
+- Output: Read-only check of TODO.md, REPORT.md, README.md, AI_AUDIT_REPORT.md, AI_CRITIQUE.md and `make_submission.py 095 --check` (6 open issues). Missing: audit/own-TC confirmation (Student confirmed? column empty in all 3 xlsx, REPORT/README still 'pending'); README self-assessment 'Self' column + demo video link (6.4); AI_CRITIQUE.md still TODO(student) draft, 327 words by the checker (needs 200-300) so AI_CRITIQUE.pdf not exported; audit entries #1-#3 time TODO, #3 review TODO, 'Tools:' header placeholder, 'My review' for proposals; generator/diagram.drawio source untracked; PDFs need re-export and zip not built (7.4/7.6). Only log.py tool name changed (Sonnet -> Opus) and this entry added.
+- My review: (student) work through the list; agent did not fill any student-only item.
+
