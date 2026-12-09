@@ -1,3 +1,5 @@
+de66a61 2026-12-09 12:23:59 +0700 HW06 generator: self-drawn diagram (DIAGRAM.drawio.png)
+21c5e78 2026-12-09 12:11:39 +0700 HW06 commit log refresh
 fb88442 2026-12-09 12:11:38 +0700 HW06 audit: diagram explanation logged
 3fe5f1c 2026-12-09 12:03:24 +0700 HW06 commit log refresh
 bdcee14 2026-12-09 12:03:24 +0700 HW06 audit: AI critique draft in Vietnamese
