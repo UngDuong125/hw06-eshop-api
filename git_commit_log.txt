@@ -1,3 +1,5 @@
+fb88442 2026-12-09 12:11:38 +0700 HW06 audit: diagram explanation logged
+3fe5f1c 2026-12-09 12:03:24 +0700 HW06 commit log refresh
 bdcee14 2026-12-09 12:03:24 +0700 HW06 audit: AI critique draft in Vietnamese
 8c74cf8 2026-12-09 11:29:11 +0700 HW06 commit log refresh
 925f934 2026-12-09 11:29:11 +0700 HW06 audit: AI critique draft (pending student rewrite)
