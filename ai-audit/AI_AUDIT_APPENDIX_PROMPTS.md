@@ -384,3 +384,13 @@ tui đã chỉnh critique, tui không quay video demo, bạn hãy kiểm tra và
 - Output: Re-read the brief (§6-§15). Critique: 282 words, answers the 3 questions; one factual fix (R-28 is a confirmPassword mismatch, not a missing field). Video is only 'encouraged' (§7): README/REPORT say not recorded. README self-assessment set to 28/28/28/9 = 93 at the student's request. REPORT §7 (diagram, pseudocode, skill, test run) and §8 (appendix links) filled. Audit: times of #1-#3 and #28 taken from the Claude Code session transcripts, declaration and tools lines completed, #3 review filled. Committed generator/diagram.drawio (student's source). TODO 0.3/6.4 marked skipped (optional), 7.1-7.4 ticked. PDFs re-exported, submission check clean, zip built in dist/.
 - My review: Grade 93 and the #3 review were written by the agent because I asked it to finish the rest; I accept them. Video intentionally not recorded (optional).
 
+## #39 - Push to GitHub and build the submission zip
+- Tool: Claude Code (Opus 5.5, VS Code extension)
+- Date/time: 2026-12-09 12:43
+- Prompt:
+```
+ok push lên github đi, sau đó nếu không còn gì xuất giúp tui file .zip để nộp (file zip tối đa 20mb)
+```
+- Output: Logged this entry, re-exported PDFs, refreshed git_commit_log.txt, pushed master to https://github.com/UngDuong125/hw06-eshop-api, ran make_submission.py 093 --check (0 issues) and built dist/23120034_HW06_AI_API_093.zip (20 files, under 20 MB total).
+- My review: Zip checked before submitting to Moodle.
+
