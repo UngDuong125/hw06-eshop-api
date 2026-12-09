@@ -23,7 +23,7 @@ FILES = [  # (path in repo, what it covers in "Required contents of the .zip")
     ("testcases/TestCases_API3.xlsx", "Excel test cases API 3"),
     ("testcases/TestSummary.xlsx", "test summary"),
     ("generator/DESIGN.md", "generator design + pseudocode"),
-    ("generator/diagram.png", "self-drawn generator diagram"),
+    ("generator/DIAGRAM.drawio.png", "self-drawn generator diagram"),
     ("skill/eshop-api-testgen/scripts/generate.py", "generator implementation (.py)"),
     ("pdf/BUGS.pdf", "bug report + screenshots + GitHub Issues page"),
     ("pdf/EVIDENCE.pdf", "X-Student-Id console + Newman/hostname screenshots"),

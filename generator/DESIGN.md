@@ -1,6 +1,6 @@
 # AI-driven API test generator (G9.5) – student 23120034
 
-> **Diagram:** must be **self-drawn** (draw.io, Excalidraw or by hand), not AI-generated. Save it as `diagram.png`.
+> **Diagram:** must be **self-drawn** (draw.io, Excalidraw or by hand), not AI-generated. Saved as `DIAGRAM.drawio.png` (draw.io export with the editable diagram embedded).
 > Implementation: Agent Skill [`skill/eshop-api-testgen/`](../skill/eshop-api-testgen/SKILL.md) · sample run: [`sample-output/`](sample-output/)
 
 ## Design decisions
@@ -16,7 +16,7 @@
 8. **Human in the loop.** The AI review step only *proposes* VALID/INVALID/INCOMPLETE labels and extra cases. The student confirms them, and each AI interaction is logged in the audit.
 
 ## Diagram
-![diagram](diagram.png)
+![diagram](DIAGRAM.drawio.png)
 
 ## Pseudocode
 ```

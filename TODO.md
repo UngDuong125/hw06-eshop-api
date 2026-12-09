@@ -46,7 +46,7 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 - [x] 5.4 Fill `ci-cd/CICD_REPORT.md` (config + both runs + links).
 
 ## Phase 6 – Agent Skill (test generator, G9.5)
-- [ ] 6.1 **Student** draws diagram by hand/tool → `generator/diagram.png` (not AI-generated). Agent may only review the text.
+- [x] 6.1 **Student** draws diagram by hand/tool → `generator/DIAGRAM.drawio.png` (not AI-generated). Agent may only review the text.
 - [x] 6.2 (agent draft; student reviews design decisions) Write pseudocode in `generator/DESIGN.md` (input spec → parse endpoints → partitions → state/security/schema generators → emit Postman/xlsx).
 - [x] 6.3 Implement skill `skill/eshop-api-testgen/` (SKILL.md + script). Test it on one API. → tested on POST /api/register (`generator/sample-output/`), also cart/products.
 - [ ] 6.4 **Student** records demo video → YouTube link in README.

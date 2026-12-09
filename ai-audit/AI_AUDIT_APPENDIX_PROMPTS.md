@@ -332,3 +332,13 @@ cái diagram cụ thể là vẽ gì á
 ```
 - Output: Vietnamese explanation of the diagram content (flowchart of the 5 generator steps, inputs/outputs, AI vs script steps, human approval points, audit log). No image produced.
 - My review: (student) draw diagram.png myself from this description and the pseudocode.
+
+## #34 - Review of the student's generator diagram
+- Tool: Claude Code (Opus 5.5, VS Code extension)
+- Date/time: 2026-12-09 12:10
+- Prompt:
+```
+mình vẽ xong diagram rồi, kiểm tra giúp mình, tên nó là DIAGRAM.drawio.png
+```
+- Output: review of the diagram against the pseudocode (all 5 steps, both approval points, feedback loop, audit log and legend present; suggestion: SRS notes arrow should go to Derive rules / AI review, not Parse spec). References updated to DIAGRAM.drawio.png.
+- My review: (student) decide whether to move the SRS arrow and re-export.
