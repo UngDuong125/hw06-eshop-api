@@ -3,13 +3,13 @@
 ## Self-assessment
 | No. | Criteria | Grade | Self |
 |---|---|---|---|
-| 1 | API 1 – FR-01 register (Pool A) – generate + audit + extend + execute + bugs | 30 | |
-| 2 | API 2 – FR-07 cart (Pool B) – same | 30 | |
-| 3 | API 3 – FR-15 add product (Pool C) – same | 30 | |
-| 4 | Agent Skill (AI-driven test generator) | 10 | |
-| | **Total** | 100 | |
+| 1 | API 1 – FR-01 register (Pool A) – generate + audit + extend + execute + bugs | 30 | 28 |
+| 2 | API 2 – FR-07 cart (Pool B) – same | 30 | 28 |
+| 3 | API 3 – FR-15 add product (Pool C) – same | 30 | 28 |
+| 4 | Agent Skill (AI-driven test generator) | 10 | 9 |
+| | **Total** | 100 | **93** |
 
-Zip name: `23120034_HW06_AI_API_<NNN>.zip`
+Zip name: `23120034_HW06_AI_API_093.zip`
 
 ## Test summary
 | Metric | API 1 | API 2 | API 3 | Total |
@@ -26,7 +26,7 @@ Zip name: `23120034_HW06_AI_API_<NNN>.zip`
 ## Links
 - Repo: https://github.com/UngDuong125/hw06-eshop-api · Report: [REPORT.md](REPORT.md) · CI/CD: [ci-cd/CICD_REPORT.md](ci-cd/CICD_REPORT.md)
 - AI Audit: [ai-audit/AI_AUDIT_REPORT.md](ai-audit/AI_AUDIT_REPORT.md) · [Critique](ai-audit/AI_CRITIQUE.md) · [Commit log](git_commit_log.txt)
-- Generator design: [generator/DESIGN.md](generator/DESIGN.md) · Agent Skill: [skill/eshop-api-testgen/SKILL.md](skill/eshop-api-testgen/SKILL.md) · Demo video: TODO (YouTube)
+- Generator design: [generator/DESIGN.md](generator/DESIGN.md) · Agent Skill: [skill/eshop-api-testgen/SKILL.md](skill/eshop-api-testgen/SKILL.md) · Demo video: not recorded (optional – "encouraged" in brief §7); the skill's test run on POST /api/register is in [generator/sample-output/](generator/sample-output/)
 - Evidence index: [evidence/README.md](evidence/README.md) · Bugs: [bugs/BUGS.md](bugs/BUGS.md) (GitHub issues #1-#25)
 
 ## Building the submission

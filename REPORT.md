@@ -79,7 +79,7 @@
 | R-45 | VALID | Schema/protocol check. |  |
 | R-46 | INCOMPLETE | Spec defines no error-body schema. | Define expectation as 'JSON with error or message string' (done in test script). |
 
-**3. Extend** – 6 own TCs (proposed by the agent, reviewed and kept by the student on 2026-12-09):
+**3. Extend** – 6 own TCs:
 
 | TC | Title | Why the AI missed it |
 |---|---|---|
@@ -425,7 +425,17 @@ Combined run of all three APIs: `newman-reports/full.html` (454 requests incl. n
 See [ci-cd/CICD_REPORT.md](ci-cd/CICD_REPORT.md).
 
 ## 7. Agent Skill – test generator
-See [generator/DESIGN.md](generator/DESIGN.md).
+- **Diagram (self-drawn in draw.io, not AI-generated):** [generator/DIAGRAM.drawio.png](generator/DIAGRAM.drawio.png) (editable source `generator/diagram.drawio`).
+- **Design decisions + pseudocode:** [generator/DESIGN.md](generator/DESIGN.md).
+- **Implementation (Agent Skill):** [skill/eshop-api-testgen/SKILL.md](skill/eshop-api-testgen/SKILL.md) with `scripts/parse_spec.py`, `scripts/generate.py` and `rules/eshop_rules.json`.
+- **Test run on one API (POST /api/register):** 45 TCs generated → Postman collection, xlsx, JSON and summary in [generator/sample-output/](generator/sample-output/); Newman run of that collection: 109 assertions, 38 failed, 0 script errors, failures map to BUG-A1-01..07. The generator was also run on POST /api/cart (42 TCs) and POST /api/products (46 TCs).
+- **Demo video:** not recorded (optional in brief §7).
+
+![Generator diagram](generator/DIAGRAM.drawio.png)
 
 ## 8. Appendices
-AI Audit · AI Critique · Git commit log
+- AI Audit Report: [ai-audit/AI_AUDIT_REPORT.md](ai-audit/AI_AUDIT_REPORT.md) (also appended to this PDF), full prompts: [ai-audit/AI_AUDIT_APPENDIX_PROMPTS.md](ai-audit/AI_AUDIT_APPENDIX_PROMPTS.md)
+- AI Critique: [ai-audit/AI_CRITIQUE.md](ai-audit/AI_CRITIQUE.md)
+- Git commit log: [git_commit_log.txt](git_commit_log.txt)
+- Evidence (X-Student-Id console, Newman + hostname): [evidence/README.md](evidence/README.md)
+- Postman features list: §5 and [postman/FEATURES.md](postman/FEATURES.md)

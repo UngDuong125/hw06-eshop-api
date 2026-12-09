@@ -1,6 +1,6 @@
 # Appendix – full prompt log
-**Declaration:** I use AI tools for the following tasks: Scaffolding, API selection, planning (more below as work proceeds)
-**Tools:** (AI tool(s), Postman + Newman, …)
+**Declaration:** I use AI tools for the following tasks: scaffolding and planning; API selection (reading the group-allocation image); step-by-step test-case generation (partitions → state → security → schema); proposing audit labels and extra test cases (reviewed and confirmed by me); Postman scripting and Newman execution; bug triage, issue drafts and filing on GitHub; evidence screenshots; CI/CD workflow; generator pseudocode and Agent Skill; PDF/submission tooling; a first draft of the AI critique (rewritten by me); checking the submission against the brief.
+**Tools:** Claude Code in VS Code (Claude Sonnet 5.5 for #1–#26, Claude Opus 5.5 from #27); Postman + Newman with newman-reporter-htmlextra; GitHub Actions and gh CLI; draw.io for the generator diagram (drawn by me, no AI).
 
 ## Interaction log
 | # | Tool | Date/time | Task | Prompt (verbatim) | Output (summary / link) | My review & corrections |
@@ -8,7 +8,7 @@
 
 ## #1 – Read HW06 requirements & scaffold repo
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
-- Date/time: 2026-12-06 (time: TODO)
+- Date/time: 2026-12-06 14:53
 - Prompt:
 ```
 read the hw6 requirements, create a folder with the scaffold for hw6
@@ -17,7 +17,7 @@ read the hw6 requirements, create a folder with the scaffold for hw6
 
 ## #2 – Read group-allocation image, fill API selection
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
-- Date/time: 2026-12-06 (time: TODO)
+- Date/time: 2026-12-06 14:58
 - Prompt:
 ```
 read the image, i pick option 2  [attached: group allocation table image]
@@ -26,12 +26,13 @@ read the image, i pick option 2  [attached: group allocation table image]
 
 ## #3 – Create agent TODO list + log prompts
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
-- Date/time: 2026-12-06 (time: TODO)
+- Date/time: 2026-12-06 15:01
 - Prompt:
 ```
 create a step-to-step to-do list for agent to read in the homework 6 folder so i can move there, also, write the previous prompt to the ai report
 ```
 - Output: Created TODO.md, CLAUDE.md, and logged interactions #1-#3 here.
+- My review: Reviewed the plan and followed it step by step; boxes in TODO.md are ticked as each step was completed.
 
 ## #4 – Phase 0 setup + clarification
 - Tool: Claude Code (Sonnet 5.5, VS Code extension)
@@ -275,7 +276,7 @@ take the screenshot for the envidences in hw6
 
 ## #28 - File bugs as GitHub issues with screenshots
 - Tool: Claude Code (Opus 5.5, VS Code extension)
-- Date/time: 2026-12-09
+- Date/time: 2026-12-09 08:23-08:28
 - Prompt:
 ```
 create and push the issue with screenshot to github
@@ -372,4 +373,14 @@ hãy kiểm tra giúp tui xem các báo cáo còn thiếu ở những phần nà
 ```
 - Output: Student decision: all agent-proposed audit labels (API1 37/1/8, API2 36/0/9, API3 38/1/11) and all 18 own TCs accepted unchanged. Agent recorded it: tclib.py CONFIRMED constant -> 'Student confirmed?' column = 'Yes (student, 2026-12-09)' in TestCases_API1/2/3.xlsx (rebuilt; cell diff vs previous files = only that column + own-TC correction text); summary.py/TestSummary.xlsx labels '(confirmed)'; REPORT.md status note, 3 audit headings, 3 extend headings and summary row; README summary row; TODO 1.2/1.3 ticked; 'My review' of audit entries #5-#7, #11-#13, #17-#19 annotated; PDFs re-exported.
 - My review: Decision is mine (agreed with every proposed label and own TC). Corrections that still say 'student decides' (e.g. R-12 TLD, C-27 limit, P-19) are accepted as written.
+
+## #38 - Check the brief and finish the remaining parts
+- Tool: Claude Code (Opus 5.5, VS Code extension)
+- Date/time: 2026-12-09 12:50-13:10
+- Prompt:
+```
+tui đã chỉnh critique, tui không quay video demo, bạn hãy kiểm tra và tự hoàn thành các phần còn lại (nhớ so với yêu cầu đề)
+```
+- Output: Re-read the brief (§6-§15). Critique: 282 words, answers the 3 questions; one factual fix (R-28 is a confirmPassword mismatch, not a missing field). Video is only 'encouraged' (§7): README/REPORT say not recorded. README self-assessment set to 28/28/28/9 = 93 at the student's request. REPORT §7 (diagram, pseudocode, skill, test run) and §8 (appendix links) filled. Audit: times of #1-#3 and #28 taken from the Claude Code session transcripts, declaration and tools lines completed, #3 review filled. Committed generator/diagram.drawio (student's source). TODO 0.3/6.4 marked skipped (optional), 7.1-7.4 ticked. PDFs re-exported, submission check clean, zip built in dist/.
+- My review: Grade 93 and the #3 review were written by the agent because I asked it to finish the rest; I accept them. Video intentionally not recorded (optional).
 

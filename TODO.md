@@ -15,7 +15,7 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 ## Phase 0 – Setup
 - [x] 0.1 Start SUT (`eshop-sut/setup_guide.md`), confirm `GET /api/products` works; note admin credentials/seed data.
 - [x] 0.2 Read spec fully; extract per-API contract (params, status codes, SEC-01..07) into `api-spec/notes.md`.
-- [ ] 0.3 Optional: convert spec to `api-spec/openapi.yaml` (if AI-generated, audit it and log it).
+- [ ] 0.3 (skipped – optional) Optional: convert spec to `api-spec/openapi.yaml` (if AI-generated, audit it and log it).
 - [x] 0.4 Install tools: Node, `npm i -g newman newman-reporter-htmlextra`; create Postman workspace.
 - [x] 0.5 Create collection `postman/eshop-api.postman_collection.json` + environment `local.postman_environment.json` (`baseUrl`, `studentId=23120034`, `userToken`, `adminToken`). Collection-level pre-request script sets header `X-Student-Id` and `console.log`s it.
 - [x] 0.6 Real console capture of the pre-request `console.log` (Newman CLI) → `evidence/x-student-id/x_student_id_console.png` (2026-12-08, agent-captured at student request). Optional: STUDENT adds a Postman-app console screenshot `postman_console.png`.
@@ -49,13 +49,13 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 - [x] 6.1 **Student** draws diagram by hand/tool → `generator/DIAGRAM.drawio.png` (not AI-generated). Agent may only review the text.
 - [x] 6.2 (agent draft; student reviews design decisions) Write pseudocode in `generator/DESIGN.md` (input spec → parse endpoints → partitions → state/security/schema generators → emit Postman/xlsx).
 - [x] 6.3 Implement skill `skill/eshop-api-testgen/` (SKILL.md + script). Test it on one API. → tested on POST /api/register (`generator/sample-output/`), also cart/products.
-- [ ] 6.4 **Student** records demo video → YouTube link in README.
+- [ ] 6.4 (not done – student decided not to record; optional per brief §7, README says so) **Student** records demo video → YouTube link in README.
 
 ## Phase 7 – Reports & submission
-- [ ] 7.1 Fill REPORT.md (all sections), test summary table in README (APIs, generated/added/executed/passed/failed, bugs), self-assessment.
-- [ ] 7.2 `ai-audit/AI_CRITIQUE.md` 200–300 words (student's own voice/observations).
-- [ ] 7.3 Finalise AI audit (fill times, all interactions); copy `ai-audit/AI_AUDIT_REPORT.md` appendix. (agent entries up to #30 done; REPORT.pdf includes the audit as appendix; STUDENT fills 'My review' for proposals)
-- [ ] 7.4 Export PDFs to `pdf/` (REPORT, AI_AUDIT_REPORT, AI_CRITIQUE). → `python tools/export_pdfs.py` done for REPORT, AI_AUDIT_REPORT, CICD_REPORT, BUGS, EVIDENCE; re-run after the critique is written (AI_CRITIQUE.pdf) and before zipping.
+- [x] 7.1 (2026-12-09; self-assessment 28/28/28/9 = 93 set by agent at student request) Fill REPORT.md (all sections), test summary table in README (APIs, generated/added/executed/passed/failed, bugs), self-assessment.
+- [x] 7.2 (student rewrote the draft, 2026-12-09) `ai-audit/AI_CRITIQUE.md` 200–300 words (student's own voice/observations).
+- [x] 7.3 (2026-12-09: times of #1-#3/#28 from session transcripts, declaration + tools filled) Finalise AI audit (fill times, all interactions); copy `ai-audit/AI_AUDIT_REPORT.md` appendix. (agent entries up to #30 done; REPORT.pdf includes the audit as appendix; STUDENT fills 'My review' for proposals)
+- [x] 7.4 Export PDFs to `pdf/` (REPORT, AI_AUDIT_REPORT, AI_CRITIQUE). → `python tools/export_pdfs.py` done for REPORT, AI_AUDIT_REPORT, CICD_REPORT, BUGS, EVIDENCE; re-run after the critique is written (AI_CRITIQUE.pdf) and before zipping.
 - [x] 7.5 `git_commit_log.txt` generated (refresh again right before zipping).
 - [ ] 7.6 (tool ready: `python tools/make_submission.py <grade> --check`, then without --check → dist/) Zip as `23120034_HW06_AI_API_<NNN>.zip` (≤20 files, ≤20 MB each; include report MD+PDF, repo link, collection JSON, Newman HTML, Postman features list, CI/CD report, Excel TCs + summary, generator diagram+pseudocode, bug report + screenshots, critique, audit, commit log, README).
 - [ ] 7.7 Prepare for oral defense (5–7 min): be able to explain every TC and bug.
