@@ -1,0 +1,1124 @@
+[
+ {
+  "id": "GR-01",
+  "title": "Valid request with typical data",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   200
+  ],
+  "expected": "success, schema ['id', 'message']",
+  "pre_js": null,
+  "check_js": null,
+  "readback": true,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-02",
+  "title": "name: missing",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (required)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-03",
+  "title": "name: null",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": null,
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-04",
+  "title": "name: empty string",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-05",
+  "title": "name: whitespace only",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "   ",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-06",
+  "title": "name: BVA length = max (255)",
+  "technique": "BVA",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   200
+  ],
+  "expected": "accepted",
+  "pre_js": null,
+  "check_js": null,
+  "readback": true,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-07",
+  "title": "name: BVA length = max+1 (256)",
+  "technique": "BVA",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-08",
+  "title": "name: wrong type (number)",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": 12345,
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "type error 400",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-09",
+  "title": "name: wrong type (array)",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": [
+    "a"
+   ],
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "type error 400",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-10",
+  "title": "name: SQL injection payload",
+  "technique": "Security",
+  "ref": "SEC-05",
+  "auth": "valid",
+  "body": {
+   "name": "' OR '1'='1' --",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   200,
+   400,
+   422
+  ],
+  "expected": "stored as text or rejected; never 5xx/SQL error",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-11",
+  "title": "name: stored XSS payload",
+  "technique": "Security",
+  "ref": "SEC-04",
+  "auth": "valid",
+  "body": {
+   "name": "<script>alert(1)</script>",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   200,
+   400,
+   422
+  ],
+  "expected": "rejected or escaped on read-back",
+  "pre_js": null,
+  "check_js": null,
+  "readback": true,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-12",
+  "title": "email: missing",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (required)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-13",
+  "title": "email: null",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": null,
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-14",
+  "title": "email: empty string",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-15",
+  "title": "email: invalid format (no @)",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (format)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-16",
+  "title": "email: invalid format (no domain)",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (format)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-17",
+  "title": "email: invalid format (no local part)",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "@example{{uniq}}.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (format)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-18",
+  "title": "email: invalid format (space)",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg {{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (format)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-19",
+  "title": "email: invalid format (double @)",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (format)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-20",
+  "title": "email: invalid format (local part > 64 chars)",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (format)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-21",
+  "title": "email: valid with plus tag",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg+{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   200
+  ],
+  "expected": "accepted",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-22",
+  "title": "email: wrong type (array)",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": [
+    "tg{{uniq}}@example.com"
+   ],
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "type error 400",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-23",
+  "title": "email: SQL injection payload",
+  "technique": "Security",
+  "ref": "SEC-05",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com' OR '1'='1",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   200,
+   400,
+   422
+  ],
+  "expected": "stored as text or rejected; never 5xx/SQL error",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-24",
+  "title": "email: stored XSS payload",
+  "technique": "Security",
+  "ref": "SEC-04",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "x{{uniq}}<script>@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   200,
+   400,
+   422
+  ],
+  "expected": "rejected or escaped on read-back",
+  "pre_js": null,
+  "check_js": null,
+  "readback": true,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-25",
+  "title": "password: missing",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (required)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-26",
+  "title": "password: null",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": null
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-27",
+  "title": "password: empty string",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": ""
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-28",
+  "title": "password: BVA length = min (8), all classes",
+  "technique": "BVA",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Aa1@aaaa"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   200
+  ],
+  "expected": "accepted",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-29",
+  "title": "password: BVA length = min-1 (7), all classes",
+  "technique": "BVA",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Aa1@aaa"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (too short)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-30",
+  "title": "password: missing upper character",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": "aa1@aaaa"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (no upper)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-31",
+  "title": "password: missing lower character",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": "AA1@AAAA"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (no lower)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-32",
+  "title": "password: missing digit character",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Aab@aaaa"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (no digit)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-33",
+  "title": "password: missing special character",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Aa1caaaa"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected (no special)",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-34",
+  "title": "password: wrong type (number)",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": 12345678
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "type error 400",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-35",
+  "title": "Empty JSON object {}",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {},
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "400 listing required fields",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-36",
+  "title": "Malformed JSON",
+  "technique": "Security",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": null,
+  "raw": "{\"a\":",
+  "ctype": "application/json",
+  "expect": [
+   400
+  ],
+  "expected": "400 JSON error, no stack trace",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-37",
+  "title": "Body sent as text/plain",
+  "technique": "Security",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": null,
+  "raw": "a=b",
+  "ctype": "text/plain",
+  "expect": [
+   400,
+   415
+  ],
+  "expected": "400/415 JSON error",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-38",
+  "title": "JSON array instead of object",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": [
+   {
+    "name": "Nguyen Van A",
+    "email": "tg{{uniq}}@example.com",
+    "password": "Password1!"
+   }
+  ],
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   422
+  ],
+  "expected": "rejected",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-39",
+  "title": "Unknown extra field",
+  "technique": "EP",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!",
+   "unexpectedField": "x"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   200,
+   400,
+   422
+  ],
+  "expected": "ignored or rejected",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-40",
+  "title": "Mass assignment of server-owned fields ['role']",
+  "technique": "Security",
+  "ref": "SEC-06",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!",
+   "role": "admin"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   200,
+   400,
+   422
+  ],
+  "expected": "server-owned fields ignored",
+  "pre_js": null,
+  "check_js": null,
+  "readback": true,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-41",
+  "title": "Oversized payload (1 MB string)",
+  "technique": "Security",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": null,
+  "raw": "{{bigBody}}",
+  "ctype": "application/json",
+  "expect": [
+   400,
+   413
+  ],
+  "expected": "413/400",
+  "pre_js": null,
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": true,
+  "base_for_big": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  }
+ },
+ {
+  "id": "GR-42",
+  "title": "Duplicate email: same request sent twice",
+  "technique": "State",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "tg{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   409,
+   422
+  ],
+  "expected": "409/400 on 2nd",
+  "pre_js": "pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/api/register'), method:'POST', header:{'Content-Type':'application/json'}, body:{mode:'raw', raw: pm.variables.replaceIn(\"{\\\"name\\\": \\\"Nguyen Van A\\\", \\\"email\\\": \\\"tg{{uniq}}@example.com\\\", \\\"password\\\": \\\"Password1!\\\"}\")}}, ()=>{});",
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-43",
+  "title": "Duplicate email: case variant of an existing value",
+  "technique": "State",
+  "ref": "FR-01",
+  "auth": "valid",
+  "body": {
+   "name": "Nguyen Van A",
+   "email": "TG{{uniq}}@EXAMPLE.COM",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   400,
+   409,
+   422
+  ],
+  "expected": "emails are case-insensitive",
+  "pre_js": "pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/api/register'), method:'POST', header:{'Content-Type':'application/json'}, body:{mode:'raw', raw: pm.variables.replaceIn(\"{\\\"name\\\": \\\"Nguyen Van A\\\", \\\"email\\\": \\\"tg{{uniq}}@example.com\\\", \\\"password\\\": \\\"Password1!\\\"}\")}}, ()=>{});",
+  "check_js": null,
+  "readback": false,
+  "src": "Generator",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-44",
+  "title": "Mass assignment: role=admin is ignored (login shows role user)",
+  "technique": "Security",
+  "ref": "SEC-06",
+  "auth": "valid",
+  "body": {
+   "name": "Esc",
+   "email": "esc{{uniq}}@example.com",
+   "password": "Password1!",
+   "role": "admin"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   200,
+   400,
+   422
+  ],
+  "expected": "200 with role ignored, or 400; never an admin account",
+  "pre_js": null,
+  "check_js": "if(pm.response.code<300){ pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/api/login'), method:'POST', header:{'Content-Type':'application/json'}, body:{mode:'raw', raw: JSON.stringify({email: pm.variables.replaceIn('esc{{uniq}}@example.com'), password:'Password1!'})}}, (e,r)=>{ pm.test('{ID} registered user is not admin', ()=>{ pm.expect(r.json().user.role).to.eql('user'); }); }); }",
+  "readback": false,
+  "src": "AI review (custom)",
+  "big": false,
+  "base_for_big": null
+ },
+ {
+  "id": "GR-45",
+  "title": "Password is not returned / not stored in plaintext (login response)",
+  "technique": "Security",
+  "ref": "SEC-01",
+  "auth": "valid",
+  "body": {
+   "name": "Plain",
+   "email": "pl{{uniq}}@example.com",
+   "password": "Password1!"
+  },
+  "raw": null,
+  "ctype": "application/json",
+  "expect": [
+   200
+  ],
+  "expected": "user object never contains password",
+  "pre_js": null,
+  "check_js": "pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/api/login'), method:'POST', header:{'Content-Type':'application/json'}, body:{mode:'raw', raw: JSON.stringify({email: pm.variables.replaceIn('pl{{uniq}}@example.com'), password:'Password1!'})}}, (e,r)=>{ pm.test('{ID} login response has no password field', ()=>{ pm.expect(r.json().user).to.not.have.property('password'); }); });",
+  "readback": false,
+  "src": "AI review (custom)",
+  "big": false,
+  "base_for_big": null
+ }
+]

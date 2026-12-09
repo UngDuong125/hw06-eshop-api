@@ -19,7 +19,7 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 - [x] 0.4 Install tools: Node, `npm i -g newman newman-reporter-htmlextra`; create Postman workspace.
 - [x] 0.5 Create collection `postman/eshop-api.postman_collection.json` + environment `local.postman_environment.json` (`baseUrl`, `studentId=23120034`, `userToken`, `adminToken`). Collection-level pre-request script sets header `X-Student-Id` and `console.log`s it.
 - [x] 0.6 Real console capture of the pre-request `console.log` (Newman CLI) → `evidence/x-student-id/x_student_id_console.png` (2026-12-08, agent-captured at student request). Optional: STUDENT adds a Postman-app console screenshot `postman_console.png`.
-- [ ] 0.7 Commit: `HW06 setup`.
+- [x] 0.7 Commit: `HW06 setup`.
 
 ## Phase 1 – API 1: POST /api/register (Pool A)
 - [x] 1.1 Generate (step prompts, log each): (a) domain partitions name/email/password; (b) state/duplicate-email behaviour; (c) security (SQLi, XSS, mass assignment e.g. `role`, brute-force, SEC-01..07); (d) response schema. Target ≥35 TCs → `testcases/TestCases_API1.xlsx` (use `/test-case-writing` skill). Commit `HW06 API1: generate`.
@@ -47,8 +47,8 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 
 ## Phase 6 – Agent Skill (test generator, G9.5)
 - [ ] 6.1 **Student** draws diagram by hand/tool → `generator/diagram.png` (not AI-generated). Agent may only review the text.
-- [ ] 6.2 Write pseudocode in `generator/DESIGN.md` (input spec → parse endpoints → partitions → state/security/schema generators → emit Postman/xlsx).
-- [ ] 6.3 Implement skill `skill/eshop-api-testgen/` (SKILL.md + script). Test it on one API.
+- [x] 6.2 (agent draft; student reviews design decisions) Write pseudocode in `generator/DESIGN.md` (input spec → parse endpoints → partitions → state/security/schema generators → emit Postman/xlsx).
+- [x] 6.3 Implement skill `skill/eshop-api-testgen/` (SKILL.md + script). Test it on one API. → tested on POST /api/register (`generator/sample-output/`), also cart/products.
 - [ ] 6.4 **Student** records demo video → YouTube link in README.
 
 ## Phase 7 – Reports & submission

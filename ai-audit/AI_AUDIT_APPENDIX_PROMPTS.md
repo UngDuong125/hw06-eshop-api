@@ -283,3 +283,13 @@ create and push the issue with screenshot to github
 - Output: Evidence commits pushed. 25 issues created (#1-#25, label bug) from bugs/issue_drafts/, each embedding bugs/screenshots/BUG-xx.png. Screenshots of the Issues list and every issue page in bugs/screenshots/github/. BUGS.md, REPORT.md, TODO.md updated.
 - My review: Severities and wording are the agent's proposals; I review each issue on GitHub and adjust if needed.
 
+## #29 - Phase 6.2/6.3: generator pseudocode + Agent Skill
+- Tool: Claude Code (Opus 5.5, VS Code extension)
+- Date/time: 2026-12-09 10:00-10:25
+- Prompt:
+```
+yes, start with the pseudocode and skill, do the rest that you could do
+```
+- Output: Agent Skill skill/eshop-api-testgen (SKILL.md, scripts/parse_spec.py, scripts/generate.py, rules/eshop_rules.json) and generator/DESIGN.md (design decisions + pseudocode). Sample run for POST /api/register in generator/sample-output (45 TCs; Newman 109 assertions / 38 failed, all mapping to filed bugs).
+- My review: (student) check the design decisions and pseudocode, draw diagram.png myself, record the demo video.
+

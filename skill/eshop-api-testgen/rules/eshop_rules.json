@@ -1,0 +1,78 @@
+{
+  "_about": "Rules for the generator. The API spec only gives example bodies; constraints come from the SRS (FR/SEC) and were derived by the AI step of the skill, then reviewed by the student. 'custom_cases' = business-logic cases added during the AI review step (generic generators cannot know them).",
+  "baseUrl": "http://localhost:3000",
+  "studentId": "23120034",
+  "accounts": {
+    "admin": {"email": "admin@eshop.com", "password": "Admin123!"},
+    "user": {"email": "test@eshop.com", "password": "Test1234!"}
+  },
+  "endpoints": {
+    "POST /api/register": {
+      "prefix": "GR",
+      "ref": "FR-01",
+      "success": {"status": [200], "keys": ["id", "message"]},
+      "valid_body": {"name": "Nguyen Van A", "email": "tg{{uniq}}@example.com", "password": "Password1!"},
+      "fields": {
+        "name": {"type": "string", "required": true, "maxLength": 255, "ref": "FR-01"},
+        "email": {"type": "email", "required": true, "unique": true, "ref": "FR-01"},
+        "password": {"type": "password", "required": true, "minLength": 8, "classes": ["upper", "lower", "digit", "special"], "special": "@$!%*?&", "ref": "FR-01"}
+      },
+      "forbidden_fields": {"role": "admin"},
+      "sec": ["SEC-01", "SEC-04", "SEC-05", "SEC-06"],
+      "custom_cases": [
+        {"title": "Mass assignment: role=admin is ignored (login shows role user)", "technique": "Security", "ref": "SEC-06",
+         "body": {"name": "Esc", "email": "esc{{uniq}}@example.com", "password": "Password1!", "role": "admin"}, "expect": [200, 400, 422],
+         "check_js": "if(pm.response.code<300){ pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/api/login'), method:'POST', header:{'Content-Type':'application/json'}, body:{mode:'raw', raw: JSON.stringify({email: pm.variables.replaceIn('esc{{uniq}}@example.com'), password:'Password1!'})}}, (e,r)=>{ pm.test('{ID} registered user is not admin', ()=>{ pm.expect(r.json().user.role).to.eql('user'); }); }); }",
+         "expected": "200 with role ignored, or 400; never an admin account"},
+        {"title": "Password is not returned / not stored in plaintext (login response)", "technique": "Security", "ref": "SEC-01",
+         "body": {"name": "Plain", "email": "pl{{uniq}}@example.com", "password": "Password1!"}, "expect": [200],
+         "check_js": "pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/api/login'), method:'POST', header:{'Content-Type':'application/json'}, body:{mode:'raw', raw: JSON.stringify({email: pm.variables.replaceIn('pl{{uniq}}@example.com'), password:'Password1!'})}}, (e,r)=>{ pm.test('{ID} login response has no password field', ()=>{ pm.expect(r.json().user).to.not.have.property('password'); }); });",
+         "expected": "user object never contains password"}
+      ]
+    },
+    "POST /api/cart": {
+      "prefix": "GC",
+      "ref": "FR-07",
+      "success": {"status": [200], "keys": ["message"]},
+      "valid_body": {"id": 1, "name": "iPhone 15 Pro Max", "price": 30000000, "quantity": 1},
+      "fields": {
+        "id": {"type": "integer", "required": true, "min": 1, "fk_missing": 99999, "ref": "FR-07"},
+        "name": {"type": "string", "required": false, "ref": "FR-07"},
+        "price": {"type": "number", "required": false, "exclusiveMin": 0, "ref": "FR-08"},
+        "quantity": {"type": "integer", "required": true, "min": 1, "ref": "FR-07"}
+      },
+      "forbidden_fields": {"discount": 100},
+      "readback": {"url": "/api/cart", "mode": "list", "match": "id"},
+      "sec": ["SEC-02", "SEC-04", "SEC-05"],
+      "custom_cases": [
+        {"title": "Price tampering: client sends price 1, cart keeps catalog price", "technique": "Security", "ref": "FR-08",
+         "body": {"id": 1, "name": "iPhone 15 Pro Max", "price": 1, "quantity": 1}, "expect": [200, 400, 422],
+         "check_js": "if(pm.response.code<300){ pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/api/cart'), header:{Authorization: pm.variables.replaceIn('Bearer {{userToken}}')}}, (e,r)=>{ pm.test('{ID} no cart line with tampered price 1', ()=>{ pm.expect(r.json().filter(x=>x && x.id==1 && Number(x.price)===1)).to.have.length(0); }); }); }",
+         "expected": "server ignores client price (FR-08)"},
+        {"title": "Adding the same product twice increases quantity (one line)", "technique": "State", "ref": "FR-07",
+         "body": {"id": 4, "name": "AirPods", "price": 6000000, "quantity": 1}, "expect": [200],
+         "pre_js": "pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/api/cart'), method:'POST', header:{'Content-Type':'application/json', Authorization: pm.variables.replaceIn('Bearer {{userToken}}')}, body:{mode:'raw', raw: JSON.stringify({id:4,name:'AirPods',price:6000000,quantity:1})}}, ()=>{});",
+         "check_js": "pm.sendRequest({url: pm.variables.replaceIn('{{baseUrl}}/api/cart'), header:{Authorization: pm.variables.replaceIn('Bearer {{userToken}}')}}, (e,r)=>{ pm.test('{ID} product 4 appears on one line only', ()=>{ pm.expect(r.json().filter(x=>x && x.id==4)).to.have.length(1); }); });",
+         "expected": "one cart line for product 4 with quantity >= 2"}
+      ]
+    },
+    "POST /api/products": {
+      "prefix": "GP",
+      "ref": "FR-15",
+      "success": {"status": [200], "keys": ["id", "message"]},
+      "valid_body": {"name": "TG product {{uniq}}", "price": 100000, "description": "Generated", "imageUrl": "https://example.com/p.png", "category_id": 1},
+      "fields": {
+        "name": {"type": "string", "required": true, "maxLength": 255, "ref": "FR-15"},
+        "price": {"type": "number", "required": true, "exclusiveMin": 0, "ref": "FR-15"},
+        "description": {"type": "string", "required": false, "ref": "FR-15"},
+        "imageUrl": {"type": "url", "required": false, "ref": "FR-15"},
+        "category_id": {"type": "integer", "required": true, "min": 1, "fk_missing": 99999, "ref": "FR-15"}
+      },
+      "forbidden_fields": {"id": 999999},
+      "readback": {"url": "/api/products/{id}", "mode": "object"},
+      "cleanup": {"method": "DELETE", "url": "/api/products/{id}", "auth": "admin"},
+      "sec": ["SEC-02", "SEC-03", "SEC-04", "SEC-05"],
+      "custom_cases": []
+    }
+  }
+}
