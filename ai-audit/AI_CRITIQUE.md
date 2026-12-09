@@ -1,13 +1,13 @@
-# AI Critique (200–300 words)
+# AI Critique (200–300 từ)
 
-<!-- TODO(student): drafted by Claude Code from the audit tables in REPORT.md. Rewrite it in your own words, check every claim, then delete this line. -->
+<!-- TODO(student): bản nháp do Claude Code soạn từ các bảng audit trong REPORT.md. Viết lại bằng lời của bạn, kiểm tra từng ý, rồi xoá dòng này. -->
 
-**Where the AI was wrong.** Some cases asserted rules the spec does not contain. R-28 expected a 400 when `confirmPassword` is missing, but that field belongs to the registration form in the UI, not to `POST /api/register`. R-04 tested a 255-character limit on the user name that was really borrowed from the product-name rule in FR-15. Both looked plausible. The mistakes only showed when each expected result was traced back to a requirement.
+**AI sai ở đâu.** Một số TC khẳng định quy tắc không có trong spec. R-28 mong đợi 400 khi thiếu `confirmPassword`, nhưng trường này thuộc form đăng ký trên UI, không thuộc `POST /api/register`. R-04 kiểm tra giới hạn 255 ký tự cho tên người dùng, thực chất mượn từ quy tắc tên sản phẩm (FR-15). Cả hai trông hợp lý; lỗi chỉ lộ ra khi truy ngược từng kết quả mong đợi về requirement.
 
-**Where it was biased.** The AI filled gaps in the spec with "typical REST" defaults instead of flagging them. It expected 429 for rate limiting and 415 for a wrong content type, although the spec defines neither. That is why 28 of the 141 audited cases ended up INCOMPLETE. Its invalid inputs were also textbook values: empty strings, a missing @, negative numbers.
+**AI thiên lệch ở đâu.** AI lấp chỗ trống của spec bằng mặc định "REST thông thường" thay vì ghi là giả định: mong đợi 429 cho rate limit, 415 cho sai content type, dù spec không định nghĩa. Vì vậy 28/141 TC bị đánh giá INCOMPLETE. Dữ liệu sai cũng chỉ là giá trị "sách giáo khoa": chuỗi rỗng, thiếu @, số âm.
 
-**What it missed.** The bigger gaps were cross-endpoint and stack-specific. It treated each endpoint in isolation, so it never chained a self-registered `role=admin` account into creating a product (P-51). It also never checked whether a deleted user's token still works on the cart (C-51), or what `GET /api/users/me` exposes after registration (R-50). It skipped JavaScript boundaries such as 2^53, `__proto__` keys and integer overflow.
+**AI bỏ sót gì.** AI xét từng endpoint riêng lẻ nên không nối tài khoản tự đăng ký `role=admin` với việc tạo sản phẩm (P-51), không kiểm tra token của user đã bị xoá có còn dùng được cho giỏ hàng (C-51), và không xem `GET /api/users/me` trả về gì sau khi đăng ký (R-50). Nó cũng bỏ qua biên đặc thù JavaScript như 2^53, khoá `__proto__` và tràn số nguyên.
 
-**Why.** The model only sees the prompt: one endpoint, with no runtime, no seed data and no knowledge of the Node/Express stack. It optimises for covering the techniques it was asked for, not for how this particular system can fail.
+**Tại sao.** Mô hình chỉ thấy prompt: một endpoint, không có runtime, dữ liệu seed hay hiểu biết về Node/Express. Nó tối ưu độ phủ theo kỹ thuật được yêu cầu, không theo cách hệ thống cụ thể này có thể hỏng.
 
-**Principle learned.** AI output is a draft hypothesis. Every expectation must cite a requirement or be labelled an assumption. The most valuable tests come from thinking across endpoints and about the technology stack, and that still needs a human reviewer.
+**Bài học.** Output của AI chỉ là giả thuyết nháp. Mỗi kết quả mong đợi phải dẫn về requirement hoặc ghi rõ là giả định. Test giá trị nhất đến từ tư duy xuyên endpoint và theo công nghệ, việc đó vẫn cần con người.

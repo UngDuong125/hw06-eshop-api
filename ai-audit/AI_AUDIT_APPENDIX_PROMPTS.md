@@ -312,3 +312,13 @@ write the AI critique draft for me, and i cant see the pseudo diagram
 ```
 - Output: ai-audit/AI_CRITIQUE.md draft (280 words: wrong / biased / missed / why / principle), using only the cases recorded in the REPORT audit tables. Diagram: explained that diagram.png is intentionally absent (self-drawn requirement) and listed the boxes and arrows from the pseudocode.
 - My review: (student) rewrite the critique in my own voice, remove the TODO line, draw diagram.png myself.
+
+## #32 - Critique draft + diagram guide in Vietnamese
+- Tool: Claude Code (Opus 5.5, VS Code extension)
+- Date/time: 2026-12-09 11:40-11:45
+- Prompt:
+```
+chỉnh lại phần draft của AI critique thành tiếng việt, với hướng dẫn phần diagram bằng tiếng việt luôn
+```
+- Output: Vietnamese version of the critique draft (298 words by whitespace count); Vietnamese box/arrow guide for diagram.png in chat.
+- My review: (student) rewrite the critique in my own voice, remove the TODO line, draw diagram.png myself.
