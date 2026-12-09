@@ -322,3 +322,13 @@ chỉnh lại phần draft của AI critique thành tiếng việt, với hướ
 ```
 - Output: Vietnamese version of the critique draft (298 words by whitespace count); Vietnamese box/arrow guide for diagram.png in chat.
 - My review: (student) rewrite the critique in my own voice, remove the TODO line, draw diagram.png myself.
+
+## #33 - What the generator diagram should show
+- Tool: Claude Code (Opus 5.5, VS Code extension)
+- Date/time: 2026-12-09 11:50
+- Prompt:
+```
+cái diagram cụ thể là vẽ gì á
+```
+- Output: Vietnamese explanation of the diagram content (flowchart of the 5 generator steps, inputs/outputs, AI vs script steps, human approval points, audit log). No image produced.
+- My review: (student) draw diagram.png myself from this description and the pseudocode.
