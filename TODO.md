@@ -36,7 +36,7 @@ APIs (group option 2): **A** `POST /api/register` (FR-01) · **B** `POST /api/ca
 **Agent status 2026-12-06: done for API3 (50 AI + 6 own TCs, 10 bugs); student confirmations/issues pending.** Same steps 3.1–3.6. Focus: role escalation (no token / customer token / admin), price ≤0, name empty/long, `category_id` nonexistent, `imageUrl` format, XSS stored, duplicate product, mass assignment, schema; FR-15 CRUD side effects (verify with GET /api/products/:id; clean up created data).
 
 ## Phase 4 – Cross-cutting Postman features
-- [ ] 4.1 (REPORT §5 updated; STUDENT: workspace/monitor/mock server + screenshots) Use & list: workspace, collection, variables, environment, pre-request, tests, data-driven runner, monitor, mock server (screenshots in `evidence/`). Update REPORT §5.
+- [x] 4.1 (2026-12-09: workspace/monitor/mock marked 'No' with reasons – optional per brief; SUT is localhost-only) Use & list: workspace, collection, variables, environment, pre-request, tests, data-driven runner, monitor, mock server (screenshots in `evidence/`). Update REPORT §5.
 - [x] 4.2 Combined run of all 3 folders → `newman-reports/full.html`.
 
 ## Phase 5 – CI/CD

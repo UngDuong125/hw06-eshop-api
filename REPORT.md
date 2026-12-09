@@ -8,7 +8,7 @@
 | C | FR-15 Add product (admin) | `POST /api/products` | Group assignment, option 2 |
 
 ## 2–4. Per-API pipeline (generate → audit → extend → execute → bugs)
-> **Status note:** audit labels and "own" TCs were *proposed by the AI agent* and are marked pending until the student confirms them (see TODO 1.2/1.3). Newman results are real tool output from `localhost:3000`. The SUT was started fresh from `D:\KiemThuPM\eshop-sutackend` (`node server.js`).
+> **Status note:** audit labels and "own" TCs were *proposed by the AI agent* and are marked pending until the student confirms them (see TODO 1.2/1.3). Newman results are real tool output from `localhost:3000`. The SUT was started fresh from `D:\KiemThuPM\eshop-sut\backend` (`node server.js`).
 > Expected error codes are ranges because the spec defines none (assumption, flagged as INCOMPLETE in the audit).
 
 ### Summary table (copied from `testcases/TestSummary.xlsx`)
@@ -415,9 +415,10 @@
 | Tests (assertions) | Yes | status + schema + side-effect checks per request, incl. `pm.sendRequest` follow-ups |
 | Data-driven Collection Runner | Yes | `postman/data/register.csv` (16 rows) → `newman-reports/api1_datadriven.html` |
 | Newman CLI + htmlextra reporter | Yes | `newman-reports/api1|api2|api3|full.html` |
-| Workspace | TODO (student) | create a Postman workspace, import the collection, screenshot into `evidence/` |
-| Monitor | TODO (student) | cloud feature: needs a public URL for the SUT; screenshot into `evidence/` |
-| Mock server | TODO (student) | create from the collection examples; screenshot into `evidence/` |
+| Console logging | Yes | the pre-request `console.log` of `X-Student-Id`; see `evidence/x-student-id/x_student_id_console.png` |
+| Workspace | No | everything is versioned in the GitHub repo and run with Newman, so no cloud workspace was needed |
+| Monitor | No | monitors run on Postman's cloud servers and cannot reach a SUT on `localhost:3000` without exposing it through a public tunnel; scheduled runs are covered by the GitHub Actions pipeline instead (§6) |
+| Mock server | No | the real SUT runs locally, so there was no need to mock it; optional in the brief ("as many as you reasonably can") |
 
 Combined run of all three APIs: `newman-reports/full.html` (454 requests incl. nested calls, 341 assertions, 109 failed – all failures are SUT defects/spec deviations, see bugs).
 ## 6. CI/CD

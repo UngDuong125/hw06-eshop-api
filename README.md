@@ -24,6 +24,7 @@ Zip name: `23120034_HW06_AI_API_<NNN>.zip`
 | Bugs | 8 | 7 | 10 | 25 |
 
 ## Links
-- Repo: TODO · Report: [REPORT.md](REPORT.md) · CI/CD: [ci-cd/CICD_REPORT.md](ci-cd/CICD_REPORT.md)
+- Repo: https://github.com/UngDuong125/hw06-eshop-api · Report: [REPORT.md](REPORT.md) · CI/CD: [ci-cd/CICD_REPORT.md](ci-cd/CICD_REPORT.md)
 - AI Audit: [ai-audit/AI_AUDIT_REPORT.md](ai-audit/AI_AUDIT_REPORT.md) · [Critique](ai-audit/AI_CRITIQUE.md) · [Commit log](git_commit_log.txt)
-- Generator design: [generator/DESIGN.md](generator/DESIGN.md) · Demo video: TODO (YouTube)
+- Generator design: [generator/DESIGN.md](generator/DESIGN.md) · Agent Skill: [skill/eshop-api-testgen/SKILL.md](skill/eshop-api-testgen/SKILL.md) · Demo video: TODO (YouTube)
+- Evidence index: [evidence/README.md](evidence/README.md) · Bugs: [bugs/BUGS.md](bugs/BUGS.md) (GitHub issues #1-#25)
