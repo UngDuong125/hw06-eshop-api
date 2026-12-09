@@ -303,3 +303,12 @@ yes, start with the pseudocode and skill, do the rest that you could do
 - Output: REPORT §5 Postman features finalised (workspace/monitor/mock not used, with reasons); README links; tools/export_pdfs.py -> pdf/REPORT.pdf, AI_AUDIT_REPORT.pdf, CICD_REPORT.pdf, BUGS.pdf, EVIDENCE.pdf; tools/make_submission.py (20-file zip + pre-flight check).
 - My review: (student) re-run export after writing the critique; build the zip with my self-assessed grade.
 
+## #31 - Draft AI critique; missing diagram
+- Tool: Claude Code (Opus 5.5, VS Code extension)
+- Date/time: 2026-12-09 11:25-11:35
+- Prompt:
+```
+write the AI critique draft for me, and i cant see the pseudo diagram
+```
+- Output: ai-audit/AI_CRITIQUE.md draft (280 words: wrong / biased / missed / why / principle), using only the cases recorded in the REPORT audit tables. Diagram: explained that diagram.png is intentionally absent (self-drawn requirement) and listed the boxes and arrows from the pseudocode.
+- My review: (student) rewrite the critique in my own voice, remove the TODO line, draw diagram.png myself.
